@@ -1,0 +1,1632 @@
+{
+  "attendance-jul-nov-2026/1": {
+    "sha256": "4eaf274ddf01b6a35a876b1bdd3cb3554e193df3d2ce8d22956dd165a6fcaede",
+    "ocr_sha256": "1f3929cd8afd7f7a452ce01de3b7d5eef16a5e34871dd7520d26d30d8731fd53",
+    "start": 309,
+    "end": 2191,
+    "corrections": {
+      "Form)E7": "Form E7"
+    },
+    "warnings": []
+  },
+  "attendance-jan-may-2026/1": {
+    "sha256": "4f3acacfb1b607bcd8a3bf1b811a4d18439a9472f9c53b344ba7f6287338102b",
+    "ocr_sha256": "4804ed752e2b9578b9cba49e987e850d44e32831d1cd17d094b6cf1264303cce",
+    "start": 259,
+    "end": 2141,
+    "corrections": {},
+    "warnings": []
+  },
+  "grading-jan-may-2026/1": {
+    "sha256": "426c56658f54477b67a2442dbe66ba22f5cece37266f30ad3d71c02bdefcbe67",
+    "ocr_sha256": "e69d59fbbbd3c634dd8ef0ae11253895fb48cf779d60bcbe29587a4a5d58298a",
+    "start": 266,
+    "end": 1182,
+    "corrections": {
+      "624 Senate": "62nd Senate",
+      "03t- Avo\noo?\nDR (Academics)\n": ""
+    },
+    "warnings": []
+  },
+  "grading-jul-nov-2025/1": {
+    "sha256": "63aea805275ff5693ff57f54c8ecb95e5cc2a80fec36ebc0d9245314668bed07",
+    "ocr_sha256": "ec3a7cfef683c80a076bf7b94440744fb22e912bc09d8f147e9bd683583b4b0b",
+    "start": 261,
+    "end": 1209,
+    "corrections": {
+      "624 Senate": "62nd Senate"
+    },
+    "warnings": []
+  },
+  "academic-misconduct/1": {
+    "sha256": "c9a70655984f03af023fa6947c8e6356cfa2d55d07a671a7a39371ec7d890661",
+    "ocr_sha256": "6787aa0abf3cf6f512bee3fe4bacca8f0fdc6bcc0eaad617c7b7d06774c101e1",
+    "start": 249,
+    "end": 1039,
+    "corrections": {},
+    "warnings": [
+      "Definitions, procedure and corrective-action cells were checked against the rendered PDF. Only reviewed passages are eligible."
+    ],
+    "verified_regions": [
+      {
+        "region": [
+          0.143585,
+          0.488489,
+          0.861507,
+          0.535971
+        ],
+        "section": "3. Definitions",
+        "cells": [
+          "Academic Misconduct",
+          "Any deliberate or negligent act by a student to gain unfair academic advantage during an examination."
+        ],
+        "columns": [
+          "Term",
+          "Definition"
+        ],
+        "unit": "definition-1",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "region": [
+          0.143585,
+          0.535971,
+          0.861507,
+          0.582734
+        ],
+        "section": "3. Definitions",
+        "cells": [
+          "Unfair Means",
+          "Possession, use, or attempted use of unauthorized material or communication to obtain or assist in obtaining credit."
+        ],
+        "columns": [
+          "Term",
+          "Definition"
+        ],
+        "unit": "definition-2",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "region": [
+          0.143585,
+          0.582734,
+          0.861507,
+          0.630216
+        ],
+        "section": "3. Definitions",
+        "cells": [
+          "ADC",
+          "Academic Disciplinary Committee — the body constituted by the Chairman, Senate to investigate and recommend action."
+        ],
+        "columns": [
+          "Term",
+          "Definition"
+        ],
+        "unit": "definition-3",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "region": [
+          0.143585,
+          0.630216,
+          0.861507,
+          0.678417
+        ],
+        "section": "3. Definitions",
+        "cells": [
+          "Supplementary Examination",
+          "An additional opportunity provided for a failed course as per Institute regulations."
+        ],
+        "columns": [
+          "Term",
+          "Definition"
+        ],
+        "unit": "definition-4",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "region": [
+          0.143585,
+          0.678417,
+          0.861507,
+          0.72518
+        ],
+        "section": "3. Definitions",
+        "cells": [
+          "Recurrence",
+          "Repetition of similar or related misconduct after one or more prior disciplinary actions."
+        ],
+        "columns": [
+          "Term",
+          "Definition"
+        ],
+        "unit": "definition-5",
+        "pages": [
+          1
+        ]
+      },
+      {
+        "region": [
+          0.143585,
+          0.6,
+          0.863544,
+          0.698561
+        ],
+        "section": "4. Procedure for Inquiry and Decision",
+        "cells": [
+          "1",
+          "Reporting",
+          "Any suspected act shall be reported immediately by the invigilator using the prescribed Invigilator Incident Report Form (Annexure I), along with confiscated material.",
+          "Ensures contemporaneous evidence collection and uniform reporting."
+        ],
+        "columns": [
+          "Sl. No.",
+          "Step",
+          "Description",
+          "Explanation / Remarks"
+        ],
+        "unit": "procedure-1",
+        "pages": [
+          1
+        ]
+      }
+    ]
+  },
+  "registration-jul-nov-2025/1": {
+    "sha256": "a7b0cca2fc10d880bd8a0b030fefbf055c592abc74ce640dbafc3079d949db13",
+    "ocr_sha256": "cdf8ac46769af77406537d3a5b4c793b07d4a4c090817315d8be0740778f2d7a",
+    "start": 463,
+    "end": 2713,
+    "corrections": {
+      "coramence": "commence",
+      "university form.php": "university_form.php",
+      "courses.‘ %": "courses."
+    },
+    "warnings": []
+  },
+  "registration-jul-nov-2025/2": {
+    "sha256": "a7b0cca2fc10d880bd8a0b030fefbf055c592abc74ce640dbafc3079d949db13",
+    "ocr_sha256": "439f321fe1fc99d2de857d67bccd661db6849b8c26f2f4d7593e43b7896bb0cc",
+    "start": 399,
+    "end": 1194,
+    "corrections": {
+      "For 5 semester": "For 5th semester",
+      "For 7° semester": "For 7th semester",
+      "For 5\" and 7\" Semester": "For 5th and 7th Semester",
+      "For 7 Semester": "For 7th Semester",
+      "25ECS5000": "25EC5000"
+    },
+    "warnings": [
+      "Programme instructions checked. Contact details excluded from the reviewed body."
+    ]
+  },
+  "calendar-jan-may-2026/1": {
+    "sha256": "4f831c329e3e44597e424a9eda8df3817b48e7dc282fb0552dcea64862ec975a",
+    "events": {
+      "2026-01-31": "E-Summit",
+      "2026-02-01": "E-Summit"
+    }
+  },
+  "academic-misconduct/2": {
+    "sha256": "c9a70655984f03af023fa6947c8e6356cfa2d55d07a671a7a39371ec7d890661",
+    "verified_regions": [
+      {
+        "region": [
+          0.143585,
+          0.090647,
+          0.863544,
+          0.156115
+        ],
+        "section": "4. Procedure for Inquiry and Decision",
+        "cells": [
+          "2",
+          "Preliminary Action",
+          "The invigilator may expel the candidate from the hall if the act disrupts order or integrity.",
+          "Prevents continuation of misconduct."
+        ],
+        "columns": [
+          "Sl. No.",
+          "Step",
+          "Description",
+          "Explanation / Remarks"
+        ],
+        "unit": "procedure-2",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "region": [
+          0.143585,
+          0.156115,
+          0.863544,
+          0.220144
+        ],
+        "section": "4. Procedure for Inquiry and Decision",
+        "cells": [
+          "3",
+          "ADC Inquiry",
+          "ADC reviews the report, evidence, and student response; may call the student for hearing.",
+          "Aligns with Senate practices for fair deliberation."
+        ],
+        "columns": [
+          "Sl. No.",
+          "Step",
+          "Description",
+          "Explanation / Remarks"
+        ],
+        "unit": "procedure-3",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "region": [
+          0.143585,
+          0.220144,
+          0.863544,
+          0.316547
+        ],
+        "section": "4. Procedure for Inquiry and Decision",
+        "cells": [
+          "4",
+          "Recommendation and Approval",
+          "ADC recommends suitable corrective action based on severity. The Dean (Academic Affairs) forwards it to the Senate Chairperson/Director for approval.",
+          "Ensures administrative oversight."
+        ],
+        "columns": [
+          "Sl. No.",
+          "Step",
+          "Description",
+          "Explanation / Remarks"
+        ],
+        "unit": "procedure-4",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "region": [
+          0.143585,
+          0.316547,
+          0.863544,
+          0.397122
+        ],
+        "section": "4. Procedure for Inquiry and Decision",
+        "cells": [
+          "5",
+          "Record and Communication",
+          "The decision is communicated to the student in writing and recorded in the confidential misconduct register maintained by the Office of Examinations.",
+          "Enables tracking of repeat offenders."
+        ],
+        "columns": [
+          "Sl. No.",
+          "Step",
+          "Description",
+          "Explanation / Remarks"
+        ],
+        "unit": "procedure-5",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "region": [
+          0.149695,
+          0.427338,
+          0.879837,
+          0.52446
+        ],
+        "section": "4. Procedure for Inquiry and Decision",
+        "cells": [
+          "The student shall be permitted to continue writing the examination unless his/her behaviour disturbs other candidates appearing for the examination. The student shall fill up the Student Statement Form (Annexure II) in the presence of the invigilator/course faculty after the submission of the answer script. The benefit of the doubt shall be extended to the student until the case is decided. However, the answer script will be evaluated only after the competent authority has made a final decision on the case."
+        ],
+        "unit": "student-statement",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "region": [
+          0.107943,
+          0.641727,
+          0.866599,
+          0.756835
+        ],
+        "section": "5. Graded Corrective Actions for Academic Misconduct",
+        "cells": [
+          "1",
+          "Rude or disorderly behaviour toward invigilators or fellow students",
+          "Arguing loudly, refusing instructions, and disturbing others without any cheating intent",
+          "The student is liable to be expelled from the examination hall, and a severe warning letter shall be issued to the student."
+        ],
+        "columns": [
+          "Sl. No.",
+          "Nature of Misconduct",
+          "Indicative Description / Examples",
+          "Recommended Corrective Action"
+        ],
+        "unit": "sanction-1",
+        "pages": [
+          2
+        ]
+      },
+      {
+        "region": [
+          0.107943,
+          0.756835,
+          0.866599,
+          0.854676
+        ],
+        "section": "5. Graded Corrective Actions for Academic Misconduct",
+        "cells": [
+          "2",
+          "Communicating or attempting to communicate with another student",
+          "Whispering, gesturing, or signalling answers/questions during the exam",
+          "Fail grade (F/U) in the concerned course and one grade less in one other theory or theory-cum-lab courses in which the student has secured highest grades in that semester."
+        ],
+        "columns": [
+          "Sl. No.",
+          "Nature of Misconduct",
+          "Indicative Description / Examples",
+          "Recommended Corrective Action"
+        ],
+        "unit": "sanction-2",
+        "pages": [
+          2
+        ]
+      }
+    ],
+    "warnings": [
+      "Definitions, procedure and corrective-action cells were checked against the rendered PDF. Only reviewed passages are eligible."
+    ]
+  },
+  "academic-misconduct/3": {
+    "sha256": "c9a70655984f03af023fa6947c8e6356cfa2d55d07a671a7a39371ec7d890661",
+    "verified_regions": [
+      {
+        "region": [
+          0.107943,
+          0.084173,
+          0.866599,
+          0.421583
+        ],
+        "section": "5. Graded Corrective Actions for Academic Misconduct",
+        "cells": [
+          "3",
+          "Possession of unauthorized or incriminating material irrespective of its usage",
+          "Including electronic gadgets/written/printed material; unauthorized additional sheets, bits, scribbles on stationery/handkerchief/on the body; misuse of calculator/cell phone etc.",
+          "ADC shall recommend one of the following in addition to the confiscation of materials until the decision is made: (a) Fail grade (F/U) in the concerned course and one grade less in two other theory or theory-cum-lab courses in which the student has secured highest grades in that semester. The student shall be denied the opportunity to appear in the supplementary examination for the course in which fail grade have been awarded, for one subsequent round. (b) Fail grade (F/U) in the concerned course and one grade less in all other theory and theory-cum-lab courses in that semester. The student shall be denied the opportunity to appear in the supplementary examination for the course in which fail grade have been awarded, for one subsequent round."
+        ],
+        "columns": [
+          "Sl. No.",
+          "Nature of Misconduct",
+          "Indicative Description / Examples",
+          "Recommended Corrective Action"
+        ],
+        "unit": "sanction-3",
+        "pages": [
+          3,
+          4
+        ]
+      },
+      {
+        "region": [
+          0.107943,
+          0.421583,
+          0.866599,
+          0.72446
+        ],
+        "section": "5. Graded Corrective Actions for Academic Misconduct",
+        "cells": [
+          "4",
+          "Exchange or passing of answer books / question papers or referral of material/discussion with other students, either inside or outside the hall during examination.",
+          "Handing over/receiving answer sheet, writing hints on exchanged paper, discussing answers outside the hall",
+          "ADC shall recommend one of the following: (a) Fail grade (F/U) in the concerned course and Fail grade (F/U) in two other theory or theory-cum-lab courses in which the student has secured highest grades in that semester. The student shall be denied the opportunity to appear in the supplementary examination for the courses in which fail grade have been awarded, for one subsequent round. (b) Fail grade (F/U) in the concerned course and Fail grade (F/U) in all other theory and theory-cum-lab courses in that semester. The student shall be denied the opportunity to appear in the supplementary examination for the courses in which fail grade have been awarded, for one subsequent round."
+        ],
+        "columns": [
+          "Sl. No.",
+          "Nature of Misconduct",
+          "Indicative Description / Examples",
+          "Recommended Corrective Action"
+        ],
+        "unit": "sanction-4",
+        "pages": [
+          3,
+          4
+        ]
+      },
+      {
+        "region": [
+          0.107943,
+          0.72446,
+          0.866599,
+          0.906475
+        ],
+        "section": "5. Graded Corrective Actions for Academic Misconduct",
+        "cells": [
+          "5",
+          "Repeat offence of involvement in malpractice in the examination",
+          "Second malpractice incident or elaborate planned act (hidden devices, pre-written sheets, etc.)",
+          "ADC shall recommend one of the following: (a) Fail grade (F/U) in all courses in that semester. The student shall be denied the opportunity to appear in the supplementary examination for the courses in which fail grade have been awarded, for one subsequent round. (b) Fail grade (F/U) in all courses in that semester. The student shall be denied the"
+        ],
+        "columns": [
+          "Sl. No.",
+          "Nature of Misconduct",
+          "Indicative Description / Examples",
+          "Recommended Corrective Action"
+        ],
+        "unit": "sanction-5",
+        "pages": [
+          3,
+          4
+        ]
+      }
+    ],
+    "warnings": [
+      "Definitions, procedure and corrective-action cells were checked against the rendered PDF. Only reviewed passages are eligible."
+    ]
+  },
+  "academic-misconduct/4": {
+    "sha256": "c9a70655984f03af023fa6947c8e6356cfa2d55d07a671a7a39371ec7d890661",
+    "verified_regions": [
+      {
+        "region": [
+          0.107943,
+          0.194245,
+          0.866599,
+          0.342446
+        ],
+        "section": "5. Graded Corrective Actions for Academic Misconduct",
+        "cells": [
+          "6",
+          "Impersonation / allowing impersonation",
+          "Writing exam for another student or permitting another to write on one’s behalf",
+          "Fail grade (F/U) in all courses in that semester. The student shall be denied the opportunity to appear in the supplementary examination for the courses in which fail grade have been awarded, for two subsequent rounds. The student will also be debarred from registering and appearing for examinations in the next two subsequent semesters."
+        ],
+        "columns": [
+          "Sl. No.",
+          "Nature of Misconduct",
+          "Indicative Description / Examples",
+          "Recommended Corrective Action"
+        ],
+        "unit": "sanction-6",
+        "pages": [
+          4
+        ]
+      },
+      {
+        "region": [
+          0.49389,
+          0.088489,
+          0.862525,
+          0.196403
+        ],
+        "section": "5. Graded Corrective Actions for Academic Misconduct",
+        "cells": [
+          "opportunity to appear in the supplementary examination for the courses in which fail grade have been awarded, for one subsequent round. The student will also be debarred from registering and appearing for examinations in the subsequent semester."
+        ],
+        "unit": "sanction-5",
+        "pages": [
+          3,
+          4
+        ]
+      },
+      {
+        "region": [
+          0.148676,
+          0.358993,
+          0.873727,
+          0.453237
+        ],
+        "section": "5. Graded Corrective Actions for Academic Misconduct",
+        "cells": [
+          "For items 3, 4, and 5, the ADC may suggest a suitable recommendation based on the severity of the malpractice, which may be assessed based on Intent (Accidental / Opportunistic / Deliberate / Premeditated), Extent (Limited / Moderate / Widespread), Impact (No / Partial / Major - advantage gained), and Evidence strength (Weak / Circumstantial / Moderate / Strong or direct proof)."
+        ],
+        "unit": "sanction-3",
+        "pages": [
+          3,
+          4
+        ],
+        "also_units": [
+          "sanction-4",
+          "sanction-5"
+        ]
+      },
+      {
+        "region": [
+          0.148676,
+          0.466906,
+          0.873727,
+          0.485612
+        ],
+        "section": "5. Graded Corrective Actions for Academic Misconduct",
+        "cells": [
+          "ADC may suggest suitable recommendations for any act of indiscipline that is not listed above."
+        ],
+        "unit": "unlisted-indiscipline",
+        "pages": [
+          4
+        ]
+      }
+    ],
+    "warnings": [
+      "Definitions, procedure and corrective-action cells were checked against the rendered PDF. Only reviewed passages are eligible."
+    ]
+  },
+  "btech-ordinance/25": {
+    "sha256": "3e337ce8982e0dfa0bfc54890a7ea0fa79c679dac342f33760c1034538b93191",
+    "verified_regions": [
+      {
+        "region": [
+          0.230926,
+          0.773381,
+          0.822991,
+          0.923741
+        ],
+        "section": "R.20.1 Letter Grades",
+        "cells": [
+          "S",
+          "10",
+          ""
+        ],
+        "columns": [
+          "Letter grade",
+          "Grade points",
+          "Description"
+        ],
+        "unit": "ordinance-letter-grades",
+        "pages": [
+          25,
+          26
+        ]
+      },
+      {
+        "region": [
+          0.230926,
+          0.773381,
+          0.822991,
+          0.923741
+        ],
+        "section": "R.20.1 Letter Grades",
+        "cells": [
+          "A",
+          "9",
+          ""
+        ],
+        "columns": [
+          "Letter grade",
+          "Grade points",
+          "Description"
+        ],
+        "unit": "ordinance-letter-grades",
+        "pages": [
+          25,
+          26
+        ]
+      },
+      {
+        "region": [
+          0.230926,
+          0.773381,
+          0.822991,
+          0.923741
+        ],
+        "section": "R.20.1 Letter Grades",
+        "cells": [
+          "B",
+          "8",
+          ""
+        ],
+        "columns": [
+          "Letter grade",
+          "Grade points",
+          "Description"
+        ],
+        "unit": "ordinance-letter-grades",
+        "pages": [
+          25,
+          26
+        ]
+      },
+      {
+        "region": [
+          0.230926,
+          0.773381,
+          0.822991,
+          0.923741
+        ],
+        "section": "R.20.1 Letter Grades",
+        "cells": [
+          "C",
+          "7",
+          ""
+        ],
+        "columns": [
+          "Letter grade",
+          "Grade points",
+          "Description"
+        ],
+        "unit": "ordinance-letter-grades",
+        "pages": [
+          25,
+          26
+        ]
+      },
+      {
+        "region": [
+          0.230926,
+          0.773381,
+          0.822991,
+          0.923741
+        ],
+        "section": "R.20.1 Letter Grades",
+        "cells": [
+          "D",
+          "6",
+          ""
+        ],
+        "columns": [
+          "Letter grade",
+          "Grade points",
+          "Description"
+        ],
+        "unit": "ordinance-letter-grades",
+        "pages": [
+          25,
+          26
+        ]
+      },
+      {
+        "region": [
+          0.230926,
+          0.773381,
+          0.822991,
+          0.923741
+        ],
+        "section": "R.20.1 Letter Grades",
+        "cells": [
+          "E",
+          "4",
+          ""
+        ],
+        "columns": [
+          "Letter grade",
+          "Grade points",
+          "Description"
+        ],
+        "unit": "ordinance-letter-grades",
+        "pages": [
+          25,
+          26
+        ]
+      },
+      {
+        "region": [
+          0.230926,
+          0.773381,
+          0.822991,
+          0.923741
+        ],
+        "section": "R.20.1 Letter Grades",
+        "cells": [
+          "U",
+          "0",
+          "Unqualified / Failure"
+        ],
+        "columns": [
+          "Letter grade",
+          "Grade points",
+          "Description"
+        ],
+        "unit": "ordinance-letter-grades",
+        "pages": [
+          25,
+          26
+        ]
+      },
+      {
+        "region": [
+          0.230926,
+          0.773381,
+          0.822991,
+          0.923741
+        ],
+        "section": "R.20.1 Letter Grades",
+        "cells": [
+          "W",
+          "0",
+          "Failure due to insufficient attendance in course"
+        ],
+        "columns": [
+          "Letter grade",
+          "Grade points",
+          "Description"
+        ],
+        "unit": "ordinance-letter-grades",
+        "pages": [
+          25,
+          26
+        ]
+      }
+    ],
+    "warnings": [
+      "Only the grades region was visually verified on this page. Ordinance version applicability remains unverified."
+    ]
+  },
+  "btech-ordinance/26": {
+    "sha256": "3e337ce8982e0dfa0bfc54890a7ea0fa79c679dac342f33760c1034538b93191",
+    "verified_regions": [
+      {
+        "region": [
+          0.230926,
+          0.084173,
+          0.825025,
+          0.164029
+        ],
+        "section": "R.20.1 Letter Grades",
+        "cells": [
+          "I",
+          "0",
+          "Incompletely (Subsequently to be changed into Pass (E to S) or U grade in the same Semester)"
+        ],
+        "columns": [
+          "Letter grade",
+          "Grade points",
+          "Description"
+        ],
+        "unit": "ordinance-letter-grades",
+        "pages": [
+          25,
+          26
+        ]
+      },
+      {
+        "region": [
+          0.230926,
+          0.084173,
+          0.825025,
+          0.164029
+        ],
+        "section": "R.20.1 Letter Grades",
+        "cells": [
+          "X",
+          "0",
+          "Completed (in NSO/NCC/NSS)"
+        ],
+        "columns": [
+          "Letter grade",
+          "Grade points",
+          "Description"
+        ],
+        "unit": "ordinance-letter-grades",
+        "pages": [
+          25,
+          26
+        ]
+      },
+      {
+        "region": [
+          0.230926,
+          0.084173,
+          0.825025,
+          0.164029
+        ],
+        "section": "R.20.1 Letter Grades",
+        "cells": [
+          "Y",
+          "0",
+          "Incomplete (in NSO/NCC/NSS)"
+        ],
+        "columns": [
+          "Letter grade",
+          "Grade points",
+          "Description"
+        ],
+        "unit": "ordinance-letter-grades",
+        "pages": [
+          25,
+          26
+        ]
+      }
+    ],
+    "warnings": [
+      "Only the grades region was visually verified on this page. Ordinance version applicability remains unverified."
+    ]
+  },
+  "dd-ordinance/26": {
+    "sha256": "f8d29e22224cf961f5343b3f683a7e19924dc1912ada8207086f79ac4a7edaff",
+    "verified_regions": [
+      {
+        "region": [
+          0.302136,
+          0.823741,
+          0.739573,
+          0.906475
+        ],
+        "section": "R.20.1 Letter Grades",
+        "cells": [
+          "S",
+          "10",
+          ""
+        ],
+        "columns": [
+          "Letter grade",
+          "Grade points",
+          "Description"
+        ],
+        "unit": "ordinance-letter-grades",
+        "pages": [
+          26,
+          27
+        ]
+      },
+      {
+        "region": [
+          0.302136,
+          0.823741,
+          0.739573,
+          0.906475
+        ],
+        "section": "R.20.1 Letter Grades",
+        "cells": [
+          "A",
+          "9",
+          ""
+        ],
+        "columns": [
+          "Letter grade",
+          "Grade points",
+          "Description"
+        ],
+        "unit": "ordinance-letter-grades",
+        "pages": [
+          26,
+          27
+        ]
+      },
+      {
+        "region": [
+          0.302136,
+          0.823741,
+          0.739573,
+          0.906475
+        ],
+        "section": "R.20.1 Letter Grades",
+        "cells": [
+          "B",
+          "8",
+          ""
+        ],
+        "columns": [
+          "Letter grade",
+          "Grade points",
+          "Description"
+        ],
+        "unit": "ordinance-letter-grades",
+        "pages": [
+          26,
+          27
+        ]
+      },
+      {
+        "region": [
+          0.302136,
+          0.823741,
+          0.739573,
+          0.906475
+        ],
+        "section": "R.20.1 Letter Grades",
+        "cells": [
+          "C",
+          "7",
+          ""
+        ],
+        "columns": [
+          "Letter grade",
+          "Grade points",
+          "Description"
+        ],
+        "unit": "ordinance-letter-grades",
+        "pages": [
+          26,
+          27
+        ]
+      }
+    ],
+    "warnings": [
+      "Only the grades region was visually verified on this page. Ordinance version applicability remains unverified."
+    ]
+  },
+  "dd-ordinance/27": {
+    "sha256": "f8d29e22224cf961f5343b3f683a7e19924dc1912ada8207086f79ac4a7edaff",
+    "verified_regions": [
+      {
+        "region": [
+          0.301119,
+          0.082014,
+          0.829095,
+          0.259712
+        ],
+        "section": "R.20.1 Letter Grades",
+        "cells": [
+          "D",
+          "6",
+          ""
+        ],
+        "columns": [
+          "Letter grade",
+          "Grade points",
+          "Description"
+        ],
+        "unit": "ordinance-letter-grades",
+        "pages": [
+          26,
+          27
+        ]
+      },
+      {
+        "region": [
+          0.301119,
+          0.082014,
+          0.829095,
+          0.259712
+        ],
+        "section": "R.20.1 Letter Grades",
+        "cells": [
+          "E",
+          "4",
+          ""
+        ],
+        "columns": [
+          "Letter grade",
+          "Grade points",
+          "Description"
+        ],
+        "unit": "ordinance-letter-grades",
+        "pages": [
+          26,
+          27
+        ]
+      },
+      {
+        "region": [
+          0.301119,
+          0.082014,
+          0.829095,
+          0.259712
+        ],
+        "section": "R.20.1 Letter Grades",
+        "cells": [
+          "U",
+          "0",
+          "Unqualified / Failure"
+        ],
+        "columns": [
+          "Letter grade",
+          "Grade points",
+          "Description"
+        ],
+        "unit": "ordinance-letter-grades",
+        "pages": [
+          26,
+          27
+        ]
+      },
+      {
+        "region": [
+          0.301119,
+          0.082014,
+          0.829095,
+          0.259712
+        ],
+        "section": "R.20.1 Letter Grades",
+        "cells": [
+          "W",
+          "0",
+          "Failure due to insufficient attendance in course"
+        ],
+        "columns": [
+          "Letter grade",
+          "Grade points",
+          "Description"
+        ],
+        "unit": "ordinance-letter-grades",
+        "pages": [
+          26,
+          27
+        ]
+      },
+      {
+        "region": [
+          0.301119,
+          0.082014,
+          0.829095,
+          0.259712
+        ],
+        "section": "R.20.1 Letter Grades",
+        "cells": [
+          "I",
+          "0",
+          "Incompletely (Subsequently to be changed into Pass (E to S) or U grade in the same Semester)"
+        ],
+        "columns": [
+          "Letter grade",
+          "Grade points",
+          "Description"
+        ],
+        "unit": "ordinance-letter-grades",
+        "pages": [
+          26,
+          27
+        ]
+      },
+      {
+        "region": [
+          0.301119,
+          0.082014,
+          0.829095,
+          0.259712
+        ],
+        "section": "R.20.1 Letter Grades",
+        "cells": [
+          "X",
+          "0",
+          "Completed (in NSO/SSG)"
+        ],
+        "columns": [
+          "Letter grade",
+          "Grade points",
+          "Description"
+        ],
+        "unit": "ordinance-letter-grades",
+        "pages": [
+          26,
+          27
+        ]
+      },
+      {
+        "region": [
+          0.301119,
+          0.082014,
+          0.829095,
+          0.259712
+        ],
+        "section": "R.20.1 Letter Grades",
+        "cells": [
+          "Y",
+          "0",
+          "Incomplete (in NSO/SSG)"
+        ],
+        "columns": [
+          "Letter grade",
+          "Grade points",
+          "Description"
+        ],
+        "unit": "ordinance-letter-grades",
+        "pages": [
+          26,
+          27
+        ]
+      },
+      {
+        "region": [
+          0.121058,
+          0.752518,
+          0.883011,
+          0.881295
+        ],
+        "section": "R.23.1 Re-examination of Answer Papers",
+        "cells": [
+          "A student who feels aggrieved can contact the teacher concerned within three weeks from the start of the semester immediately following the announcement of results. The student shall have access to the end-semester answer paper(s), which may be shown by the teachers concerned. If the teacher finds the case genuine, the teacher may re-examine it and forward a revised grade, if any, to the Director / Dean Academic Courses /"
+        ],
+        "unit": "R.23.1",
+        "pages": [
+          27,
+          28
+        ]
+      }
+    ],
+    "warnings": [
+      "Only the grades region was visually verified on this page. Ordinance version applicability remains unverified."
+    ]
+  },
+  "btech-ordinance/20": {
+    "sha256": "3e337ce8982e0dfa0bfc54890a7ea0fa79c679dac342f33760c1034538b93191",
+    "verified_regions": [
+      {
+        "region": [
+          0.116989,
+          0.633094,
+          0.88708,
+          0.91223
+        ],
+        "section": "R.5.1 Degree Conversion (B.Tech to Dual Degree)",
+        "cells": [
+          "Degree Conversion",
+          "B.Tech",
+          "Dual Degree",
+          "(i) 8.5 CGPA. (ii) By the end of the third year of the B.Tech programme. (iii) No backlog courses on the date of application. (iv) Conversion is allowed to the extent that the original sanctioned strength for the respective programme is not altered by more than 10% (+/-). Reservation rules as followed for regular admissions shall be followed and as per Govt. of India."
+        ],
+        "columns": [
+          "Type",
+          "From",
+          "To",
+          "Eligibility Criterion"
+        ],
+        "unit": "r5-degree-conversion",
+        "pages": [
+          20
+        ]
+      }
+    ],
+    "warnings": [
+      "R.5.1 on this physical page is Degree Conversion. Do not apply its eligibility criteria to Branch Transfer on page 21."
+    ]
+  },
+  "btech-ordinance/21": {
+    "sha256": "3e337ce8982e0dfa0bfc54890a7ea0fa79c679dac342f33760c1034538b93191",
+    "verified_regions": [
+      {
+        "region": [
+          0.23296,
+          0.080576,
+          0.885046,
+          0.182734
+        ],
+        "section": "R.5.1 Branch Transfer",
+        "cells": [
+          "Branch Transfer",
+          "COE; EDM; MDM (B.Tech, printed order)",
+          "EDM / MDM; COE / MDM; COE / EDM (B.Tech, group order)",
+          "(ii) By the end of I Yr. B.Tech. Other criterion as above."
+        ],
+        "columns": [
+          "Type",
+          "From",
+          "To",
+          "Eligibility Criterion"
+        ],
+        "ready": false
+      },
+      {
+        "region": [
+          0.153611,
+          0.200719,
+          0.889115,
+          0.471223
+        ],
+        "section": "R.5.2–R.5.6 Change of Branch",
+        "cells": [
+          "R.5.2 Such change will be considered only at the end of the first semester. First-semester performance is the basis for consideration. R.5.3 Students who successfully completed that semester are eligible for consideration subject to vacancies. R.5.4 The class strength must not fall below the existing strength by more than ten percent or rise above the sanctioned strength by more than ten percent, using total class strength in both cases. R.5.5 At least one student from each discipline will be eligible for consideration at the end of the first semester irrespective of R.5.4. R.5.6 If other constraints prevent a higher-GPA student from being offered a branch, it should not be offered to a lower-GPA student even if the latter meets existing norms."
+        ],
+        "ready": false
+      },
+      {
+        "region": [
+          0.153611,
+          0.496403,
+          0.888098,
+          0.567626
+        ],
+        "section": "R.6.1 Registration and Enrolment",
+        "cells": [
+          "Except for the first semester, semester registration is during a specified week before the previous semester's end-semester examination. Late registration or enrolment is permitted with a fine decided from time to time, up to two weeks from the last date specified for registration."
+        ],
+        "unit": "R.6.1",
+        "pages": [
+          21
+        ]
+      },
+      {
+        "region": [
+          0.153611,
+          0.571942,
+          0.888098,
+          0.672662
+        ],
+        "section": "R.6.2 Registration and Enrolment",
+        "cells": [
+          "From the second semester onward students enrol on a specified day at the beginning of the semester. A student must satisfy R.10, clear dues to the Institute, Hostel, Library and NCC Unit through the end of the previous semester, and must not be debarred from enrolment by disciplinary action of the Institute."
+        ],
+        "unit": "R.6.2",
+        "pages": [
+          21
+        ]
+      },
+      {
+        "region": [
+          0.153611,
+          0.676978,
+          0.888098,
+          0.727338
+        ],
+        "section": "R.6.3 Registration and Enrolment",
+        "cells": [
+          "The registration sheet records the course number, name, credit count and category for each course taken that semester. The student chooses courses in consultation with the Faculty Adviser."
+        ],
+        "unit": "R.6.3",
+        "pages": [
+          21
+        ]
+      },
+      {
+        "region": [
+          0.153611,
+          0.731655,
+          0.888098,
+          0.853237
+        ],
+        "section": "R.6.4 Registration and Enrolment",
+        "cells": [
+          "B.Tech students may take extra courses beyond the prescribed curriculum: one course in each of semesters 5, 6 and 7, and no more than two in semester 8, subject to a maximum of 15 credits. They must have no backlog, a CGPA of 7.0 or above at the end of the previous semester, and prior approval of the Director or Deputy Director. The courses appear as EXT on the grade card and count toward CGPA."
+        ],
+        "unit": "R.6.4",
+        "pages": [
+          21
+        ]
+      },
+      {
+        "region": [
+          0.114954,
+          0.856835,
+          0.88708,
+          0.934532
+        ],
+        "section": "R.7.1 Registration Requirement",
+        "cells": [
+          "The curriculum for any semester except the final semester normally carries between 21 and 29 credits. If a student finds the load heavy in any semester, or for any other valid reason,"
+        ],
+        "unit": "R.7.1",
+        "pages": [
+          21,
+          22
+        ]
+      }
+    ],
+    "warnings": [
+      "R.5.1–R.5.6 branch-transfer passages withheld. The table refers to the preceding Degree Conversion row and gives first-year timing, whereas R.5.2 gives first-semester timing. Inherited criteria and controlling timing need institute confirmation."
+    ],
+    "reviewed_only": true
+  },
+  "btech-ordinance/22": {
+    "sha256": "3e337ce8982e0dfa0bfc54890a7ea0fa79c679dac342f33760c1034538b93191",
+    "verified_regions": [
+      {
+        "region": [
+          0.227874,
+          0.081295,
+          0.885046,
+          0.169065
+        ],
+        "section": "R.7.1 Registration Requirement",
+        "cells": [
+          "the student may drop courses within three weeks of the commencement of the semester but before the first quiz, with written approval from the Faculty Adviser. The total registered credits must still enable the student to earn the minimum credits specified in R.8.1."
+        ],
+        "unit": "R.7.1",
+        "pages": [
+          21,
+          22
+        ]
+      }
+    ],
+    "warnings": []
+  },
+  "dd-ordinance/28": {
+    "sha256": "f8d29e22224cf961f5343b3f683a7e19924dc1912ada8207086f79ac4a7edaff",
+    "verified_regions": [
+      {
+        "region": [
+          0.220753,
+          0.080576,
+          0.885046,
+          0.116547
+        ],
+        "section": "R.23.1 Re-examination of Answer Papers",
+        "cells": [
+          "Examination Cell through the Chairman of the Class Committee with justification for the revision."
+        ],
+        "unit": "R.23.1",
+        "pages": [
+          27,
+          28
+        ]
+      },
+      {
+        "region": [
+          0.153611,
+          0.117986,
+          0.888098,
+          0.188489
+        ],
+        "section": "R.23.2 Disposal of Answer Scripts",
+        "cells": [
+          "Course answer scripts shall be preserved by the faculty for six months from the announcement of results, then disposed of as scrap after shredding by the Institute."
+        ],
+        "unit": "R.23.2",
+        "pages": [
+          28
+        ]
+      },
+      {
+        "region": [
+          0.114954,
+          0.189928,
+          0.885046,
+          0.279137
+        ],
+        "section": "R.24.1 Dual Degree Course Repetition",
+        "cells": [
+          "A student who earned W in a core course must repeat it when it is next offered. A student who secured U in a core course or W in an elective may repeat it to obtain a successful grade. A successfully completed course cannot be repeated."
+        ],
+        "unit": "R.24.1",
+        "pages": [
+          28
+        ]
+      },
+      {
+        "region": [
+          0.114954,
+          0.283453,
+          0.88708,
+          0.465468
+        ],
+        "section": "R.25.1 Grade Card",
+        "cells": [
+          "The semester grade card lists (a) registered course credits, (b) each letter grade, (c) each attendance code, (d) cumulative earned credits through that semester by course category, and (e) the CGPA for all courses taken from the first semester."
+        ],
+        "unit": "R.25.1",
+        "pages": [
+          28
+        ]
+      },
+      {
+        "region": [
+          0.153611,
+          0.466187,
+          0.888098,
+          0.661151
+        ],
+        "section": "R.25.2 GPA and CGPA",
+        "cells": [
+          "GPA = (∑ᵢ Cᵢ × GP) / (∑ᵢ Cᵢ). Cᵢ is the credit for the course and GP is the grade point obtained for that course. The denominator sums credits over all courses taken in that semester, including courses with U and W grades. The analogous CGPA uses courses across all semesters completed to that point. The grade card separately shows a CGPA for successfully completed courses, excluding U and W grades."
+        ],
+        "unit": "R.25.2",
+        "pages": [
+          28
+        ]
+      },
+      {
+        "region": [
+          0.153611,
+          0.661871,
+          0.888098,
+          0.697842
+        ],
+        "section": "R.25.3 Grade Card",
+        "cells": [
+          "No class, division or rank will be awarded at the end of the Dual Degree programme."
+        ],
+        "unit": "R.25.3",
+        "pages": [
+          28
+        ]
+      },
+      {
+        "region": [
+          0.114954,
+          0.7,
+          0.885046,
+          0.791367
+        ],
+        "section": "R.26.1–R.26.3 NSO / SSG",
+        "cells": [
+          "Dual Degree students must take either SSG or NSO as an extracurricular programme. The Gymkhana announces NSO / SSG. The requirement should be completed within the first two semesters."
+        ],
+        "unit": "R.26.1-3",
+        "pages": [
+          28
+        ]
+      },
+      {
+        "region": [
+          0.152594,
+          0.792806,
+          0.888098,
+          0.879137
+        ],
+        "section": "R.26.4–R.26.5 NSO / SSG Attendance and Deficiency",
+        "cells": [
+          "R.26.4 The minimum attendance requirement is 85%. R.26.5 If a student falls short, (i) absence on valid grounds is made up in the extra NSO / SSG programmes offered during April of the same year."
+        ],
+        "unit": "R.26.4-5",
+        "pages": [
+          28,
+          29
+        ]
+      }
+    ],
+    "warnings": [
+      "R.24.1 is transcribed as printed. Do not infer a compulsory repeat for U in a core course from the B.Tech version."
+    ],
+    "reviewed_only": true
+  },
+  "btech-ordinance/27": {
+    "sha256": "3e337ce8982e0dfa0bfc54890a7ea0fa79c679dac342f33760c1034538b93191",
+    "verified_regions": [
+      {
+        "region": [
+          0.153611,
+          0.082734,
+          0.888098,
+          0.154676
+        ],
+        "section": "R.23.2 Disposal of Answer Scripts",
+        "cells": [
+          "Course answer scripts shall be preserved by the faculty for six months from the announcement of results, then disposed of as scrap after shredding by the Institute."
+        ],
+        "unit": "R.23.2",
+        "pages": [
+          27
+        ]
+      },
+      {
+        "region": [
+          0.114954,
+          0.159712,
+          0.885046,
+          0.248921
+        ],
+        "section": "R.24.1 B.Tech Course Repetition",
+        "cells": [
+          "A student who earned U or W in a core course must repeat it when it is next offered. A student with U or W in an elective may repeat it to obtain a successful grade. A successfully completed course cannot be repeated."
+        ],
+        "unit": "R.24.1",
+        "pages": [
+          27
+        ]
+      },
+      {
+        "region": [
+          0.114954,
+          0.253237,
+          0.88708,
+          0.435252
+        ],
+        "section": "R.25.1 Grade Card",
+        "cells": [
+          "The semester grade card lists (a) registered course credits, (b) each letter grade, (c) each attendance code, (d) cumulative earned credits through that semester by course category, and (e) the CGPA for all courses taken from the first semester."
+        ],
+        "unit": "R.25.1",
+        "pages": [
+          27
+        ]
+      },
+      {
+        "region": [
+          0.153611,
+          0.435971,
+          0.888098,
+          0.630935
+        ],
+        "section": "R.25.2 GPA and CGPA",
+        "cells": [
+          "GPA = (∑ᵢ Cᵢ × GP) / (∑ᵢ Cᵢ). Cᵢ is the credit for the course and GP is the grade point obtained for that course. The denominator sums credits over all courses taken in that semester, including courses with U and W grades. The analogous CGPA uses courses across all semesters completed to that point. The grade card separately shows a CGPA for successfully completed courses, excluding U and W grades."
+        ],
+        "unit": "R.25.2",
+        "pages": [
+          27
+        ]
+      },
+      {
+        "region": [
+          0.153611,
+          0.631655,
+          0.888098,
+          0.667626
+        ],
+        "section": "R.25.3 Grade Card",
+        "cells": [
+          "No class, division or rank will be awarded at the end of the B.Tech programme."
+        ],
+        "unit": "R.25.3",
+        "pages": [
+          27
+        ]
+      },
+      {
+        "region": [
+          0.114954,
+          0.669784,
+          0.885046,
+          0.818705
+        ],
+        "section": "R.26.1–R.26.3 NCC / NSO / NSS",
+        "cells": [
+          "B.Tech students must take either NCC or NSO / NSS as an extracurricular programme. NCC is unavailable to foreign nationals and women students. NCC must be completed in four semesters, and the Gymkhana announces NSO / NSS. The NCC / NSO / NSS requirement is to be completed within the first four semesters."
+        ],
+        "unit": "R.26.1-3",
+        "pages": [
+          27
+        ]
+      },
+      {
+        "region": [
+          0.152594,
+          0.820144,
+          0.889115,
+          0.927338
+        ],
+        "section": "R.26.4–R.26.5 NCC / NSO / NSS Attendance and Deficiency",
+        "cells": [
+          "R.26.4 The minimum attendance requirement is 85%. R.26.5 If a student falls short, (i) a valid absence is made up in extra NCC / NSO / NSS programmes offered in April of the same year, and (ii) an unauthorized absence is made up during"
+        ],
+        "unit": "R.26.4-5",
+        "pages": [
+          27,
+          28
+        ]
+      }
+    ],
+    "warnings": [
+      "R.26.5 on page 28 mentions NSS in both the four- and two-class wording. Preserve both statements and seek institute clarification for an NSS-specific makeup rate."
+    ],
+    "reviewed_only": true
+  },
+  "btech-ordinance/28": {
+    "sha256": "3e337ce8982e0dfa0bfc54890a7ea0fa79c679dac342f33760c1034538b93191",
+    "verified_regions": [
+      {
+        "region": [
+          0.25941,
+          0.081295,
+          0.886063,
+          0.153237
+        ],
+        "section": "R.26.4–R.26.5 NCC / NSO / NSS Attendance and Deficiency",
+        "cells": [
+          "the following year. The ordinance says an NCC deficiency is made up in NSO / NSS at four times the deficiency, and reads 'each NCC / NSS class missed will be made up by four NSO classes.' The next sentence says an NSO / NSS deficiency is made up at two classes for each class missed."
+        ],
+        "unit": "R.26.4-5",
+        "pages": [
+          27,
+          28
+        ]
+      }
+    ],
+    "warnings": [
+      "R.26.5 on page 28 mentions NSS in both the four- and two-class wording. Preserve both statements and seek institute clarification for an NSS-specific makeup rate."
+    ]
+  },
+  "dd-ordinance/29": {
+    "sha256": "f8d29e22224cf961f5343b3f683a7e19924dc1912ada8207086f79ac4a7edaff",
+    "verified_regions": [
+      {
+        "region": [
+          0.219736,
+          0.081295,
+          0.884028,
+          0.117986
+        ],
+        "section": "R.26.4–R.26.5 NSO / SSG Attendance and Deficiency",
+        "cells": [
+          "(ii) A deficiency in NSO / SSG classes is made up at two classes for each class missed."
+        ],
+        "unit": "R.26.4-5",
+        "pages": [
+          28,
+          29
+        ]
+      }
+    ],
+    "warnings": []
+  }
+}

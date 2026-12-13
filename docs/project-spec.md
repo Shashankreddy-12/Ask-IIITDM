@@ -8,6 +8,10 @@ Help students, applicants and staff answer questions about IIITDM Kancheepuram u
 
 The current deliverable is a reproducible local Python environment, PostgreSQL with pgvector, API health and readiness probes, and verification tests. The following product requirements describe future work. No RAG schema or retrieval pipeline exists in this phase.
 
+## Phase 1 development freeze
+
+Phase 1 is approved for limited development use, with 14 of 15 original acceptance criteria passed. Unrestricted release readiness remains incomplete. The frozen corpus contains 24 PDFs, 581 physical pages, 492 usable pages, 905 fixed chunks, and 1,417 structured chunks. The offline suite passed 73 tests. The [coverage limitations registry](../data/coverage_limitations.json) records where future answers must abstain or qualify their evidence.
+
 ## Mandatory product requirements
 
 1. **Public sources and ingestion.** Accept publicly accessible institutional documents from approved IIITDM sources. Record the source URL, title, publication or effective dates when known, retrieval time, and content hash. Retain provenance when detecting duplicates and revisions. Exclude private records and restricted material.

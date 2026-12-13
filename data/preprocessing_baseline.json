@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "baseline": "phase-1.2-limited-development",
+  "frozen_on": "2026-12-13",
+  "readiness": {
+    "development": "approved_limited_use",
+    "unrestricted_release": "incomplete"
+  },
+  "original_acceptance": {
+    "passed": 14,
+    "total": 15
+  },
+  "coverage_registry": "data/coverage_limitations.json",
+  "corpus": {
+    "pdfs": 24,
+    "physical_pages": 581,
+    "usable_pages_per_strategy": 492,
+    "fully_quarantined_pages": 81,
+    "fixed_chunks": 905,
+    "structured_chunks": 1417
+  },
+  "verification": {
+    "tests_passed": 73,
+    "repeat_output_hashes_matched": true
+  },
+  "preprocessing": {
+    "strategy": "both",
+    "config": {
+      "size": 400,
+      "overlap": 50
+    },
+    "dpi": 300,
+    "model_limit_tokens": 512,
+    "overlap_applies_to": "fixed"
+  },
+  "tokenizer": {
+    "model": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "path": "scripts/preprocessing/assets/tokenizer.json",
+    "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+  },
+  "tools": {
+    "python": "3.10.11",
+    "tesseract": "5.5.5",
+    "PyMuPDF": "1.28.2",
+    "pdfplumber": "0.11.10",
+    "Pillow": "12.3.0",
+    "pytesseract": "0.3.13",
+    "tokenizers": "0.23.3",
+    "pydantic": "2.14.4"
+  },
+  "input_evidence_sha256": {
+    "data/manifest.json": "9cddb158a292cdd97ae826cfa1266261a085bd289853873a2daa4293d905ee86",
+    "data/processed/dataset_audit.json": "8db48a791f07af56f7b25f75385d37f1bff20e400098279c5329926e9daedb07",
+    "data/processed/page_audit.jsonl": "8676227b846202649d0386a19af0a3c0e17eb947f57ae8443a64c3db8403f945",
+    "data/inspection_notes.json": "dccc008ec403af5c390269a974a8b8bf04835de93235c2b4e8c472b03d6acfb6",
+    "data/preprocessing_reviews.json": "d209cd396b5f245547b75679da09ae8d24ccc3524c066496034f779cb9875060"
+  },
+  "source_pdf_sha256_by_document_id": {
+    "bt-cse-2020": "0cfe42f2574569487e80346597984444643b4b55baba870d3b0ea8d6fc24da6c",
+    "bt-cse-2025": "1ced9524d425a197cd4a44507f5dd1dd445edab93c64a9dfa7a59ba094704bf5",
+    "bt-cse-ai-2020": "350ab69b11df9d8822ed722384c00e9de3efce4deb700c14ed58425c86084862",
+    "bt-cse-ai-2025": "473bbfffdd1d8c9a797360e3c3954abbe9a118f9af8d6cd7da83e385df7344dd",
+    "bt-ece-2020": "a0f57b942203744d181193b40ead61cca29533c576d005b1c54ec9df7e0f19c5",
+    "bt-me-2020": "a2a1c5b8ead8ce05df5ad22330d4a6d984c2a1c2f50d80b94c60dea894bc5fcc",
+    "bt-me-2025": "1b182cfda88394ce730a37c17ddb3a369c4e2d0ceca690bf5914ee3e4db820e4",
+    "bt-sm-2020": "f70ffe3e4796d69bdfe57da0e287c83494304b7f1e449d4cdb4c5e5d3af906c3",
+    "bt-sm-2025": "b7cf3567522146892c5c1c74f178ef4f8f549f47223718eb0fa6e76c12f80ce7",
+    "bt-de-2025": "d60316532ce5106b125520f71d4d348bb55f271f834a1010faeed4f42fcc0d92",
+    "bt-ep-2025": "438ce29c4c00e4252bf2bb58e72450cc87ec62adc7665672fede7136651b1874",
+    "btech-ordinance": "3e337ce8982e0dfa0bfc54890a7ea0fa79c679dac342f33760c1034538b93191",
+    "dd-ordinance": "f8d29e22224cf961f5343b3f683a7e19924dc1912ada8207086f79ac4a7edaff",
+    "attendance-jul-nov-2026": "4eaf274ddf01b6a35a876b1bdd3cb3554e193df3d2ce8d22956dd165a6fcaede",
+    "attendance-jan-may-2026": "4f3acacfb1b607bcd8a3bf1b811a4d18439a9472f9c53b344ba7f6287338102b",
+    "grading-jan-may-2026": "426c56658f54477b67a2442dbe66ba22f5cece37266f30ad3d71c02bdefcbe67",
+    "academic-misconduct": "c9a70655984f03af023fa6947c8e6356cfa2d55d07a671a7a39371ec7d890661",
+    "grading-jul-nov-2025": "63aea805275ff5693ff57f54c8ecb95e5cc2a80fec36ebc0d9245314668bed07",
+    "registration-jul-nov-2025": "a7b0cca2fc10d880bd8a0b030fefbf055c592abc74ce640dbafc3079d949db13",
+    "calendar-jul-nov-2026-new": "29e6d261c85ea6f79115fe4b3af1198dbae0010faf5fb426d1267a9cd2c45e8b",
+    "calendar-jul-nov-2026-other": "174b0fad74dcdf43a379851c90f607414fced94ef85c274fe9d0d16f81f8a18a",
+    "calendar-jan-may-2026": "4f831c329e3e44597e424a9eda8df3817b48e7dc282fb0552dcea64862ec975a",
+    "freshers-handbook-2024": "557554b7a1fa35a4bd2c58664da5397f3cf9d2d3cb9b6830b8487094736f9ea9",
+    "faq-2025": "027409b84c46b82a200e7f39c190cbac6de306185da0526a2b18667403add45d"
+  },
+  "output_sha256": {
+    "data/processed/chunks_fixed.jsonl": "14762dc8260a0ed2312e70a469628726a1aa1a1c64879f8ec38496480fa8f975",
+    "data/processed/chunks_structured.jsonl": "ac0ceb9b755b9e0cd004b3c6396d11bf3335bb62d52f28564576f2cdced846d7",
+    "data/processed/cleaned_pages.jsonl": "f5b9ca25c2813114d1cafdbd8137548d3c74723a918a2cf87e1ea2598f3bfe8c",
+    "data/processed/extracted_pages.jsonl": "c981d26fbd02efb936a8080acc477aab124ce8373c744f12ad736e60a52019ec"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "baseline": "phase-1.2-limited-development",
+  "page_numbering": "one-based physical PDF pages",
+  "source_index": "data/manifest.json",
+  "limitations": [
+    {
+      "id": "btech_branch_transfer_eligibility_timing",
+      "status": "quarantined_regions",
+      "sources": [
+        {"document_id": "btech-ordinance", "pages": [21], "section": "R.5.1 Branch Transfer and R.5.2–R.5.6"},
+        {"document_id": "btech-ordinance", "pages": [20], "section": "R.5.1 Degree Conversion, context only"}
+      ],
+      "limitation": "The p. 21 cross-reference points to the degree-conversion row. The inherited conditions are unclear, and the table's first-year wording is unresolved against R.5.2's first-semester wording.",
+      "safe_answering": {
+        "action": "abstain",
+        "guidance": "Do not give a definitive branch-transfer eligibility rule or deadline, or apply degree-conversion criteria to branch transfer. Cite both pages when explaining the ambiguity and refer to Institute Academic Affairs for confirmation."
+      }
+    },
+    {
+      "id": "btech_nss_makeup_rate",
+      "status": "conflicting_source",
+      "sources": [
+        {"document_id": "btech-ordinance", "pages": [27, 28], "section": "R.26.5"}
+      ],
+      "limitation": "The continuation on p. 28 mentions NSS in both the four-class and two-class statements.",
+      "safe_answering": {
+        "action": "present_conflict",
+        "guidance": "If relevant, give both statements with their source context and cite both pages. Do not choose a single rate or substitute the Dual Degree NSO/SSG rule. Refer to the Institute for an NSS-specific rate."
+      }
+    },
+    {
+      "id": "historical_regulation_applicability",
+      "status": "applicability_unverified",
+      "sources": [
+        {"document_id": "btech-ordinance", "scope": "document"},
+        {"document_id": "dd-ordinance", "scope": "document"}
+      ],
+      "limitation": "The reviewed historic ordinance versions do not establish current applicability or supersession for a particular cohort.",
+      "safe_answering": {
+        "action": "qualify_or_abstain",
+        "guidance": "Identify the programme and cohort and cite the exact provision used. Describe the rule as historical or version-specific unless applicable official evidence confirms it. Ask for missing scope or abstain from giving a current rule."
+      }
+    },
+    {
+      "id": "curriculum_coverage",
+      "status": "quarantined_pages",
+      "sources": [
+        {"document_id": "bt-cse-2020", "pages": [16]},
+        {"document_id": "bt-cse-2025", "pages": [5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]},
+        {"document_id": "bt-cse-ai-2025", "pages": [5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]},
+        {"document_id": "bt-me-2025", "pages": [5, 10, 11, 12, 13, 14, 18]},
+        {"document_id": "bt-sm-2025", "pages": [5, 10, 11, 12, 13, 14, 18]},
+        {"document_id": "bt-de-2025", "pages": [5, 10, 11, 12, 13, 14]},
+        {"document_id": "bt-ep-2025", "pages": [5, 10, 11, 12, 13, 14, 18]}
+      ],
+      "limitation": "Course forms, continuations, references and layout gaps can affect credit and L/T/P values, prerequisites, syllabus details and reading lists.",
+      "safe_answering": {
+        "action": "answer_only_with_verified_scope",
+        "guidance": "Use verified evidence for the exact programme and curriculum version. Disclose missing rows or continuations. Abstain from unsupported totals, prerequisites or exhaustive lists, and avoid filling gaps from another version."
+      }
+    },
+    {
+      "id": "hindi_ordinance_coverage",
+      "status": "quarantined_pages",
+      "sources": [
+        {"document_id": "btech-ordinance", "pages": [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]},
+        {"document_id": "dd-ordinance", "pages": [1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]}
+      ],
+      "limitation": "Hindi wording and equivalence to the English provisions remain unverified.",
+      "safe_answering": {
+        "action": "abstain_from_language_comparison",
+        "guidance": "Avoid assertions about the quarantined Hindi wording or equivalence. Use verified English evidence with an explicit language and version caveat when suitable. Seek a verified translation for Hindi-specific claims."
+      }
+    },
+    {
+      "id": "handbook_club_coverage",
+      "status": "quarantined_pages",
+      "sources": [
+        {"document_id": "freshers-handbook-2024", "pages": [14], "section": "Technical clubs"}
+      ],
+      "limitation": "The club columns have an unresolved reading order.",
+      "safe_answering": {
+        "action": "qualify_or_abstain",
+        "guidance": "Avoid a complete club list or a club-to-description mapping from the held page. Cite corroborating eligible evidence and disclose the gap, or abstain when no reliable source supports the requested detail."
+      }
+    }
+  ]
+}

@@ -105,6 +105,27 @@ On a changed refresh the prior valid file is retained under `data/raw_pdfs/.vers
 
 Scan and blank flags are heuristic. Sparse pages can contain photos or visible text that the extractor missed. No OCR, table extraction, cleaning, chunking or database writes occur.
 
+## Preprocess and chunk the audited corpus
+
+**Phase 1 is approved and frozen for limited development use.** The original acceptance score is **14/15**. Unrestricted release readiness remains incomplete. The frozen corpus contains **24 PDFs, 581 physical pages, 492 usable pages, 905 fixed chunks, and 1,417 structured chunks**. The offline suite passed **73 tests**.
+
+Use the [coverage limitations registry](data/coverage_limitations.json) to decide when evidence requires abstention, clarification, or a qualified answer. The [frozen baseline](data/preprocessing_baseline.json) records exact settings and artifact hashes. The commands below document how the artifacts were produced. The freeze uses the existing local outputs.
+
+Install the pinned Python dependencies in the existing environment. Install Tesseract 5 with English and Hindi language data, then verify the executable with `tesseract --version` and `tesseract --list-langs`. If the executable is outside PATH, set `$env:TESSERACT_CMD` to its full path. The script also detects the Windows conda-forge installation used here under `.venv/ocr-tools/engine`. See the [Tesseract installation guide](https://tesseract-ocr.github.io/tessdoc/Installation.html).
+
+On Windows, the UB Mannheim package is available through `winget install --id UB-Mannheim.TesseractOCR --exact`. Check the language list after installation. With an existing Micromamba installation, the portable alternative is `micromamba create -p .venv/ocr-tools/engine -c conda-forge tesseract=5.5.5`. The known portable layout supplies `Library/bin/tesseract.exe` and `share/tessdata`.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r apps/api/requirements.txt
+.\.venv\Scripts\python.exe -m scripts.preprocess_documents
+.\.venv\Scripts\python.exe -m scripts.preprocess_documents --reprocess
+.\.venv\Scripts\python.exe -m scripts.preprocess_documents --document-id bt-cse-2025 --strategy structured --chunk-size 400 --overlap 50 --dpi 300
+```
+
+The archived dataset and page audit are required inputs. A changed or missing PDF stops the run before output publication. Re-audit a changed source and review its page-specific overrides before using it. The offline BGE tokenizer definition is pinned to [BAAI revision 5c38ec7](https://huggingface.co/BAAI/bge-small-en-v1.5/tree/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a) and checked by SHA-256. The definition contains the tokenizer vocabulary and configuration.
+
+Full runs write extracted pages, cleaned pages, both chunk files and a report in `data/processed/`. Subsets and single-strategy runs use keyed directories under `data/processed/preprocessing_runs/`. Confirm replacement with `--reprocess` when repeating a configuration. The OCR cache keeps local word-level evidence keyed by rendered pixels and OCR settings. Original PDFs and all runtime text remain local. See the [preprocessing evaluation](docs/preprocessing-report.md) for review coverage and unresolved content.
+
 ## Project notes
 
 - [Project specification](docs/project-spec.md) covers the planned assistant and evaluation.

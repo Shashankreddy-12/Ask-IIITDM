@@ -1,0 +1,5 @@
+# These inputs are identified by their raw SHA-256 in the frozen baseline.
+/data/manifest.json -text
+/data/inspection_notes.json -text whitespace=cr-at-eol
+/data/preprocessing_reviews.json -text whitespace=cr-at-eol
+/scripts/preprocessing/assets/tokenizer.json -text

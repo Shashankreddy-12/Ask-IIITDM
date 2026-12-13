@@ -23,6 +23,16 @@ The [pgvector project's image](https://github.com/pgvector/pgvector#docker) supp
 
 The development bootstrap role is local to this setup. A deployed service will require a separate least-privilege application role. No application tables, vector columns or indexes are defined here.
 
+## Offline preprocessing
+
+Phase 1 is frozen and approved for limited development use. The [coverage limitations registry](../data/coverage_limitations.json) and [frozen baseline](../data/preprocessing_baseline.json) define the available evidence and its reproducibility record. Future answers must respect source scope, quarantine, and the safe answering behaviour recorded for each limitation. Unrestricted release readiness remains incomplete.
+
+The preprocessing CLI checks each source against the Phase 0C audit, then reads physical pages with PyMuPDF. It retains native text, geometry, structured table groups and OCR evidence. A PDF hash protects every reviewed exception. Publishing reviewed OCR also requires a match on the OCR transcript hash. Calendar dates are reconstructed from grid coordinates, month headers and printed weekdays. The three original calendar grids and their term labels remain the citation sources.
+
+Cleaning preserves source spelling and academic identifiers. Chunk spans are half-open character offsets into the numbered segments in the cleaned page JSONL. Fixed windows use BGE token offsets and can span adjacent pages of one document. The structured strategy uses clause and table boundaries, repeats the available table header, and records any row it must withhold because the row exceeds 512 tokens. Both strategies count the final text with special tokens and any prefix.
+
+Each strategy uses the same quality gate before chunking. Review pages, blank pages and photo pages keep their page records. The misconduct policy has a reviewed opening passage and a separate record of the unresolved sanction grids. The structured strategy uses the overlap setting only as part of the recorded configuration. Fixed windows use it to select the next token offset.
+
 ## Future boundaries
 
-The planned ingestion path will retain document versions and source locations through extraction and chunking. The planned query path will combine vector and lexical rankings, rerank passages, and return cited answers or abstain. See the [specification](project-spec.md) for the intended behavior. Neither path is implemented in Phase 0B.
+The planned query path will combine vector and lexical rankings, rerank passages, and return cited answers or abstain. See the [specification](project-spec.md) for the intended behavior.

@@ -49,3 +49,39 @@ Reviewed rendered pages from curricula, ordinances, all six circulars, calendars
 The [audit](dataset-audit.md) found 24 distinct valid PDFs, 581 pages, 493 rich and 88 sparse pages, 11 likely scans, 3 possible blanks, 10 OCR candidates after review and no extraction exceptions. No OCR was run. These are extraction diagnostics, not a validation of every page's content.
 
 The full offline suite passed 41 tests with the existing upstream OpenTelemetry deprecation warning. Live health and readiness returned HTTP 200. The database still reported PostgreSQL 16.16, pgvector 1.0.0 and distance 5. No schema or API changes were made.
+
+## Phase 1 · Document preprocessing and chunking
+
+The 41 baseline tests passed before editing. Added pdfplumber, pytesseract, Pillow and tokenizers to the existing environment. The Windows machine-wide Tesseract installer reported that the operation was canceled, and WinGet offered no user-scope installer. A project-local conda-forge Tesseract 5.5.5 installation provided English and Hindi. The BGE tokenizer definition is vendored at BAAI revision `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a` and verified on load.
+
+The first five-document pilot exposed a continued curriculum table that needed its preceding semester context. It also surfaced OCR errors in form codes, ordinals and a course code. Visually checked corrections require matching PDF and OCR hashes. Calendar parsing pairs a date and event inside the same month columns and compares the computed weekday to the grid. In the January-May 2026 calendar, two E-Summit labels overprint weekend markers. Their reviewed dates are bound to that PDF hash.
+
+Targeted OCR recovered text from the fragmented images on the sparse 2025 curriculum pages. Several course and reference grids still need cell-by-cell checking. The misconduct scan illustrates the same failure on a critical policy. Its verified opening passage can be chunked, while the definitions, procedure and sanction grids retain their review warnings. The two ordinances have unresolved Hindi text and use a different source scope from the 2025 FAQ. See [the preprocessing report](preprocessing-report.md) for exact execution results and the release verdict.
+
+Live regression checks after starting Docker Desktop returned HTTP 200 on both endpoints, PostgreSQL 16.16, pgvector 1.0.0 and Euclidean distance 5.
+
+The final two runs took 332.67 and 271.20 seconds with the OCR cache. All four JSONL hashes matched. The suite passed 62 tests with the pre-existing upstream warning, and the measured corpus contained 486 usable pages. Phase 1 remains incomplete pending review of the critical misconduct tables.
+
+## Phase 1.1 · Targeted preprocessing correction
+
+Re-rendered academic misconduct pp. 1–4 and checked the definitions, procedure and sanctions by cell. The existing PDF hash review registry now contains the verified cells and their page regions. A reviewed chunk keeps cross-page sanction 5 together, including both original pages and the governing p. 4 proviso. The same proviso accompanies sanctions 3 and 4. The raw OCR evidence is retained for comparison.
+
+Reviewed both ordinance grade grids, including the wrapped Dual Degree W cell. Investigated all 87 prior review entries, the 39 distinct texts among the 191 short structured chunks and the five withheld syllabus rows. The short-chunk changes focus on recurring branding and heading context. The long-row correction uses the recovered course and contents labels while keeping source offsets. The three English ordinance pages detailed in the preprocessing report continue to gate the overall Phase 1 verdict.
+
+The test suite passed 69 tests with the existing upstream deprecation warning, and pip check passed. The unchanged Phase 0B service returned HTTP 200 from both probes, PostgreSQL 16.16, pgvector 1.0.0 and vector distance 5.
+
+The two full corrective runs took 348.04 s and 298.31 s and produced byte-identical page and chunk files. Both strategies cover 489 pages and all 24 documents. The 885 fixed and 1,402 structured chunks had no empty content, duplicate IDs or token-limit violations. The original PDFs match their audited hashes. The release verdict remains incomplete pending the identified English ordinance checks.
+
+## Phase 1.2 · Targeted ordinance correction
+
+Reviewed original B.Tech physical pp. 20–22 and 27–28 and Dual Degree pp. 27–29. Cropped the R.5.1 table and both fractions at high resolution. Added hash-bound regions for B.Tech registration, the programme-specific repetition rules, GPA/CGPA, and extracurricular attendance. Atomic reviewed units preserve the adjoining pages for R.7.1, both R.26.5 continuations, and Dual Degree R.23.1. The three targeted pages add usable material. The B.Tech branch-transfer regions remain withheld because the conversion cross-reference and timing are unresolved. The B.Tech NSS makeup wording retains both statements and carries an explicit clarification warning.
+
+The complete test suite passed 73 tests and pip check passed. The live API and PostgreSQL/pgvector checks matched the previous baseline. Phase 0C source hashes and all page identities matched. This correction retained every other held page and did not expand the scope to curriculum, Hindi or handbook review.
+
+The two full runs took 326.46 s and 305.92 s with the OCR cache. Extracted, cleaned, fixed and structured JSONL hashes matched across the two runs and on disk. Both strategies cover 492 physical pages from 24 PDFs. The fixed strategy produced 905 chunks and the structured strategy produced 1,417 chunks, with zero empty chunks, duplicate IDs or model-limit violations. Phase 1 remains incomplete because the source leaves the B.Tech branch-transfer eligibility scope and timing unresolved.
+
+## 2026-12-13 · Phase 1 limited development freeze
+
+Approved Phase 1 for limited development use. The original acceptance score is 14/15 and unrestricted release readiness remains incomplete. Froze the existing corpus of 24 PDFs, 581 physical pages, 492 usable pages, 905 fixed chunks and 1,417 structured chunks. The offline regression suite passed 73 tests with the existing upstream deprecation warning.
+
+Recorded the source references and safe answering behaviour in the [coverage limitations registry](../data/coverage_limitations.json). The [frozen baseline](../data/preprocessing_baseline.json) records the configuration, tokenizer, input and output hashes. Git attributes preserve the exact hashed bytes of the tokenizer and tracked inputs across checkouts. This freeze is a documentation and repository change. The existing preprocessing outputs are the frozen artifacts.
