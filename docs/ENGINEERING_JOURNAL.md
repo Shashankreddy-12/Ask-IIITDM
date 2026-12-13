@@ -1,0 +1,223 @@
+# Ask-IIITDM engineering journal
+
+This guide supports personal ownership of an AI-assisted implementation. Use it to trace code, explain trade-offs, and practise debugging. The implementation baseline is Git `7ec56ee`. For current scope and measured corpus coverage, see [project state](PROJECT_STATE.md).
+
+**Evidence labels.** *Verified code* means the behaviour is visible in the checkout. *Reported* means a test or run was recorded. *Theoretical alternative* means the repository contains no comparison experiment. Decision origins identify documented confirmations or implementation discoveries. Where the chooser is unknown, the origin is marked unresolved. Git authorship alone cannot establish who designed a feature.
+
+**Personal mastery · unverified.** Exercises and teach-back prompts stay unchecked until I report completing them.
+
+## Phase 0A · Environment and Git
+
+### A–C. Objective, build and flow
+
+Create a reproducible local starting point. Git preserves source and configuration templates. The README describes project-local Python on Windows and installs pinned dependencies using the environment's interpreter. Git ignore rules separate local credentials, downloaded files, generated artifacts and caches from the repository. The checkpoint includes these foundations alongside Phase 0B and 0C. No separate Phase 0A execution report or commit is available. [Setup](../README.md) · [Build log](build-log.md)
+
+### D. Important components
+
+| Component | Inputs, outputs and failure cases |
+|---|---|
+| [README · Windows setup](../README.md#first-setup-on-windows) | System Python and the requirements file produce a local environment. Calling the environment interpreter explicitly keeps Python and pip aligned. Missing tools or installing into the system interpreter can make the documented commands fail. |
+| [Git ignore rules](../.gitignore) and [environment template](../.env.example) | The template exposes configuration keys and placeholder values. Real settings live in an ignored local file. Ignore rules govern untracked files. A secret already in Git's index or history requires separate handling. |
+
+### E. Decisions and alternatives
+
+| Decision | Problem, trade-off and evidence | Origin |
+|---|---|---|
+| Project-local virtual environment and exact dependency pins | Helps reproduce the Windows setup and avoid system-package collisions. It creates a local recreation step. A lockfile or development container is a theoretical alternative. The pinned environment passed `pip check`, but cross-platform reproducibility was not measured. | Unresolved. The setup is recorded and the original comparison rationale is absent. |
+| Track templates and source. Ignore machine-local data. | Reduces accidental disclosure and keeps large artifacts out of history. A fresh checkout needs local inputs and credentials. A private artifact store is a theoretical alternative. The freeze index was checked for excluded paths. | Developer-confirmed repository constraint. |
+
+### F–G. Debugging and concepts
+
+Phase 0A has no standalone recorded incident. A later setup regression demonstrates the boundary. Windows Git line-ending conversion could change SHA-256 for byte-pinned inputs. The freeze added path-specific attributes and verified the tracked bytes. Use `git status` for the worktree and staging state, `git ls-files` for tracked paths, and `git check-ignore` for the rule behind an exclusion. [Freeze log](build-log.md#2026-12-13--phase-1-limited-development-freeze) · [Git attributes](../.gitattributes)
+
+### H. Interview questions
+
+1. **Why use `.venv\Scripts\python.exe -m pip`?** It installs into the interpreter that runs the project's tests and commands.
+2. **Why keep exact direct pins?** They make the verified dependency set easier to reproduce. The project still depends on platform and transitive dependency resolution.
+3. **What does Git ignore protect?** Untracked paths matching the rules. It does not retroactively remove tracked content.
+4. **Why can a Git checkout change a digest?** Line-ending conversion can change bytes without changing the displayed text.
+5. **What did Phase 0A itself verify?** The available evidence is shared setup documentation and the first checkpoint. No standalone test run is recorded.
+
+### I–K. Personal ownership
+
+- [ ] **Exercise.** Identify the interpreter path and package location in a fresh shell. Predict whether activation changes the explicit interpreter command, then check.
+- [ ] **Exercise.** Compare `git check-ignore` and `git ls-files` for the environment template, a dummy ignored filename, and an existing placeholder. Use only fabricated paths or values.
+- [ ] **Teach-back.** Explain the purpose, trace setup, compare an alternative, explain the files, describe the line-ending failure, and diagnose an interpreter mismatch independently.
+
+**My reflections.** I understand ___ · I found ___ difficult · I would change ___ · I still need to learn ___.
+
+## Phase 0B · API and data service
+
+### A–C. Objective, build and flow
+
+Provide a local API and prove the vector-capable database is reachable. Compose initializes PostgreSQL with the `vector` extension and checks service readiness. Uvicorn serves FastAPI. `/health` checks process liveness. `/ready` uses a database dependency to connect and query the extension catalog. Reported verification covered five automated tests, two live 200 responses, an isolated 503, and a vector distance of 5. The database is infrastructure for later retrieval. [Build log](build-log.md#2026-12-11--phase-0b)
+
+### D. Important code
+
+| Component | Input → output, logic and failure cases |
+|---|---|
+| [`Settings`](../apps/api/app/core/config.py), line 10 | Root `.env` and environment values → typed settings. Resolves the root from the module path and masks the database URL in representations and validation errors. Missing config fails validation. |
+| [`database_ready`](../apps/api/app/db/readiness.py), line 7 | Settings → boolean. Connects with a three-second timeout, sets a three-second statement timeout and checks `pg_extension`. The context manager closes the connection. Missing vector, invalid settings or psycopg errors return false. |
+| [`ready`](../apps/api/app/main.py), line 20 | Dependency result → HTTP 200 `ready` or 503 `not_ready`. The API response withholds raw connection errors. `health` is independent. |
+| [Compose and extension init](../docker-compose.yml) | Environment and image → loopback database, named volume and health check. The init script enables `vector` when a new data directory is initialized. Existing volumes require a separate check if initialization was incomplete. |
+
+### E. Decisions and alternatives
+
+| Decision | Problem, trade-off and evidence | Origin |
+|---|---|---|
+| Split liveness and readiness, with bounded database work | Readers can tell if the API runs while the database is unavailable. The additional probe needs monitoring. A combined endpoint or a cached DB check is theoretical. The independent health and 503 paths were tested. | Unresolved original chooser. Probe semantics and timeout settings are implemented. |
+| Use Compose, a loopback bind and a named volume | Reproducible local DB and persistent data with limited network exposure. Docker must be running. Native PostgreSQL or a managed database are theoretical. A live smoke check verified the setup. | Unresolved original chooser. The documented scope is local development. |
+| Mock the database in HTTP tests and run a separate SQL smoke test | Mocks make connection errors and missing extensions repeatable. A live check covers actual service wiring. Full integration-only testing is theoretical. Both layers passed recorded verification. | Implementation discovery. The build log records moving off the deprecated test client path. |
+
+### F–G. Debugging and concepts
+
+- **Connection refused during setup.** Docker Desktop was stopped, and sandbox access also prevented some host checks. Starting Desktop and using host access allowed the live probes and SQL smoke test to run. The smoke result validates the extension and a sample operator. It supplies no evidence about semantic retrieval quality.
+- **Test client warning.** The initial client path produced an HTTPX-related deprecation warning. In-process API tests now use HTTPX ASGI transport. The separate upstream OpenTelemetry warning remains. [Build log](build-log.md#2026-12-11--phase-0b)
+
+A connection timeout bounds connection establishment. A statement timeout bounds DB execution after connecting. An extension catalog check establishes installation in the selected database. A volume persists DB files across container recreation. [Architecture](architecture.md)
+
+### H. Interview questions
+
+1. **What happens if PostgreSQL stops?** The API can still return health 200. Readiness returns 503.
+2. **Why query `pg_extension`?** A working SQL connection alone cannot establish that the required extension is installed.
+3. **Do the two timeouts provide a single three-second deadline?** They bound separate stages.
+4. **Why generic readiness errors?** They prevent credentials and driver details from leaking through an endpoint.
+5. **What does the vector result of 5 verify?** The extension can execute the sample Euclidean distance operator on literal vectors.
+6. **Why keep an integration check if HTTP tests pass?** The HTTP tests replace the database connection. The smoke check exercises the real stack.
+
+### I–K. Personal ownership
+
+- [ ] **Exercise.** Sketch what happens when `psycopg.connect` or the extension query fails. Locate the tests for each case and explain how cleanup is asserted.
+- [ ] **Exercise.** Work out the smoke-check distance by hand. Then explain what changes if a persistent volume already exists without `vector`.
+- [ ] **Teach-back.** Explain the objective, trace both endpoints, compare a deployment alternative, explain `database_ready`, recount a failure and diagnose a probe error safely.
+
+**My reflections.** I understand ___ · I found ___ difficult · I would change ___ · I still need to learn ___.
+
+## Phase 0C · Corpus collection and audit
+
+### A–C. Objective, build and flow
+
+Build a reproducible official-source corpus and expose its quality gaps. Pydantic validates identities, metadata, filenames and official HTTPS URLs. The downloader validates redirects and candidate bytes before publication, records status and hashes, and keeps a prior version on a successful changed refresh. The separate audit records PDF and page diagnostics without OCR or exporting page text. Reported results include 24 distinct PDFs, 581 pages, 10 OCR candidates after review, two full skips of 24 existing PDFs and 41 passing tests. [Dataset audit](dataset-audit.md) · [Build log](build-log.md#2026-12-11--phase-0c)
+
+### D. Important code
+
+| Component | Input → output, logic and failure cases |
+|---|---|
+| [`Document` and `Manifest`](../scripts/documents.py), lines 36 and 68 | JSON → validated source records. Rejects invalid official URLs, unsafe filenames and duplicate IDs or filenames. Metadata may be explicitly unknown. Valid metadata shape still requires evidence for applicability. |
+| [`fetch`](../scripts/download_documents.py), line 48 | Session and official URL → validated temporary PDF or error. Validates each redirect, requires HTTP 200, caps streamed size and checks PDF signature and readability. Invalid destinations, partial bodies and oversized files fail. |
+| [`download`](../scripts/download_documents.py), line 84 | Document, destination and previous report row → status with provenance. Skips a valid local copy by default, retries selected transient failures and uses atomic replacement. Failed refreshes keep the prior valid file. |
+| [`audit_document` and `inspect_page`](../scripts/audit_documents.py), lines 41 and 27 | PDF plus limits and visual notes → document summary and one-based page rows. Uses extracted length and image coverage as heuristics, preserves page errors, and rejects stale hash-bound notes. A photo can resemble a scan. |
+
+### E. Decisions and alternatives
+
+| Decision | Problem, trade-off and evidence | Origin |
+|---|---|---|
+| Curated HTTPS manifest and per-hop host validation | Keeps source selection auditable and prevents accidental source drift. Public material outside the allowlist needs an explicit scope decision. A crawler is theoretical. Redirect tests validate the boundary. | Developer-confirmed official-source scope. URL rules were implemented within that scope. |
+| Sequential bounded fetches, hash deduplication and local version archive | Protects existing copies and records byte changes. Exact hashes do not detect semantically equivalent rewrites. Parallel fetches and conditional HTTP requests are theoretical. Skips and preservation were verified. | Unresolved original chooser. Exact timeout, retry and size thresholds have no recorded comparative study. |
+| Audit first, with hash-bound visual exceptions | Makes extraction risks visible without OCRing every page. Visual exceptions take human effort and become stale with changed bytes. Full-page OCR is a theoretical alternative to this audit stage. | Implementation discovery, motivated by actual calendar, curriculum and photo findings. |
+
+### F–G. Debugging and concepts
+
+- **A calendar URL returned 404.** The official listing supplied a different path. The corrected HTTPS URL returned 200, the heading matched the intended term, and the download history retained both outcomes. Public links can change again.
+- **Photo flagged as a scan.** Handbook p. 20 had a large image and little text. Rendered inspection showed a photo. A hash-bound note excludes it from OCR candidates. The generic heuristic can still misclassify other layouts.
+- **Dates and reading order disagreed.** Two calendar names and printed terms differed, and flat calendar text lost grid relationships. Metadata retained the printed term with the conflict recorded. The layout issue became Phase 1 work. [Audit caveats](dataset-audit.md#visual-findings-and-metadata-caveats)
+
+**Revision terms.** A hash identifies exact bytes. A source URL points to a location that may change. An atomic file replacement limits exposure to partial writes. A scan flag indicates a candidate rather than confirming whether OCR will be useful.
+
+### H. Interview questions
+
+1. **Why validate redirects after validating the manifest?** A trusted initial URL can redirect elsewhere.
+2. **What makes a downloaded file publishable?** An allowed destination, successful status and size checks, a PDF signature, and successful opening.
+3. **What does a matching hash establish?** Byte identity, without proving completeness, relevance or official applicability.
+4. **When can refresh replace a local PDF?** After the new content passes validation and a prior good version is preserved.
+5. **Why can low text count be misleading?** Photos, sparse layout, damaged fonts and image-based text can all yield few characters.
+6. **Why retain unknown policy fields?** A curriculum year, filename or issue date cannot establish the scope of an academic rule.
+
+### I–K. Personal ownership
+
+- [ ] **Exercise.** Pick `calendar-jan-may-2026` and trace its manifest identity, historical HTTP failure, replacement URL and final digest using existing reports.
+- [ ] **Exercise.** Predict the audit result for a synthetic page with 30 characters and 70% image coverage. Explain how a reviewed photo exception would change its OCR candidacy.
+- [ ] **Teach-back.** Explain the objective, trace a source through download and audit, compare a crawler, explain one core function, recount a real failure and design a safe mock to reproduce it.
+
+**My reflections.** I understand ___ · I found ___ difficult · I would change ___ · I still need to learn ___.
+
+## Phase 1 · Preprocessing, corrections and freeze
+
+### A–C. Objective, build and flow
+
+Turn audited PDFs into reproducible, citation-ready evidence units. The CLI checks source hashes and expected page counts. It extracts native blocks and tables, applies targeted OCR and scoped visual corrections, normalizes layout, and emits fixed and structured JSONL chunks. It records warnings, page and span references, and exact token counts. Both strategies apply the readiness gates. The frozen run reported 492 usable pages, 905 fixed chunks, 1,417 structured chunks and matching output hashes across two runs. Limited development was approved at 14/15 criteria. [Frozen baseline](../data/preprocessing_baseline.json) · [Detailed report](preprocessing-report.md)
+
+### D. Important code
+
+| Component | Input → output, logic and failure cases |
+|---|---|
+| [`run`](../scripts/preprocess_documents.py), line 56 | Manifest, PDFs, audits, review data and settings → extracted pages, cleaned pages, chunks and summary. Validates input hashes and page counts and stages outputs in temp files. Missing source, a hash mismatch or missing prerequisites can block the run. Page extraction failures are recorded. |
+| [`extract_page`](../scripts/preprocessing/native.py), line 33 | A PDF page plus audit and review metadata → page segments, readiness and OCR evidence. Chooses native tables, OCR or reviewed regions. Source and OCR hashes guard the relevant corrections. Unknown reading order, stale approvals or unresolved script issues can hold the content. |
+| [`fixed_chunks`](../scripts/preprocessing/chunking.py), line 95 | Ready cleaned segments → offset-based overlapping chunks. Maps tokenizer offsets back to original character slices, accounts for special tokens and retests the final text against the configured budget. Held segments break windows. |
+| [`structured_chunks`](../scripts/preprocessing/chunking.py), line 160 | The same eligible segments → units keyed to headings, clauses and rows. Repeats context and splits long syllabus cells only where their labels can be recovered. Both strategies use `reviewed_chunks` to require every page for an atomic reviewed unit. Over-budget units and certain rows are held or logged. |
+
+Supporting code worth tracing next includes [`make_chunk` and `reviewed_chunks`](../scripts/preprocessing/chunking.py), [`calendar_rows`](../scripts/preprocessing/tables.py), and the [tokenizer loader](../scripts/preprocessing/tokenization.py).
+
+### E. Decisions and alternatives
+
+| Decision | Problem, trade-off and evidence | Origin |
+|---|---|---|
+| Prefer native extraction, add targeted OCR and require reviewed evidence for release | Preserves available structure and manages OCR cost. Scanned and fragment-heavy pages still need review. OCR everywhere is theoretical. The pipeline was verified on the corpus. A formal OCR accuracy benchmark is absent. | Implementation discovery from audit and pilot defects. |
+| Reconstruct calendar grids and bind corrective rows to source hashes | Flattening can move dates, cells and conditions out of context. Visual corrections require maintenance as documents change. A learned layout parser is theoretical. Calendar, table and cross-page regression tests cover the implemented rules. | Implementation discovery from overprinted calendar labels and interleaved policy columns. |
+| Preserve physical-page provenance and atomic reviewed units | Avoids separating a rule from a required continuation. Complete units can exceed a small budget and be held. Unrestricted splitting is theoretical. Source-span and continuation checks passed. | Implementation discovery from Phase 1.1 and 1.2. |
+| Keep both chunking strategies and a pinned tokenizer | Enables deterministic repeat runs and a future comparison. The fixed strategy overlaps windows, while structured chunks spend tokens on semantic and table context. Settings were validated for shape, bounds and reproducibility. Their retrieval quality and the choice of a primary strategy are unmeasured. | Unresolved original chooser. The recorded configuration is not a model or retrieval benchmark. |
+| Freeze with known limitations and byte-pinned artifacts | Gives development a stable corpus and explicit boundary for unsupported questions. Some academic rules still lack complete evidence. Continuing the broad review or releasing all readable text are theoretical alternatives. The artifact hashes matched on repeat. | Developer-confirmed freeze. |
+
+### F. Real debugging stories
+
+| Symptom | Diagnosis, fix and verification | Remaining risk |
+|---|---|---|
+| Misconduct OCR merged remarks, sanctions and adjacent columns | Re-rendered the four physical pages, verified cells, and stored hash-bound rows. Row 5 spans pp. 3–4 and keeps its continuation and governing p. 4 discretion clause. Tests require both pages. | A changed source requires new verification. |
+| Native ordinance text lost formulas or detached conditions | Compared formula crops and adjoining pages. Restored programme-specific wording and assembled the registration and attendance continuations. Tests check the GPA operators, U/W treatment and page lists. | The branch-transfer cross-reference and timing remain held. B.Tech NSS wording contains two conflicting statements. |
+| Structured output contained 191 sub-20-token chunks and withheld five long rows | Traced many short chunks to branding or detached headings. Attached useful headings, filtered recurring branding, and split the five syllabus rows with context and verified source coverage. Phase 1.1 reported 17 short structured chunks and ten chunks from the five rows. | Some short layout fragments remain. A token bound does not guarantee useful content. |
+| Windows OCR setup failed | The machine installer was canceled and WinGet offered no user-scope installer. Project-local conda-forge Tesseract 5.5.5 provided English and Hindi data. The offline run yielded text on all 89 attempted pages. | OCR text alone does not establish correctness. Hindi equivalence remains unverified. |
+
+[Phase 1 build history](build-log.md#phase-1--document-preprocessing-and-chunking) · [Coverage limits](../data/coverage_limitations.json)
+
+### G. Important concepts
+
+- **Physical pages and offsets.** A span such as page 21, segment 0, `[0, 10)` refers to the first ten characters of a cleaned segment. The physical PDF page can differ from the printed page label.
+- **Quality gates and provenance.** A readable page can contain a held region. A verified annotation tied to old bytes cannot safely apply to a newer file. A cross-page clause also needs all its source pages.
+- **Token budgeting.** Special tokens and repeated context consume budget. Compare the final token count to the model limit after adding headings and table labels.
+- **Reproducibility versus validity.** Matching hashes show that reruns produced the same outputs. They do not establish extraction accuracy, retrieval quality or current policy applicability.
+
+### H. Interview questions
+
+1. **Why check source hashes before preprocessing?** Audits and reviewed corrections describe particular PDF bytes.
+2. **When does an OCR result become eligible for chunks?** The text must meet the page and segment gates. Inline OCR corrections require a matching source and OCR transcript; reviewed regions require matching source bytes.
+3. **Why can a usable page still contain withheld material?** Page readiness and segment readiness are separate. B.Tech p. 21 is an example.
+4. **How do you cite a rule split across pages?** Preserve every contributing page and span. Hold an atomic reviewed unit if a required page is missing or held.
+5. **Why count the final prefixed text?** Adding section or table context changes the token count.
+6. **Why keep a fixed baseline after adding structured chunks?** It gives a repeatable comparison. Either strategy's retrieval performance still needs measurement.
+7. **What makes a chunk ID stable?** It hashes document identity and bytes, strategy, tokenizer revision, config, source spans and emitted text.
+8. **How would you handle an ambiguous eligibility rule?** Preserve evidence and scope, withhold or qualify unsupported claims, and record the clarification required.
+9. **What did the determinism check prove?** Matching outputs under unchanged recorded conditions. It is not an evaluation of the future assistant.
+
+### I–K. Personal ownership
+
+- [ ] **Exercise.** Trace the reviewed misconduct row 5 from the review registry to the local chunk's physical page references. Remove one required page only in a synthetic example. Predict which gate would hold it.
+- [ ] **Exercise.** With a short made-up sentence, trace a single fixed window by hand using tokenizer offsets. Then compare the result if you increase overlap without changing the target.
+- [ ] **Exercise.** Explain the retained B.Tech branch and NSS gaps aloud. Identify what claims the future assistant may safely make and what evidence would change your answer.
+- [ ] **Teach-back.** Explain the phase, trace a PDF to a chunk, compare chunking choices, explain the core functions, recount one extraction failure, and diagnose a small synthetic case without assistance.
+
+**My reflections.** I understand ___ · I found ___ difficult · I would change ___ · I still need to learn ___.
+
+## Reusable phase-completion template
+
+Copy this section for each future phase. Keep historical execution facts and personal completion claims separate.
+
+- **Phase, date, status and commit reference.** ___
+- **Objective and implementation summary.** What shipped and what scope remains open? ___
+- **Actual results and artifacts.** Commands, environment, dataset/configuration, verification outcome, and links to evidence. ___
+- **Important source functions.** Path, symbol, input/output, decision points, and failure cases. ___
+- **Key decisions.** Decision, problem, rationale, alternatives, trade-offs, evidence, and origin. Label hypothetical comparisons and unresolved decisions. ___
+- **Debugging history.** Symptom, root cause, diagnosis, fix, verification, and remaining risk. ___
+- **Concepts and interview questions.** Short revision notes and answers tied to real code. ___
+- **Personal exercises.** 1–3 independent tasks. Leave them unchecked. ___
+- **Teach-back and reflections.** Purpose, flow, alternatives, code, failure and small modification. Record personal mastery only on developer confirmation. ___
+- **Open issues and next scope.** ___
