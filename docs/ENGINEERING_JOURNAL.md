@@ -207,6 +207,34 @@ Supporting code worth tracing next includes [`make_chunk` and `reviewed_chunks`]
 
 **My reflections.** I understand ___ · I found ___ difficult · I would change ___ · I still need to learn ___.
 
+## Phase 2 · Embeddings and exact retrieval
+
+The reviewed implementation indexes the frozen corpus and returns evidence, scope and limitations through one Python service shared by the CLI and API. Final verification on 2026-12-14 passed all 112 tests with the cached model and live database enabled. Re-ingestion reused 2,322 vectors in 42.51 seconds, keeping the active snapshot and counts stable. The mentor recommended continued development, and the developer approved the Phase 2 checkpoint for that scope. [Execution report](phase2-retrieval.md)
+
+Phase 1 retains its limited-development status and its coverage limitations, including quarantined content, unresolved branch-transfer eligibility, conflicting NSS rules and uncertain historical applicability. The Phase 2 diagnostic labels remain provisional. Fixed led this run at Hit@10, and both strategies missed the Compiler Design row in the top ten. [Coverage registry](../data/coverage_limitations.json) · [Diagnostic results](../eval/reports/phase2-baseline.md)
+
+| Decision | Rationale and trade-off | Origin |
+| --- | --- | --- |
+| BGE-small bi-encoder with local CPU inference, CLS pooling and L2-normalized float32 vectors | Fits the local setup and reuses the frozen tokenizer revision. A larger encoder would require another semantic configuration and might require different vector storage. No other encoder was measured. | Developer-approved baseline |
+| Exact cosine search and explicit strategy selection | The small corpus permits a complete search within the requested strategy and scope. Approximate indexes add tuning and recall considerations. Mixed-strategy ranking and HNSW remain possible experiments. | Developer-approved baseline |
+| Separate snapshot membership and configuration-specific active pointers | Embeddings can be reused across corpus versions while removed evidence stays out of active results. A single mutable chunk table would need an additional mechanism for atomic activation and historical evidence. | Developer-approved snapshot-aware ingestion, implemented with an advisory lock and a single publication transaction |
+| Exact manifest labels for filters | Scope stays inspectable and unknown metadata remains unknown. Programme taxonomies and cohort expansion would require reviewed applicability rules. | Reviewed implementation choice |
+| Evidence spans as benchmark labels | Both strategies can be tested against the same source. Label creation takes manual source review and may miss alternative supporting excerpts. | Developer-approved diagnostic comparison |
+
+### Personal ownership and revision notes
+
+The developer attempted the personal coding exercises. The retrieval exercises encountered a database connection problem, and successful exercise completion remains unverified. The teach-back was attempted and reviewed. Corrections were provided on the four topics below. Personal mastery remains partially demonstrated. The later engineering smoke tests establish local service behaviour during final verification.
+
+| Reviewed topic | Correction and source to revisit |
+| --- | --- |
+| Tokenizer validation | Validate the actual unpadded token IDs sent into the model against the vendored tokenizer with special tokens included. Check the recorded document count and reject inputs beyond the window before inference. [`EmbeddingService._prepare` and `validate_tokens`](../apps/api/app/retrieval/embeddings.py) |
+| Embedding configuration identity | Hash the semantic configuration, including artifact identity, pooling, normalization and input formatting. Batch size and thread count are runtime metadata. [`EmbeddingService.configuration_id` and `runtime`](../apps/api/app/retrieval/embeddings.py) |
+| Snapshot publication | Inference runs outside the publication transaction. `publish_snapshot` validates membership and provenance, then commits the active pointer for that configuration in the same transaction. Failure preserves the previously active snapshot. [`reusable_embeddings` and `publish_snapshot`](../apps/api/app/retrieval/ingestion.py) |
+| Hit@K and Recall@K | Hit@K is binary per question once at least one expected evidence unit is recovered. Recall@K is the fraction of that question's expected units recovered as a deduplicated union. Each measure is averaged over answerable questions. [`match_units` and `score_evidence`](../scripts/retrieval_diagnostics.py) |
+
+- [ ] Independently complete and verify the retrieval exercises after restoring the exercise environment's database connection.
+- [ ] Demonstrate the corrected explanations independently. See the [review handoff](phase2-retrieval.md#review-handoff).
+
 ## Reusable phase-completion template
 
 Copy this section for each future phase. Keep historical execution facts and personal completion claims separate.

@@ -29,4 +29,4 @@ Phase 1 is approved for limited development use, with 14 of 15 original acceptan
 - Feedback collection and source-change notifications.
 - A web interface with highlighted evidence and document previews.
 
-These enhancements can be prioritized after evaluating the core assistant. No retrieval or answer-quality results are available yet.
+These enhancements can be prioritized after evaluating the core assistant. The [Phase 2 diagnostic](../eval/reports/phase2-baseline.md) measures exact dense evidence retrieval. Answer-quality evaluation enters in later phases.

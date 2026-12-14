@@ -3,3 +3,8 @@
 /data/inspection_notes.json -text whitespace=cr-at-eol
 /data/preprocessing_reviews.json -text whitespace=cr-at-eol
 /scripts/preprocessing/assets/tokenizer.json -text
+
+# Phase 2 records raw SHA-256 for snapshot metadata and diagnostic definitions.
+/data/preprocessing_baseline.json -text
+/data/coverage_limitations.json -text
+/eval/phase2_diagnostics.json -text

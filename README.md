@@ -1,6 +1,6 @@
 # Ask-IIITDM
 
-Ask-IIITDM will answer questions about IIITDM Kancheepuram using cited public institutional documents. Phase 0B provides FastAPI and PostgreSQL 16 with pgvector. Phase 0C adds local collection and quality auditing of public PDFs. Ingestion, answering and the frontend remain future work.
+Ask-IIITDM is a citation-first project for IIITDM Kancheepuram. Phase 2 implements local exact vector retrieval over the frozen official PDF corpus. Retrieved evidence includes physical pages, source offsets and coverage warnings. The verified Phase 2 checkpoint is approved for continued development. Answer generation and the frontend are planned.
 
 ## First setup on Windows
 
@@ -125,6 +125,44 @@ On Windows, the UB Mannheim package is available through `winget install --id UB
 The archived dataset and page audit are required inputs. A changed or missing PDF stops the run before output publication. Re-audit a changed source and review its page-specific overrides before using it. The offline BGE tokenizer definition is pinned to [BAAI revision 5c38ec7](https://huggingface.co/BAAI/bge-small-en-v1.5/tree/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a) and checked by SHA-256. The definition contains the tokenizer vocabulary and configuration.
 
 Full runs write extracted pages, cleaned pages, both chunk files and a report in `data/processed/`. Subsets and single-strategy runs use keyed directories under `data/processed/preprocessing_runs/`. Confirm replacement with `--reprocess` when repeating a configuration. The OCR cache keeps local word-level evidence keyed by rendered pixels and OCR settings. Original PDFs and all runtime text remain local. See the [preprocessing evaluation](docs/preprocessing-report.md) for review coverage and unresolved content.
+
+## Run Phase 2 retrieval
+
+Keep the existing Phase 1 artifacts and start the existing Compose database. From the PowerShell repository root, use Python 3.10.11. Install the model dependencies and download the pinned public checkpoint once.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r apps/api/requirements-retrieval.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m scripts.retrieval verify-corpus
+.\.venv\Scripts\python.exe -m scripts.retrieval setup-model
+docker compose up -d --wait db
+.\.venv\Scripts\python.exe -m scripts.retrieval migrate
+```
+
+The setup command downloads safetensors and configuration files into the ignored `data/processed/model-cache/` directory. Importing FastAPI and calling either probe leave the model unloaded. The pinned cache supports offline use.
+
+```powershell
+$env:HF_HUB_OFFLINE = '1'
+.\.venv\Scripts\python.exe -m scripts.retrieval check-model
+.\.venv\Scripts\python.exe -m scripts.retrieval ingest
+.\.venv\Scripts\python.exe -m scripts.retrieval search 'What does the 2025 B.Tech FAQ say about credit transfer?' --strategy structured --top-k 3 --programme 'B.Tech' --document-type faq
+.\.venv\Scripts\python.exe -m scripts.retrieval_diagnostics --runs 3
+```
+
+Ingestion verifies the source PDFs, frozen hash manifest, both chunk files and their provenance. It supports `--batch-size` and `--cpu-threads`. A successful repeat reports existing embeddings as reused. `search --json` includes exact spans and the complete limitations registry. Scope filters use the literal manifest values documented in [the retrieval architecture](docs/architecture.md#scope-and-result-contract).
+
+With Uvicorn running, send the same request as JSON. Strategy is required for every CLI or API search. The service accepts `top_k` from 1 to 50 and returns HTTP 200 with an empty results list for a valid scope that has no matches.
+
+```powershell
+$body = @{ query = 'What does the 2025 B.Tech FAQ say about credit transfer?'; strategy = 'structured'; top_k = 3; filters = @{ programme = 'B.Tech'; document_type = 'faq' } } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/retrieve -ContentType application/json -Body $body
+```
+
+Run `python -m pytest -q` with the project interpreter for the isolated suite. To include live checks, set `ASK_IIITDM_LIVE_DB=1` and `ASK_IIITDM_LIVE_MODEL=1` in the test shell. The database tests create and clean up their own uniquely named databases and require local `CREATE DATABASE` permission. The model test uses the downloaded cache. See the [Phase 2 execution report](docs/phase2-retrieval.md) for measured results and review status.
+
+For a database connection problem, first check Docker Desktop and `docker compose ps db`. Compare the configured loopback port with the Compose port mapping without printing `DATABASE_URL`. If the service is stopped, `docker compose up -d --wait db` starts the existing service with its named volume. Check `/ready` once the database reports healthy.
+
+Keep credentials in the ignored `.env`, source PDFs in `data/raw_pdfs/`, generated artifacts and model files in `data/processed/`, and database exports in the ignored `data/db_dumps/` directory. This also covers plain SQL exports placed in that directory. [Git ignore rules](.gitignore)
 
 ## Project notes
 

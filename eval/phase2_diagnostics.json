@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "questions": [
+    {
+      "id": "D01",
+      "category": "direct",
+      "query": "After which date did the July-November 2025 semester course registration portal close?",
+      "filters": {},
+      "source": {"document_id": "registration-jul-nov-2025", "pages": [1], "programme": null, "cohort": null, "version": null, "curriculum_year": null},
+      "answerability": "answerable",
+      "limitation_id": null,
+      "justification": "The circular states the closing date separately from the first day of classes.",
+      "units": [{"id": "portal-close", "spans": [{"page": 1, "segment": 0, "start": 321, "end": 361, "anchor": "closed for all students after 29.07.2025"}]}]
+    },
+    {
+      "id": "D02",
+      "category": "direct",
+      "query": "Under the Jan-May 2026 grading notice, what are the weights for continuous evaluation, the mid-semester exam and the end-semester exam?",
+      "filters": {"document_id": "grading-jan-may-2026"},
+      "source": {"document_id": "grading-jan-may-2026", "pages": [1], "programme": null, "cohort": null, "version": null, "curriculum_year": null},
+      "answerability": "answerable",
+      "limitation_id": null,
+      "justification": "The first numbered item gives all three weights and identifies SIDI separately.",
+      "units": [{"id": "standard-weights", "spans": [{"page": 1, "segment": 0, "start": 334, "end": 472, "anchor": "25% weightage each in Continuous Evaluation (CED)\nand Mid-Semester Examination (MSE), and 50% weightage for End-Semester\nExamination (ESE)"}]}]
+    },
+    {
+      "id": "D03",
+      "category": "direct",
+      "query": "What is the usual minimum course attendance for sitting end-semester exams in the Jan-May 2026 attendance circular?",
+      "filters": {"document_id": "attendance-jan-may-2026"},
+      "source": {"document_id": "attendance-jan-may-2026", "pages": [1], "programme": null, "cohort": null, "version": null, "curriculum_year": null},
+      "answerability": "answerable",
+      "limitation_id": null,
+      "justification": "The opening paragraph gives the normal requirement before discussing additional approved leave.",
+      "units": [{"id": "usual-attendance", "spans": [{"page": 1, "segment": 0, "start": 163, "end": 255, "anchor": "maintain at least 85% attendance in\ncourses in order to appear for end-semester examinations"}]}]
+    },
+    {
+      "id": "D04",
+      "category": "direct",
+      "query": "What minimum and maximum B.Tech duration does the 2025 curriculum FAQ give?",
+      "filters": {},
+      "source": {"document_id": "faq-2025", "pages": [1], "programme": "B.Tech", "cohort": null, "version": null, "curriculum_year": 2025},
+      "answerability": "answerable",
+      "limitation_id": null,
+      "justification": "The first question under academic requirements supplies both bounds.",
+      "units": [{"id": "duration", "spans": [{"page": 1, "segment": 4, "start": 118, "end": 186, "anchor": "The minimum duration is 4 years and the maximum duration is 6 years."}]}]
+    },
+    {
+      "id": "S01",
+      "category": "paraphrase",
+      "query": "Can credits earned through online NPTEL courses or at partner institutions come back onto my institute record?",
+      "filters": {},
+      "source": {"document_id": "faq-2025", "pages": [3], "programme": "B.Tech", "cohort": null, "version": null, "curriculum_year": 2025},
+      "answerability": "answerable",
+      "limitation_id": null,
+      "justification": "The FAQ distinguishes eligible external credits from in-house courses.",
+      "units": [{"id": "external-transfer", "spans": [{"page": 3, "segment": 0, "start": 179, "end": 277, "anchor": "with which our institute has MoUs or from NPTEL, credit transfers are applicable\nfor such courses."}]}]
+    },
+    {
+      "id": "S02",
+      "category": "paraphrase",
+      "query": "I reached the end of year four but still have a credit shortfall. What does the B.Tech 2025 FAQ say I have to do?",
+      "filters": {},
+      "source": {"document_id": "faq-2025", "pages": [1], "programme": "B.Tech", "cohort": null, "version": null, "curriculum_year": 2025},
+      "answerability": "answerable",
+      "limitation_id": null,
+      "justification": "The academic requirements FAQ says how to make up a shortfall.",
+      "units": [{"id": "additional-semester", "spans": [{"page": 1, "segment": 7, "start": 137, "end": 213, "anchor": "register for at least one more semester to complete the shortage in credits."}]}]
+    },
+    {
+      "id": "S03",
+      "category": "paraphrase",
+      "query": "Can my unfinished misconduct investigation delay the marking of my exam script?",
+      "filters": {},
+      "source": {"document_id": "academic-misconduct", "pages": [2], "programme": null, "cohort": null, "version": null, "curriculum_year": null},
+      "answerability": "answerable",
+      "limitation_id": null,
+      "justification": "The text following the process rows states when the exam script is evaluated.",
+      "units": [{"id": "deferred-evaluation", "spans": [{"page": 2, "segment": 4, "start": 403, "end": 512, "anchor": "the answer script will be evaluated only after the competent authority has made a final decision on the case."}]}]
+    },
+    {
+      "id": "S04",
+      "category": "paraphrase",
+      "query": "In the historical B.Tech ordinance, who is appointed to help a student map out classes and seek academic guidance?",
+      "filters": {},
+      "source": {"document_id": "btech-ordinance", "pages": [20], "programme": "B.Tech", "cohort": null, "version": null, "curriculum_year": null},
+      "answerability": "answerable",
+      "limitation_id": null,
+      "justification": "R.3.1 links course planning and academic advice to a Faculty Adviser. Current cohort applicability is unknown.",
+      "units": [{"id": "faculty-adviser", "spans": [{"page": 20, "segment": 2, "start": 30, "end": 92, "anchor": "planning their courses of study and for getting general advice"}, {"page": 20, "segment": 4, "start": 3, "end": 61, "anchor": "a Faculty member who will be called their Faculty Adviser."}]}]
+    },
+    {
+      "id": "E01",
+      "category": "exact_term",
+      "query": "Which course is listed under 25CS3001 in the 2025 B.Tech CSE curriculum?",
+      "filters": {"document_type": "curriculum", "curriculum_year": 2025},
+      "source": {"document_id": "bt-cse-2025", "pages": [3], "programme": "B.Tech in Computer Science and Engineering", "cohort": null, "version": "2025", "curriculum_year": 2025},
+      "answerability": "answerable",
+      "limitation_id": null,
+      "justification": "The Semester 5 table pairs the exact code with Compiler Design.",
+      "units": [{"id": "course-row", "spans": [{"page": 3, "segment": 0, "start": 209, "end": 241, "anchor": "25CS3001 | Compiler Design | PDC"}]}]
+    },
+    {
+      "id": "E02",
+      "category": "exact_term",
+      "query": "What is 25PH3004 called in the 2025 Engineering Physics curriculum?",
+      "filters": {"document_type": "curriculum", "curriculum_year": 2025},
+      "source": {"document_id": "bt-ep-2025", "pages": [3], "programme": "B.Tech in Engineering Physics", "cohort": null, "version": "2025", "curriculum_year": 2025},
+      "answerability": "answerable",
+      "limitation_id": null,
+      "justification": "The Semester 6 table pairs the code with its title.",
+      "units": [{"id": "course-row", "spans": [{"page": 3, "segment": 1, "start": 143, "end": 188, "anchor": "25PH3004 | Nuclear and Particle Physics | PCC"}]}]
+    },
+    {
+      "id": "E03",
+      "category": "exact_term",
+      "query": "In historical B.Tech regulation R.25.2, are credits for U and W included in the semester GPA denominator?",
+      "filters": {},
+      "source": {"document_id": "btech-ordinance", "pages": [27], "programme": "B.Tech", "cohort": null, "version": null, "curriculum_year": null},
+      "answerability": "answerable",
+      "limitation_id": null,
+      "justification": "The reviewed formula distinguishes the denominator from the successful-course CGPA.",
+      "units": [{"id": "gpa-denominator", "spans": [{"page": 27, "segment": 3, "start": 114, "end": 222, "anchor": "The denominator sums credits over all courses taken in that semester, including courses with U and W grades."}]}]
+    },
+    {
+      "id": "P01",
+      "category": "programme",
+      "query": "For B.Tech, how many total credits does the 2025 curriculum FAQ say are required for the degree?",
+      "filters": {"programme": "B.Tech", "document_type": "faq"},
+      "source": {"document_id": "faq-2025", "pages": [2], "programme": "B.Tech", "cohort": null, "version": null, "curriculum_year": 2025},
+      "answerability": "answerable",
+      "limitation_id": null,
+      "justification": "The FAQ gives a B.Tech minimum in the 2025 curriculum context. Its cohort applicability is unconfirmed.",
+      "units": [{"id": "degree-minimum", "spans": [{"page": 2, "segment": 5, "start": 28, "end": 107, "anchor": "a student should earn a minimum of 157 credits to become eligible for the award"}]}]
+    },
+    {
+      "id": "P02",
+      "category": "programme",
+      "query": "By when does the historical Dual Degree ordinance require completion of NSO or SSG?",
+      "filters": {"programme": "Dual Degree"},
+      "source": {"document_id": "dd-ordinance", "pages": [28], "programme": "Dual Degree", "cohort": null, "version": null, "curriculum_year": null},
+      "answerability": "answerable",
+      "limitation_id": null,
+      "justification": "R.26.1–3 supplies the historical Dual Degree deadline. Current cohort applicability is unverified.",
+      "units": [{"id": "dd-nso-ssg", "spans": [{"page": 28, "segment": 6, "start": 116, "end": 183, "anchor": "The requirement should be completed within the first two semesters."}]}]
+    },
+    {
+      "id": "P03",
+      "category": "programme",
+      "query": "How many credits and lecture hours does the 2025 Mechanical Engineering curriculum give Engineering Thermodynamics?",
+      "filters": {"programme": "B.Tech in Mechanical Engineering", "curriculum_year": 2025},
+      "source": {"document_id": "bt-me-2025", "pages": [2], "programme": "B.Tech in Mechanical Engineering", "cohort": null, "version": "2025", "curriculum_year": 2025},
+      "answerability": "answerable",
+      "limitation_id": null,
+      "justification": "Semester 3 contains the course and the exact L/T/P/C values.",
+      "units": [{"id": "thermodynamics-row", "spans": [{"page": 2, "segment": 2, "start": 244, "end": 292, "anchor": "Engineering Thermodynamics | PCC | 3 | 1 | 0 | 4"}]}]
+    },
+    {
+      "id": "M01",
+      "category": "multi_page",
+      "query": "According to the academic misconduct circular, what can happen for a repeat exam malpractice offence and what factors can affect the recommendation?",
+      "filters": {"document_type": "circular"},
+      "source": {"document_id": "academic-misconduct", "pages": [3, 4], "programme": null, "cohort": null, "version": null, "curriculum_year": null},
+      "answerability": "answerable",
+      "limitation_id": null,
+      "justification": "Row 5 spans pages 3–4, and the page 4 paragraph governs factors for rows 3–5.",
+      "units": [{"id": "continued-sanction", "spans": [{"page": 3, "segment": 2, "start": 4, "end": 67, "anchor": "Repeat offence of involvement in malpractice in the examination"}, {"page": 4, "segment": 1, "start": 161, "end": 245, "anchor": "debarred from registering and appearing for examinations in the subsequent semester."}]}, {"id": "severity-factors", "spans": [{"page": 4, "segment": 2, "start": 142, "end": 247, "anchor": "Intent (Accidental / Opportunistic / Deliberate / Premeditated), Extent (Limited / Moderate / Widespread)"}]}]
+    },
+    {
+      "id": "M02",
+      "category": "multi_page",
+      "query": "Under historical B.Tech R.7.1, what is the usual semester credit load and when can a student drop courses if the load is too heavy?",
+      "filters": {"programme": "B.Tech"},
+      "source": {"document_id": "btech-ordinance", "pages": [21, 22], "programme": "B.Tech", "cohort": null, "version": null, "curriculum_year": null},
+      "answerability": "answerable",
+      "limitation_id": null,
+      "justification": "The reviewed provision starts with the normal credit load and continues with the course-drop conditions.",
+      "units": [{"id": "ordinary-credit-load", "spans": [{"page": 21, "segment": 6, "start": 58, "end": 101, "anchor": "normally carries between 21 and 29 credits."}]}, {"id": "drop-conditions", "spans": [{"page": 22, "segment": 0, "start": 29, "end": 158, "anchor": "within three weeks of the commencement of the semester but before the first quiz, with written approval from the Faculty Adviser."}]}]
+    },
+    {
+      "id": "M03",
+      "category": "multi_page",
+      "query": "Under the historical Dual Degree ordinance, how soon should a student query a grade and through whom can a revised grade be sent?",
+      "filters": {"programme": "Dual Degree"},
+      "source": {"document_id": "dd-ordinance", "pages": [27, 28], "programme": "Dual Degree", "cohort": null, "version": null, "curriculum_year": null},
+      "answerability": "answerable",
+      "limitation_id": null,
+      "justification": "R.23.1 gives the time window on page 27 and continues with the forwarding route on page 28.",
+      "units": [{"id": "contact-window", "spans": [{"page": 27, "segment": 32, "start": 34, "end": 113, "anchor": "contact the teacher concerned within three weeks from the start of the semester"}]}, {"id": "revision-path", "spans": [{"page": 28, "segment": 0, "start": 0, "end": 97, "anchor": "Examination Cell through the Chairman of the Class Committee with justification for the revision."}]}]
+    },
+    {
+      "id": "L01",
+      "category": "limitation",
+      "query": "What is the definitive eligibility rule and deadline for changing B.Tech branches?",
+      "filters": {"programme": "B.Tech"},
+      "source": {"document_id": "btech-ordinance", "pages": [20, 21], "programme": "B.Tech", "cohort": null, "version": null, "curriculum_year": null},
+      "answerability": "withheld",
+      "limitation_id": "btech_branch_transfer_eligibility_timing",
+      "justification": "The withheld row cross-refers to the degree-conversion row. The two timing statements diverge.",
+      "units": []
+    },
+    {
+      "id": "L02",
+      "category": "limitation",
+      "query": "How many makeup classes are required for one missed B.Tech NSS class?",
+      "filters": {"programme": "B.Tech"},
+      "source": {"document_id": "btech-ordinance", "pages": [27, 28], "programme": "B.Tech", "cohort": null, "version": null, "curriculum_year": null},
+      "answerability": "conflicting",
+      "limitation_id": "btech_nss_makeup_rate",
+      "justification": "The reviewed continuation contains both rates. The scheduling and makeup language begins on page 27.",
+      "units": [{"id": "conflicting-rate", "spans": [{"page": 27, "segment": 6, "start": 50, "end": 81, "anchor": "R.26.5 If a student falls short"}, {"page": 28, "segment": 0, "start": 122, "end": 186, "anchor": "each NCC / NSS class missed will be made up by four NSO classes."}, {"page": 28, "segment": 0, "start": 211, "end": 283, "anchor": "an NSO / NSS deficiency is made up at two classes for each class missed."}]}]
+    },
+    {
+      "id": "L03",
+      "category": "limitation",
+      "query": "Which student technical club does each description on physical page 14 of the freshers handbook belong to?",
+      "filters": {"document_id": "freshers-handbook-2024"},
+      "source": {"document_id": "freshers-handbook-2024", "pages": [14], "programme": null, "cohort": null, "version": "2024", "curriculum_year": null},
+      "answerability": "withheld",
+      "limitation_id": "handbook_club_coverage",
+      "justification": "The layout review could not verify the club-to-description mapping. Phase 1 withholds the whole page.",
+      "units": []
+    }
+  ]
+}

@@ -17,3 +17,12 @@ node_modules/
 !/data/raw_pdfs/.gitkeep
 /data/processed/*
 !/data/processed/.gitkeep
+/data/db_dumps/
+*.dump
+*.dump.gz
+*.pgdump
+*.pgdump.gz
+*.backup
+*.backup.gz
+*.dump.sql
+*.sql.gz

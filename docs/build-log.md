@@ -85,3 +85,15 @@ The two full runs took 326.46 s and 305.92 s with the OCR cache. Extracted, clea
 Approved Phase 1 for limited development use. The original acceptance score is 14/15 and unrestricted release readiness remains incomplete. Froze the existing corpus of 24 PDFs, 581 physical pages, 492 usable pages, 905 fixed chunks and 1,417 structured chunks. The offline regression suite passed 73 tests with the existing upstream deprecation warning.
 
 Recorded the source references and safe answering behaviour in the [coverage limitations registry](../data/coverage_limitations.json). The [frozen baseline](../data/preprocessing_baseline.json) records the configuration, tokenizer, input and output hashes. Git attributes preserve the exact hashed bytes of the tokenizer and tracked inputs across checkouts. This freeze is a documentation and repository change. The existing preprocessing outputs are the frozen artifacts.
+
+## 2026-12-13 · Phase 2 review candidate
+
+The clean starting checkout was `55296b9`, with the frozen implementation at `7ec56ee`. Phase 1 hashes and 73 pre-existing tests passed before editing. The first dense ingestion published all 2,322 vectors in 287.23 seconds. The immediate repeat reused all vectors in 13.59 seconds. PostgreSQL 16.16 with pgvector 1.0.0 returned the same top-ten orders as independent cosine calculations over both strategies. The isolated suite passed 109 tests with three opt-in checks skipped. The complete run passed 112 tests with live PostgreSQL and cached BGE enabled.
+
+The paired diagnostic measured Hit@10 of 16/17 fixed and 13/17 structured. The source-checked labels remain provisional. See the [execution report](phase2-retrieval.md) and [benchmark](../eval/reports/phase2-baseline.md) for coverage limits, per-question results and evidence. Phase review and the final checkpoint remain pending.
+
+## 2026-12-14 · Phase 2 checkpoint verification
+
+Verified all 34 frozen hashes, the unchanged Phase 1 tracked paths, and a clean dependency check. The isolated suite passed 109 tests with three opt-in skips. With live PostgreSQL and the cached BGE model enabled, all 112 tests passed. PostgreSQL 16.16 and pgvector 1.0.0 were healthy on the existing Compose volume.
+
+The repeat ingestion took 42.51 seconds, reused all 2,322 embeddings, and preserved the publication timestamp and counts of 905 fixed and 1,417 structured members. A structured FAQ query returned identical evidence and limitations through the CLI and live loopback HTTP API. After source review, the mentor recommended continued development and the developer approved the Phase 2 Git checkpoint for that scope. [Final verification record](phase2-retrieval.md#checkpoint-verification--2026-12-14)
