@@ -16,3 +16,10 @@ class Settings(BaseSettings):
     )
 
     database_url: SecretStr
+
+
+class GroqSettings(BaseSettings):
+    model_config = Settings.model_config
+
+    groq_api_key: SecretStr | None = None
+    groq_free_tier_confirmed: bool = False

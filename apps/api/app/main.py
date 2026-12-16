@@ -2,12 +2,14 @@ from typing import Annotated
 
 from fastapi import Depends, FastAPI, Response, status
 
+from .answering.routes import router as answer_router
 from .db.readiness import database_ready
 from .retrieval.routes import router as retrieval_router
 
 
 app = FastAPI(title="Ask-IIITDM")
 app.include_router(retrieval_router)
+app.include_router(answer_router)
 
 
 @app.get("/health")

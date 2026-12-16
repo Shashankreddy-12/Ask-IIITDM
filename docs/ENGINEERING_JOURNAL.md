@@ -1,10 +1,10 @@
 # Ask-IIITDM engineering journal
 
-This guide supports personal ownership of an AI-assisted implementation. Use it to trace code, explain trade-offs, and practise debugging. The implementation baseline is Git `7ec56ee`. For current scope and measured corpus coverage, see [project state](PROJECT_STATE.md).
+This guide supports personal ownership of an AI-assisted implementation. Use it to trace code, explain trade-offs, reproduce checks, and practise debugging before explaining the design in your own words. The developer approved the Phase 3 checkpoint on 2026-12-16. Its Phase 2 baseline is `d6a4efcac2c3b2d561aa7f2d8c0df4db496be074`. The historical Phase 1 freeze remains `7ec56ee` with limited-development approval. [Current project state](PROJECT_STATE.md)
 
 **Evidence labels.** *Verified code* means the behaviour is visible in the checkout. *Reported* means a test or run was recorded. *Theoretical alternative* means the repository contains no comparison experiment. Decision origins identify documented confirmations or implementation discoveries. Where the chooser is unknown, the origin is marked unresolved. Git authorship alone cannot establish who designed a feature.
 
-**Personal mastery · unverified.** Exercises and teach-back prompts stay unchecked until I report completing them.
+**Personal mastery · partially demonstrated.** Record attempts, review corrections and verified completion separately. Exercise checkboxes require evidence of successful completion.
 
 ## Phase 0A · Environment and Git
 
@@ -234,6 +234,59 @@ The developer attempted the personal coding exercises. The retrieval exercises e
 
 - [ ] Independently complete and verify the retrieval exercises after restoring the exercise environment's database connection.
 - [ ] Demonstrate the corrected explanations independently. See the [review handoff](phase2-retrieval.md#review-handoff).
+
+## Phase 3 · Baseline end-to-end answering
+
+Phase 3 connects the approved Phase 2 retriever to an answer service shared by Python, the CLI and FastAPI. After final repository verification, the developer approved the Phase 3 Git checkpoint for continued development on 2026-12-16. Phase 4 implementation remains pending. [Phase 3 execution report](phase3-answering.md)
+
+The original local-integration run passed 164 tests, and a separate opt-in Groq test passed. The hosted diagnostic completed 20 regular and two oracle cases. Compiler Design abstained after ordinary retrieval missed the row and answered after the checked source chunk was supplied. D01 answered from the same registration statement with and without oracle context. Four answerable cases lost expected evidence at context admission. Final verification after the scope correction passed 166 isolated tests and 169 with live local PostgreSQL, pgvector and cached BGE. [Original diagnostic](../eval/reports/phase3-baseline.md) · [Final verification](phase3-answering.md#final-checkpoint-verification--2026-12-15)
+
+| Decision | Rationale and trade-off | Origin |
+| --- | --- | --- |
+| Groq GPT-OSS 20B with strict schema, low reasoning and requested temperature zero | One hosted integration stays inspectable. Hosted execution can vary across calls and provider rollouts. Other providers and generation controls remain comparison candidates. | Developer-approved baseline |
+| Fixed retrieval by default and top-k of five | Fixed led the small Phase 2 diagnostic at Hit@10. Structured remains selectable, and changing the default is an experiment. | Developer-approved baseline |
+| Admit whole chunks under a request budget | Keeps table rows and rules intact. Whole-chunk exclusions can remove expected evidence even when the exact retriever found it. An inexpensive UTF-8 estimate and framing reserve allow offline unit testing. | Developer-approved whole-evidence policy, estimator chosen in implementation |
+| Separate structured validity from source grounding | The model chooses request-local IDs. The backend checks those IDs and resolves original metadata. A valid reference alone leaves claim-level review necessary. | Developer-approved contract |
+| Apply narrow coverage guards before the model | Withheld branch transfer, historical NSS conflict and certain other gaps need conservative handling. Phrase coverage is limited. More general answerability classification remains later work. | Developer-approved baseline safety |
+
+### Targeted review · 2026-12-15
+
+- The original heuristic excluded expected evidence at ranks 5, 4, 4 and 3 on S04, E03, P01 and P03. An offline GPT-OSS tokenizer replay held the 6,500 cap and reserves fixed and admitted all four units. Answerable-case admissions rose from 14 to 18 out of 20 labeled units. The original estimator and diagnostic are preserved pending broader calibration. [Budget replay and cost breakdown](phase3-answering.md#targeted-review--2026-12-15)
+- A single Dual Degree mention previously suppressed both B.Tech safeguards. Four mixed-scope regression cases reproduced the bypass. Local decisions now preserve withheld branch transfer and the historical NSS conflict when both programmes are recognized. Dual Degree-only controls still pass. [Guard and tests](../apps/api/app/answering/coverage.py)
+- S01 is a future prompt and evaluation regression for multipart completeness. The valid NPTEL reference coexisted with an omitted partner-institution subquestion. The validator checks citation agreement across the entire answer. Stronger claim-level validation remains Phase 7 work. [Diagnostic and validator](phase3-answering.md#targeted-review--2026-12-15)
+
+### Source walkthrough and debugging
+
+- Trace `AnswerService.answer` from the Phase 2 `RetrievalRequest` through `build_context`, `assess_coverage`, generation and citation assembly. [Answer service](../apps/api/app/answering/service.py)
+- Trace `build_messages` and `estimate_input` to see the complete registry, stable evidence IDs, whole-chunk budgeting and the completion reserve. [Context builder](../apps/api/app/answering/context.py)
+- Trace `GroqGenerator.generate` to see how the SDK timeout and single retry loop handle a short versus a long `Retry-After`. [Provider](../apps/api/app/answering/generation.py)
+- Trace `validate_completion` and `resolve_citations`. The first live CLI smoke returned strict-schema JSON with a structured citation ID missing from the inline answer. The validator rejected it. The prompt and schema descriptions were clarified before the recorded generation diagnostic. [Validator](../apps/api/app/answering/validation.py)
+- Trace `run_case` and `OracleRetriever`. The evaluator records retrieval misses and admission losses separately, and the oracle uses original frozen evidence selected from verified spans. [Diagnostic runner](../scripts/answer_diagnostics.py)
+
+### Revision notes and interview questions
+
+| Question | What to explain from this implementation |
+| --- | --- |
+| How does dependency injection help here? | `AnswerService` receives a retriever and a generator. `answer_service()` wires the production implementations, and FastAPI `Depends` supplies the service to the route. Tests pass deterministic doubles through the same constructor. |
+| What does strict JSON establish? | The provider schema specifies required fields and their types. The backend still parses completion output, rejects invalid status-field combinations and checks the ordered inline IDs against admitted evidence. Truth, claim-level entailment and full question coverage require another review. |
+| Why do some responses require no model? | `assess_coverage` can return a local `Decision` for empty context, withheld B.Tech branch transfer, historical NSS conflict or other explicit coverage cases. `AnswerService.answer` calls the generator only when that decision is absent. |
+| What can the tokenizer replay establish? | It isolates one admission input while holding the ranking, whole chunks, cap and reserves fixed. It measures evidence units reaching the context. Hosted accounting and answer quality need their own experiments. |
+| What can the Compiler Design oracle isolate? | Normal retrieval missed the pinned course row. Supplying the independently checked chunk let the same prompt and validator produce a cited answer. This comparison localizes the observed bottleneck for that question. |
+
+Reproduce from the PowerShell repository root with Python 3.10.11, the pinned dependencies, the frozen artifacts, the cached BGE model and the existing PostgreSQL Compose volume. Run `python -m scripts.retrieval verify-corpus`, `python -m pytest -q` and `python -m pip check` using the project interpreter. Use the local integration flags recorded in the project state. Preserve earlier diagnostic outputs by assigning a fresh `--output` whenever running the diagnostic again. [Reproduction commands](PROJECT_STATE.md#5-current-technical-configuration) · [Hosted and local operation](../README.md#run-phase-3-answering)
+
+### Personal ownership
+
+The developer attempted the Phase 3 coding exercises. Successful completion remains unverified, and the exercises stay open. Carry forward the Phase 2 status recorded above.
+
+- [ ] Create a two-chunk context fixture and predict which chunks survive when the budget drops. Compare the retrieved count, admitted IDs and exclusion reason.
+- [ ] Extend a fake completion test using an admitted citation and an invalid inline citation. Explain why checking only the citation list would miss the failure.
+- [ ] Write a small script that prints the expected-unit counts for both Compiler Design records. Identify the first missing stage and verify the oracle citation against physical page 3 of the 2025 CSE curriculum.
+The Phase 3 teach-back was attempted and reviewed. Corrections covered how constructor injection differs from FastAPI route wiring, how strict JSON shapes the response while application validation checks context-dependent rules, and how deterministic local decisions skip the hosted call. Personal mastery remains partially demonstrated.
+
+### Next handoff
+
+Phase 4 is Golden Dataset and RAG Evaluation. After separate authorization, agree on annotation, split and review rules and preserve both earlier diagnostics as comparison baselines. Keep S01, E01 and the four budget drops as named regressions. Planned controlled comparisons cover providers and models, prompts, chunking strategies, top-k, generation settings and calibrated token budgeting. Lexical, hybrid and reranked retrieval are later comparisons. [Project state and next action](PROJECT_STATE.md#9-immediate-next-action)
 
 ## Reusable phase-completion template
 

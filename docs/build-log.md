@@ -97,3 +97,21 @@ The paired diagnostic measured Hit@10 of 16/17 fixed and 13/17 structured. The s
 Verified all 34 frozen hashes, the unchanged Phase 1 tracked paths, and a clean dependency check. The isolated suite passed 109 tests with three opt-in skips. With live PostgreSQL and the cached BGE model enabled, all 112 tests passed. PostgreSQL 16.16 and pgvector 1.0.0 were healthy on the existing Compose volume.
 
 The repeat ingestion took 42.51 seconds, reused all 2,322 embeddings, and preserved the publication timestamp and counts of 905 fixed and 1,417 structured members. A structured FAQ query returned identical evidence and limitations through the CLI and live loopback HTTP API. After source review, the mentor recommended continued development and the developer approved the Phase 2 Git checkpoint for that scope. [Final verification record](phase2-retrieval.md#checkpoint-verification--2026-12-14)
+
+## 2026-12-14 · Phase 3 baseline answering review candidate
+
+Confirmed clean starting commit `d6a4efc`, all 34 frozen hashes, 2,322 active 384-dimensional vectors, and 112 starting tests with live dependencies. Added a shared answer service with whole-chunk context budgeting, prompted strict output, registry guards and backend citation resolution. The Groq console verified the Free plan and the GPT-OSS 20B quotas before the live checks.
+
+The first live completion supplied a citation ID without the required inline reference. Validation rejected it. The system prompt and schema descriptions now show the reference format, and the diagnostic runner captures retrieval, admission, generation and validation outcomes separately. The original Phase 2 corpus and diagnostic remain frozen. [Phase 3 execution and acceptance evidence](phase3-answering.md)
+
+The original isolated and local-integration suites passed 161 and 164 tests, respectively. The separate hosted test and the live CLI and HTTP registration smokes passed. The paced Free-plan run completed 20 questions and two oracle cases in 19 hosted requests with 42,661 reported tokens. Both oracle cases answered, including the Compiler Design case missed by standard retrieval. Four answerable cases lost labeled evidence under the context budget. [Measured diagnostic](../eval/reports/phase3-baseline.md)
+
+## 2026-12-15 · Phase 3 targeted review and checkpoint verification
+
+Mixed B.Tech and Dual Degree questions now preserve the B.Tech branch-transfer and NSS safeguards. All four regressions and both Dual Degree-only controls passed. The offline GPT-OSS tokenizer replay improved admission from 14/20 to 18/20 labeled units on the answerable cases under the original 6,500-unit cap. The production estimator, original diagnostic and reported failures remain intact.
+
+The final isolated run passed 166 tests and the local integration run passed 169. All 34 frozen hashes matched. The active dataset still has 2,322 384-dimensional vectors, and the dependency check passed. Both local mixed-scope smokes returned their intended decisions with zero hosted requests. After reconfirming the Free plan, two separate one-request API smokes returned cited answers to the registration question. The captured follow-up date was confirmed offline. This was a post-correction smoke rather than a new diagnostic run. The mentor approves continued development subject to verification. Developer checkpoint approval remains pending, and Phase 4 implementation has not started. [Final verification](phase3-answering.md#final-checkpoint-verification--2026-12-15)
+
+## 2026-12-16 · Phase 3 checkpoint approval
+
+The developer approved the verified Phase 3 checkpoint and its explicit 25-file staging list. Phase 4 implementation awaits separate authorization. [Project state](PROJECT_STATE.md)

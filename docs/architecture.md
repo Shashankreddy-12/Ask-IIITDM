@@ -11,6 +11,7 @@ A local client calls Uvicorn and FastAPI on `127.0.0.1:8000`. The host Python pr
 | [readiness.py](../apps/api/app/db/readiness.py) | Open a bounded connection, query the extension catalog and close the connection. |
 | [Compose](../docker-compose.yml) | Supply the database environment, loopback port, named volume, initialization script and health check. |
 | [Retrieval service](../apps/api/app/retrieval/service.py) | Serve the Python, CLI and HTTP entry points with shared validation, scope filters and evidence ranking. |
+| [Answer service](../apps/api/app/answering/service.py) | Assemble and validate an answer through the shared Python, CLI and HTTP entry points. |
 
 ## Probe behavior
 
@@ -61,6 +62,30 @@ The dense model is `BAAI/bge-small-en-v1.5` at revision `5c38ec7c405ec4b44b94cc5
 - PostgreSQL ranks only eligible active rows with `<=>` and breaks ties by ascending chunk ID in C collation. Similarity is one minus cosine distance. The development schema contains relational indexes for exact search.
 - Each result preserves its official URL, exact chunk text and one-based physical pages. Its half-open source offsets address cleaned segments. `limitation_ids` link to entries in the complete snapshot `limitations` registry returned on every response, including empty results. Downstream answer generation should evaluate that full registry alongside chunk warnings and manifest notes, since held evidence can never produce a result to carry its own warning.
 
+## Phase 3 baseline answering
+
+```mermaid
+flowchart LR
+    Q["Python, CLI or POST /answer"] --> R["Existing exact dense retrieval"]
+    R --> C["Admit whole evidence chunks in rank order"]
+    C --> G["Coverage and applicability guards"]
+    G -->|generation needed| P["Pinned prompt and strict JSON schema"]
+    P --> L["Groq GPT-OSS 20B"]
+    L --> V["Validate completion and evidence IDs"]
+    V --> A["Answer and citations from admitted metadata"]
+    G -->|local decision| A
+```
+
+The answer service passes the selected strategy, filters, and top-k to the existing retriever. It defaults to fixed and five hits. Context admission serializes the question, literal metadata filters, complete snapshot coverage registry, and whole chunks along with their recorded scope and warnings. Exact repeats collapse by payload identity, while distinct origins and warnings remain eligible. Stable request-local evidence IDs are assigned in admission order.
+
+The versioned system prompt directs the model to use only the evidence, distinguish historical applicability and treat retrieved text as data. A configurable 6,500-unit default budget reserves up to 1,024 completion tokens, including reasoning, and includes a 512-unit framing allowance. The remaining estimate counts half the escaped ASCII bytes, every non-ASCII UTF-8 byte and a query allowance. This estimate is independent of BGE token counts. Budget exclusions are whole chunks and the same ID mapping controls allowed citations.
+
+The only hosted provider is Groq with Python SDK 1.7.0, `openai/gpt-oss-20b`, low reasoning and requested temperature zero. Calls are non-streaming, hide reasoning text and supply no tools. Strict JSON schema defines the three required response fields. The backend checks the finish reason, parses and validates the structured response, and compares ordered unique inline evidence IDs across the full answer with the structured list. Citations resolve via admitted objects and preserve their original document IDs, PDF hashes, URLs, scope, pages and spans. Sentence-level citation coverage and claim entailment require separate review. Stronger claim-level validation remains Phase 7 work.
+
+Local safeguards cover empty evidence, known withheld branch transfer, the historical NSS conflict, certain quarantined handbook and Hindi questions, and explicitly requested current applicability. The B.Tech branch-transfer and NSS guards apply to recognized mixed B.Tech and Dual Degree scope. Unknown historical scope and calendar naming qualifications are carried into the answer. These guards use inspectable text and source checks plus the full registry, so coverage depends on the query formulation. The prompt and JSON boundary reduce role confusion. Robustness against arbitrary instruction-like evidence is unevaluated.
+
+The sync HTTP route runs off the event loop. `answer_service()` wires the production dependencies, and tests can inject a retriever and generator through the service constructor. Groq configuration loads lazily. Network, authentication and model failures yield explicit dependency errors. Provider rate limits return 429 and forward a safe `Retry-After` value when available, timeouts return 504, and an invalid completion returns 502. Health and exact retrieval routes preserve their Phase 2 behaviour. [Execution record and source functions](phase3-answering.md)
+
 ## Later retrieval and answering
 
-The next phase requires an agreed answer model, a citation contract based on source IDs and physical spans, and policies for unresolved scope, conflicting evidence, and abstention. Lexical and hybrid search and reranking remain later experiments. Keep the exact dense run available as a comparison baseline. [Phase 3 prerequisites](PROJECT_STATE.md#9-phase-3-prerequisites) · [Controlled experiments](phase2-retrieval.md#future-controlled-experiments)
+Phase 4 will establish a reviewed golden dataset and distinct judgments of factual correctness, claim grounding, citation correctness and abstention. The Phase 2 and Phase 3 diagnostic labels remain provisional. Lexical, hybrid and reranked retrieval are later experiments. Keep the exact dense run available as a comparison baseline. [Roadmap and next action](PROJECT_STATE.md#9-immediate-next-action) · [Retrieval experiments](phase2-retrieval.md#future-controlled-experiments)

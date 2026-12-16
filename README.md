@@ -1,6 +1,6 @@
 # Ask-IIITDM
 
-Ask-IIITDM is a citation-first project for IIITDM Kancheepuram. Phase 2 implements local exact vector retrieval over the frozen official PDF corpus. Retrieved evidence includes physical pages, source offsets and coverage warnings. The verified Phase 2 checkpoint is approved for continued development. Answer generation and the frontend are planned.
+Ask-IIITDM is a citation-first project for IIITDM Kancheepuram. Phase 2 provides verified exact vector retrieval. Phase 3 adds Groq answering with citations to frozen evidence, including physical pages, source offsets and coverage warnings. The developer approved the verified Phase 3 checkpoint for continued development. [Project state](docs/PROJECT_STATE.md)
 
 ## First setup on Windows
 
@@ -163,6 +163,46 @@ Run `python -m pytest -q` with the project interpreter for the isolated suite. T
 For a database connection problem, first check Docker Desktop and `docker compose ps db`. Compare the configured loopback port with the Compose port mapping without printing `DATABASE_URL`. If the service is stopped, `docker compose up -d --wait db` starts the existing service with its named volume. Check `/ready` once the database reports healthy.
 
 Keep credentials in the ignored `.env`, source PDFs in `data/raw_pdfs/`, generated artifacts and model files in `data/processed/`, and database exports in the ignored `data/db_dumps/` directory. This also covers plain SQL exports placed in that directory. [Git ignore rules](.gitignore)
+
+## Run Phase 3 answering
+
+Use the Phase 2 database, active snapshot and model cache. The base requirements include the answer SDK. Install the full retrieval runtime for local embeddings and answering.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r apps/api/requirements-retrieval.txt
+.\.venv\Scripts\python.exe -m pip check
+```
+
+Set `GROQ_API_KEY` in the ignored local `.env` or shell. Verify the account's current plan and model quotas in the Groq console. Enable the attestation below for a verified Free plan in the answer process. Retrieval and health probes work independently of Groq configuration.
+
+```powershell
+$env:GROQ_FREE_TIER_CONFIRMED = 'true'
+$env:HF_HUB_OFFLINE = '1'
+.\.venv\Scripts\python.exe -m scripts.answer 'After which date did the July-November 2025 semester course registration portal close?' --document-id registration-jul-nov-2025 --json
+.\.venv\Scripts\python.exe -m uvicorn apps.api.app.main:app --host 127.0.0.1 --port 8000
+```
+
+In another shell, query the running service. Strategy defaults to `fixed` and `top_k` defaults to 5 with a maximum of 20. Use `--diagnostic` on the CLI to see retrieved and admitted chunk IDs and budget exclusions.
+
+```powershell
+$body = @{ query = 'After which date did the July-November 2025 semester course registration portal close?'; filters = @{ document_id = 'registration-jul-nov-2025' } } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/answer -ContentType application/json -Body $body
+```
+
+Generation sends the query, admitted official evidence and the coverage registry to the hosted provider. Empty evidence and certain known coverage gaps use local responses. A local smoke can run without a Groq key. Citation checks establish that an answer references admitted evidence. Claim grounding is assessed separately. [Answer contract](docs/architecture.md#phase-3-baseline-answering)
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.answer 'Can B.Tech and Dual Degree students change branches?' --json
+```
+
+The offline diagnostic uses live local retrieval and a synthetic generator. The hosted mode runs sequentially and consumes the verified Free-plan budget. Choose fresh output paths under ignored `data/processed/` to preserve the original diagnostic files.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.answer_diagnostics --output data/processed/phase3_offline_rerun.json
+.\.venv\Scripts\python.exe -m scripts.answer_diagnostics --live --output data/processed/phase3_live_rerun.json
+```
+
+For a separate, single-call Groq test, set `ASK_IIITDM_LIVE_GROQ=1` after verifying quota availability and run `python -m pytest -q apps/api/tests/test_groq_generation.py -k live_groq` with the project interpreter. Ordinary tests use local doubles. [Phase 3 execution report](docs/phase3-answering.md)
 
 ## Project notes
 
