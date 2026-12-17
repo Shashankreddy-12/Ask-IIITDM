@@ -1,12 +1,12 @@
 # Ask-IIITDM project state
 
-**Snapshot · 2026-12-16 · Phase 3 checkpoint approved**
+**Snapshot · Phase 4 engineering checkpoint approved**
 
 Phase 0A–0C are complete. Phase 1 is frozen at `7ec56ee` and approved for limited development use with **14 of 15 original acceptance criteria passed**. Unrestricted release readiness remains incomplete.
 
 Phase 2 implementation, source review and final verification are complete. The mentor recommended continued development, and the developer approved the Phase 2 Git checkpoint for that scope. The evidence limitations below still apply. [Final verification and acceptance evidence](phase2-retrieval.md)
 
-Phase 3 adds baseline end-to-end answering on top of the Phase 2 checkpoint `d6a4efcac2c3b2d561aa7f2d8c0df4db496be074`. The mentor approved continued development subject to final repository verification. The developer approved the verified Phase 3 checkpoint on 2026-12-16. Phase 4 implementation has not started. [Phase 3 execution and verification](phase3-answering.md)
+The developer approved the corrected Phase 4 engineering checkpoint for continued development. Phase 4 uses the approved Phase 3 production baseline at `0978ede8c814a9617dd76eb209b0d7016bdc1c30`, built on Phase 2. The 50 labels remain provisional, semantic quality for the 32 captured responses remains unscored, and the holdout remains unevaluated. [Phase 3 verification](phase3-answering.md) · [Phase 4 verification](../eval/reports/phase4-baseline.md#final-review-corrections--2026-12-17)
 
 **How to read this document.** *Verified* describes behaviour in source, Git, or local artifact checks. *Reported* describes a recorded execution under its original conditions. *Planned* describes future scope. Unknown applicability, design choices, and evidence gaps are called out explicitly.
 
@@ -48,17 +48,19 @@ flowchart LR
 
 The extractor combines native text, table geometry, targeted OCR and approved visual corrections. Quality gates apply to pages and individual segments. An eligible chunk carries a document identity and digest, one-based physical pages, half-open offsets into cleaned segments, warnings, and an exact tokenizer count. Retrieval returns the coverage registry with the evidence. Baseline answering uses it to qualify or withhold certain claims. [Architecture](architecture.md)
 
-`GET /health` responds independently of PostgreSQL. `GET /ready` verifies connectivity and the `vector` extension and returns a generic 503 when either is unavailable. Both probes and retrieval operate without Groq configuration. Full-text search, fusion, reranking, formal evaluation and the UI are planned.
+`GET /health` responds independently of PostgreSQL. `GET /ready` verifies connectivity and the `vector` extension and returns a generic 503 when either is unavailable. Both probes and retrieval operate without Groq configuration. Full-text search, fusion, reranking and the UI are planned.
+
+The offline evaluation CLI lives under `scripts/evaluate.py` and `scripts/evaluation/`. It checks label anchors against the frozen corpus, queries the existing retriever at production k=5 and a checked k=10 prefix, saves the production context trace, and optionally invokes the existing generator. Source matches, citation identity and independent semantic judgments have separate denominators. The holdout requires explicit final access and independently approved labels. [Evaluation design](../eval/reports/phase4-baseline.md)
 
 ## 3. Technology stack
 
 | Layer | Verified or recorded configuration |
 |---|---|
-| Workstation | Windows PowerShell, Python **3.10.11** in `.venv`, Git **2.52.0.windows.1** recorded during setup |
+| Workstation | Windows PowerShell, Intel Core **i5-13450HX** with 10 cores and 16 logical processors, **15.8 GiB RAM** reported by Windows, Python **3.10.11** in `.venv`, Git **2.52.0.windows.1** recorded during setup |
 | API and settings | FastAPI **0.162.5**, Uvicorn **0.54.0**, pydantic-settings **2.15.0**, psycopg[binary] **3.3.10** |
 | Database | Docker Compose with `pgvector/pgvector:pg16`. Smoke checks reported PostgreSQL **16.16**, pgvector **1.0.0**. The image tag can resolve to a different patch version on a later pull. |
 | Dense retrieval | `BAAI/bge-small-en-v1.5` at revision `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a`. CPU float32, checkpoint CLS pooling and L2 normalization, 384 dimensions, 512 model tokens, batch size 32 and four CPU threads on the verification host. Sentence Transformers **5.6.1**, Transformers **5.20.2**, PyTorch **2.9.1**, pgvector adapter **0.4.2**. |
-| Baseline generation | Groq Python SDK **1.7.0**, `openai/gpt-oss-20b` on the hosted Free plan, low reasoning, requested temperature 0 and strict JSON schema. Retrieving five fixed chunks and admitting whole evidence under 6,500 estimated units is the default. The completion cap is 1,024 tokens. |
+| Baseline generation | Groq Python SDK **1.7.0**, `openai/gpt-oss-20b` on the hosted Free plan, low reasoning, requested temperature 0 and strict JSON schema. Retrieving five fixed chunks and admitting whole evidence under 6,500 estimated units is the default. The completion cap is 1,024 tokens. The Phase 4 account check recorded 10 requests/minute, 100/day, 8,000 tokens/minute and 200,000/day. Reconfirm before hosted runs. |
 | Collection and PDF layout | requests **2.34.2**, PyMuPDF **1.28.2**, pdfplumber **0.11.10** |
 | OCR and text budgets | Tesseract **5.5.5** with English and Hindi data on the recorded host, pytesseract **0.3.13**, Pillow **12.3.0**, tokenizers **0.23.3** |
 | Tests | pytest **9.2.0**, HTTPX **0.29.0**. The isolated suite covers API, corpus and retrieval behaviour. Opt-in integration tests exercise the cached model and disposable PostgreSQL databases. |
@@ -75,6 +77,7 @@ The pinned dependency file and baseline record the precise package versions. Nod
 | **1 · Preprocessing and chunking** | Extract and clean source-backed text and tables, quarantine unreliable content, and produce fixed and structured chunks. [Preprocessing entry point](../scripts/preprocess_documents.py) · [Review registry](../data/preprocessing_reviews.json) | Approved for limited development. Initial run reported 486 usable pages and 62 tests. Phase 1.1 rebuilt misconduct tables and improved chunk boundaries, reaching 489 pages and 69 tests. Phase 1.2 recovered ordinance material, reaching 492 pages and 73 tests. The final repeat matched all four JSONL hashes. `7ec56ee` contains the freeze. |
 | **2 · Embeddings and exact retrieval** | Pin the offline embedding configuration, validate and publish a complete corpus, search by exact cosine distance, and return verifiable evidence. [Execution report](phase2-retrieval.md) | Approved for continued development on 2026-12-14. The first ingestion took 287.23 s and the immediate repeat took 13.59 s with full reuse. Final verification passed all 112 tests with live dependencies enabled. |
 | **3 · Baseline end-to-end RAG** | Reuse exact retrieval, build budgeted evidence and a versioned prompt, and validate hosted structured answers and backend-resolved citations. [Execution report](phase3-answering.md) | Mentor approved continued development subject to final verification. The final isolated run passed 166 tests, and the local integration run passed 169. The original hosted diagnostic completed 20 regular and two oracle cases. The developer approved the checkpoint on 2026-12-16. |
+| **4 · Golden Dataset and RAG Evaluation** | Validate versioned evidence labels, isolate development and holdout, measure rank and admission, and support structured human assessment. [Baseline](../eval/reports/phase4-baseline.md) | Engineering approved for continued development. 50 provisional labels, 30 development and 20 holdout. Development Hit@5 was 21/25 and context hit was 13/25. The original hosted run completed 30 development cases and two oracles. Final verification passed 189 isolated tests and 192 with local integrations. Semantic quality is unscored and the holdout remains unevaluated. |
 
 Git records `1569622` as `feat: initialize backend and auditable document collection pipeline` and `7ec56ee` as `feat: implement validated document preprocessing and chunking pipeline`. The Phase 1.1 and 1.2 labels refer to documented iterations within the latter commit. [Build log](build-log.md) · [Dataset audit](dataset-audit.md) · [Preprocessing report](preprocessing-report.md)
 
@@ -86,6 +89,8 @@ Git records `1569622` as `feat: initialize backend and auditable document collec
 - **Tokenizer and embeddings.** Phase 1's vendored tokenizer and Phase 2's cached model share the pinned revision. Phase 2 checks untruncated runtime token IDs against the vendored tokenizer, including special tokens. Semantic settings identify compatible vectors. Batch size and thread count are recorded as runtime settings.
 - **Database.** Compose preserves a named volume and binds PostgreSQL to loopback. The ignored root `.env` supplies Compose variables and `DATABASE_URL`. Readiness uses three-second connection and statement timeouts. The Phase 2 database path uses a three-second connection timeout and a 30-second statement timeout. The verified active configuration maps to 905 fixed and 1,417 structured members. [Configuration template](../.env.example) · [Schema and publication](architecture.md#phase-2-dense-retrieval)
 - **Answer baseline identity.** Snapshot `36bacfde4ae495d28bff35a55cdb73c60f354b384807ec04f607927b845a4fd9`, embedding configuration `48f748620b41c3db9b6a4dec548473001a750cb1ab965cf70bef7a8e8c60a490` and system prompt SHA-256 `46d05df2cffb49cb70f4eef1d18136ea381753842a1c918c5dcb5a298f0d8284`. The production heuristic counts serialized UTF-8 and reserves 512 framing units, an extra question allowance and up to 1,024 completion tokens within the 6,500 default. Structured retrieval remains selectable. [Measured run](../eval/reports/phase3-baseline.md) · [Context builder](../apps/api/app/answering/context.py)
+- **Evaluation dataset.** `1.0.0-provisional` stores 50 case IDs, splits, categories, questions and filters, answerability and expected behavior, required fact IDs, evidence units with alternative document/page/segment/span sets, source scope, coverage limitations and review metadata. Development reuses 20 diagnostic questions and adds 10 new ones. The 20 new holdout questions remain reserved. The development and holdout SHA-256 values are pinned in the manifest. [Dataset manifest](../eval/datasets/v1/manifest.json) · [Schema and validation](../scripts/evaluation/dataset.py)
+- **Evaluation run identity.** The Phase 3 manifest pins the complete configuration at SHA-256 `68b4663667047b6878af2ebb4c8c3a33730a586ed9bb5c1e532a803027ef2354`, fixed production top-k 5 and rank-probe k=10. Baseline-critical live source files are checked against the production commit. Trace hashes identify the original captures independently. Raw runs and worksheets live under ignored `data/processed/`. The read-only hosted copy is `data/processed/evaluation-archive/phase4-v1-development-hosted.json`. [Run configuration](../eval/configs/phase3-baseline.json) · [Trace receipt](../eval/reports/phase4-reference.json)
 - **Local artifacts.** `data/raw_pdfs/` holds the sources. `data/processed/` contains download report and history, `dataset_audit.json`, `page_audit.jsonl`, `extracted_pages.jsonl`, `cleaned_pages.jsonl`, `chunks_fixed.jsonl`, `chunks_structured.jsonl`, `preprocessing_report.json` and the OCR cache. The tracked baseline holds the authoritative per-document, input, tokenizer, and four output hashes. The manifest maps IDs to official URLs and recorded scope. [Baseline](../data/preprocessing_baseline.json) · [Source manifest](../data/manifest.json)
 
 Common commands from the PowerShell repository root:
@@ -95,6 +100,8 @@ Common commands from the PowerShell repository root:
 .\.venv\Scripts\python.exe -m pip check
 docker compose up -d --wait db
 .\.venv\Scripts\python.exe -m scripts.retrieval verify-corpus
+.\.venv\Scripts\python.exe -m scripts.evaluate validate
+.\.venv\Scripts\python.exe -m scripts.evaluate run --output data/processed/phase4-offline-rerun.json
 .\.venv\Scripts\python.exe -m scripts.answer 'Can B.Tech and Dual Degree students change branches?' --json
 .\.venv\Scripts\python.exe -m uvicorn apps.api.app.main:app --host 127.0.0.1 --port 8000
 ```
@@ -111,6 +118,8 @@ The historical corpus commands are `python -m scripts.download_documents`, `pyth
 - **Quarantined coverage.** 54 curriculum pages, 26 mixed-script ordinance pages, and one handbook page remain held. Syllabus, prerequisites, credits, reading lists, Hindi-to-English equivalence, and handbook club questions can lack complete evidence. A few short layout fragments and complex tables also require care. Do not fill gaps across versions or treat retrieved excerpts as exhaustive.
 - **Retrieval quality.** Fixed leads on the small Phase 2 diagnostic with Hit@10 of **16/17** versus **13/17** for structured. Both strategies missed the `25CS3001` Compiler Design row in the top ten. The labels remain provisional and broader strategy superiority is unestablished. Preserve this miss for lexical and hybrid comparisons. [Diagnostic results](../eval/reports/phase2-baseline.md)
 - **Baseline answer quality.** The provisional Phase 3 run retrieved a labeled unit on 15 of 17 answerable cases and admitted one on 11. S01 omitted the partner-institution subquestion despite a valid NPTEL citation. Compiler Design was answered only in the checked oracle case. Citations are checked across the answer as a whole. Claim grounding and multi-part completeness need separate review. Registry matching covers a narrow set of phrases and source scopes. The offline GPT-OSS tokenizer replay improved answerable-case admission from 14/20 to 18/20 labeled units under the same 6,500 cap. The production heuristic remains in use. Answer quality and hosted quota performance for the alternative are unverified. [Measured diagnostic](../eval/reports/phase3-baseline.md) · [Targeted review](phase3-answering.md#targeted-review--2026-12-15)
+- **Phase 4 evidence and human review.** Strict and collective matching recovered the same units on this development run. Four expected units missed top five and nine more were lost at admission. Precision remains unscored without independent relevance judgments. Citation identity does not establish claim support. All label decisions and semantic output judgments need independent review. The cross-split leakage checks use lexical overlap, registered facts and source intervals, so human review must also check semantic and version-dependent overlap. [Evaluation results](../eval/reports/phase4-baseline.md) · [Reviewer worksheet](../eval/datasets/v1/review.md)
+- **Phase 4 measured failures and denominators.** Thirty regular cases were measured, with 25 carrying expected units. Hit@5 was 21/25, Hit@10 was 22/25, MRR@10 was 0.5963, and 17 of 30 expected units reached context. The replay had zero retrieval failures. E01 Compiler Design, DN04 reinforcement learning and DN02 handbook dance club missed through rank 10. S04, E03, P01 and P03 lost evidence at admission. S01 omitted partner institutions and DN03 cited a Jan–May notice for a Jul–Nov question. Hosted status counts of 15 answered, 14 insufficient evidence and one conflict describe observed behavior. Formal answer-quality scores remain unscored. [Measured failures and oracle evidence](../eval/reports/phase4-baseline.md)
 
 Use the precise source IDs, pages and safe answering actions in the [limitations registry](../data/coverage_limitations.json). Source metadata caveats are recorded in the [manifest](../data/manifest.json) and [dataset audit](dataset-audit.md).
 
@@ -126,7 +135,7 @@ Use the precise source IDs, pages and safe answering actions in the [limitations
 
 | Phase | Planned scope |
 |---|---|
-| 4 | Golden Dataset and RAG Evaluation. Implementation pending. |
+| 4 | Golden Dataset and RAG Evaluation. Engineering checkpoint approved. Independent label and answer review pending. |
 | 5 | Hybrid retrieval and Reciprocal Rank Fusion |
 | 6 | Reranking and retrieval optimization |
 | 7 | Abstention, citations and conversational RAG |
@@ -136,11 +145,16 @@ Use the precise source IDs, pages and safe answering actions in the [limitations
 
 ## 9. Immediate next action
 
-Await separate developer authorization for Phase 4, Golden Dataset and RAG Evaluation. [Review handoff](phase3-answering.md#review-handoff)
+Independently review all 50 source labels and 32 captured responses. Use a new dataset version for label changes and keep judgments bound to the archived run, split and configuration. Phase 5 implementation and final holdout execution each await separate authorization. [Review workflow](../eval/datasets/v1/review.md)
 
-When Phase 4 is separately authorized, freeze the Phase 3 result and source identities for comparison. Agree on source-anchored label review, question coverage, answerability and scope, and a review rubric covering factual correctness, claim grounding, citation correctness and abstention. Plan distinct retrieval, admission, and generation metrics, with an independent holdout for later tuning. Carry forward the Compiler Design retrieval miss, the four admission losses and S01's multipart omission. Preserve the provisional labels and original results as diagnostics. [Phase 3 report and planned comparisons](phase3-answering.md)
+### Phase 5 prerequisites · Hybrid retrieval and Reciprocal Rank Fusion
 
-The developer attempted the Phase 2 and Phase 3 coding exercises. Successful completion remains unverified. The Phase 3 teach-back was reviewed with corrections on dependency injection, structured JSON and deterministic local decisions. Personal mastery remains partially demonstrated. [Engineering journal](ENGINEERING_JOURNAL.md)
+- Compare dense-only, lexical-only and hybrid retrieval on the same pinned evaluation labels and case IDs. Preserve the unchanged dense baseline and show each run's failures, measured denominators and paired deltas.
+- Record dense and lexical candidate-pool sizes, fusion settings, and final retrieval k separately. Preserve programme, term, cohort, strategy and snapshot filtering.
+- Retain Compiler Design `25CS3001`, CSE (AI) `25CS3005` and the other exact-term or budget failures as regressions. Hold context budgeting, the embedding checkpoint and the generation prompt fixed during the initial retrieval comparison.
+- Keep holdout evaluation separate from tuning. Describe retrieval changes as provisional results until relevant labels and semantic quality claims receive independent approval. Later comparisons can vary reranking, context budget, chunking, embedding models, generation prompts or providers one factor at a time. [Evaluation baseline](../eval/reports/phase4-baseline.md)
+
+The developer attempted the Phase 2 and Phase 3 coding exercises. Successful completion remains unverified. The Phase 3 teach-back was reviewed with corrections on dependency injection, structured JSON and deterministic local decisions. The Phase 4 conceptual exercises and teach-back were attempted and reviewed. The separate Phase 4 programming exercises remain open. Personal mastery remains partially demonstrated. [Engineering journal](ENGINEERING_JOURNAL.md)
 
 ## 10. Update procedure
 

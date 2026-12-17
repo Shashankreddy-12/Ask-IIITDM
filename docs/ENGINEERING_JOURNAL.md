@@ -1,6 +1,6 @@
 # Ask-IIITDM engineering journal
 
-This guide supports personal ownership of an AI-assisted implementation. Use it to trace code, explain trade-offs, reproduce checks, and practise debugging before explaining the design in your own words. The developer approved the Phase 3 checkpoint on 2026-12-16. Its Phase 2 baseline is `d6a4efcac2c3b2d561aa7f2d8c0df4db496be074`. The historical Phase 1 freeze remains `7ec56ee` with limited-development approval. [Current project state](PROJECT_STATE.md)
+This guide supports personal ownership of an AI-assisted implementation. Use it to trace code, explain trade-offs, reproduce checks, and practise debugging before explaining the design in your own words. The developer approved the Phase 4 engineering checkpoint for continued development. The approved Phase 3 production baseline is `0978ede8c814a9617dd76eb209b0d7016bdc1c30`, built on the Phase 2 checkpoint `d6a4efcac2c3b2d561aa7f2d8c0df4db496be074`. The historical Phase 1 freeze remains `7ec56ee` with limited-development approval. [Current project state](PROJECT_STATE.md)
 
 **Evidence labels.** *Verified code* means the behaviour is visible in the checkout. *Reported* means a test or run was recorded. *Theoretical alternative* means the repository contains no comparison experiment. Decision origins identify documented confirmations or implementation discoveries. Where the chooser is unknown, the origin is marked unresolved. Git authorship alone cannot establish who designed a feature.
 
@@ -237,7 +237,7 @@ The developer attempted the personal coding exercises. The retrieval exercises e
 
 ## Phase 3 · Baseline end-to-end answering
 
-Phase 3 connects the approved Phase 2 retriever to an answer service shared by Python, the CLI and FastAPI. After final repository verification, the developer approved the Phase 3 Git checkpoint for continued development on 2026-12-16. Phase 4 implementation remains pending. [Phase 3 execution report](phase3-answering.md)
+Phase 3 connects the approved Phase 2 retriever to an answer service shared by Python, the CLI and FastAPI. After final repository verification, the developer approved checkpoint `0978ede8c814a9617dd76eb209b0d7016bdc1c30` for continued development on 2026-12-16. [Phase 3 execution report](phase3-answering.md)
 
 The original local-integration run passed 164 tests, and a separate opt-in Groq test passed. The hosted diagnostic completed 20 regular and two oracle cases. Compiler Design abstained after ordinary retrieval missed the row and answered after the checked source chunk was supplied. D01 answered from the same registration statement with and without oracle context. Four answerable cases lost expected evidence at context admission. Final verification after the scope correction passed 166 isolated tests and 169 with live local PostgreSQL, pgvector and cached BGE. [Original diagnostic](../eval/reports/phase3-baseline.md) · [Final verification](phase3-answering.md#final-checkpoint-verification--2026-12-15)
 
@@ -287,6 +287,49 @@ The Phase 3 teach-back was attempted and reviewed. Corrections covered how const
 ### Next handoff
 
 Phase 4 is Golden Dataset and RAG Evaluation. After separate authorization, agree on annotation, split and review rules and preserve both earlier diagnostics as comparison baselines. Keep S01, E01 and the four budget drops as named regressions. Planned controlled comparisons cover providers and models, prompts, chunking strategies, top-k, generation settings and calibrated token budgeting. Lexical, hybrid and reranked retrieval are later comparisons. [Project state and next action](PROJECT_STATE.md#9-immediate-next-action)
+
+## Phase 4 · Golden Dataset and RAG Evaluation
+
+The developer approved Phase 4 engineering for continued development. Phase 4 builds on verified Phase 3 checkpoint `0978ede8c814a9617dd76eb209b0d7016bdc1c30` and adds 50 source-anchored provisional cases, with 30 in development and 20 reserved for holdout. All 34 artifact hashes verify. Source transcriptions, official physical pages and the coverage registry determine the labels. Independent label and answer review remain pending, semantic quality is unscored, and the holdout remains unevaluated. [Phase 4 execution record](../eval/reports/phase4-baseline.md)
+
+| Decision | What to explain in an interview |
+| --- | --- |
+| Reuse the production k=5 trace and check an expanded k=10 ranking separately | Retrieval metrics include more depths while context and hosted answering observe the original production inputs. A changed prefix is an evaluation failure. |
+| Score evidence by physical offsets | Strict matching requires a complete unit in one chunk. Collective matching can stitch intervals across chunks. A shared page number does not imply supporting text. |
+| Separate answer correctness, completeness and faithfulness | S01 can be faithful on the part it addresses and still be incomplete. Citation identity establishes which chunk was cited. Human claim-to-citation review checks support. |
+| Keep error and abstention outcomes separate | Provider timeout and invalid model JSON are explicit failures. A local withheld-evidence answer can be an appropriate abstention when the reviewer agrees. |
+| Isolate holdout and treat labels as provisional | Stable fact keys, overlapping spans and question similarity help detect leakage. Human reviewers still check semantic paraphrases, scope and label correctness before final execution. |
+
+Follow `read_dataset`, `validate_sources` and `select_cases` for the input gates. Then trace `retrieve_rankings` and `run_case` through the production `AnswerTrace`, `score_case` and `review_case`. Use `oracle_retrieval` to see how source anchors bypass ordinary ranking for two diagnostics. `PacedGenerator` reserves each attempt before the SDK request and tracks actual token usage when returned. [Files and reproduction](../eval/reports/phase4-baseline.md#reproduce-and-review)
+
+The development baseline hit expected evidence on 21/25 cases at k=5 and 22/25 at k=10. MRR@10 was 0.5963. Production retrieval recovered 26/30 units, and context admitted 17/30. S04, E03, P01 and P03 lost expected evidence at admission again. Strict and collective matched on the baseline. Synthetic tests demonstrate the distinction. Use `python -m scripts.evaluate validate` and then `python -m scripts.evaluate run --output data/processed/phase4-offline-rerun.json` in the project environment with local PostgreSQL and cached BGE. [Metrics and failure examples](../eval/reports/phase4-baseline.md#measured-development-retrieval-and-context)
+
+The hosted run completed the 30 development and two oracle cases using 28 requests and 62,763 reported tokens. Four cases were decided locally. All 17 citation references resolved. S01 again omitted the partner-institution part. DN03 cited the wrong notice term, which is a separate citation-support problem. E01 answered only when its oracle supplied the course row. The original Phase 4 suites passed 179 isolated tests and 182 with local integrations. Semantic quality remains unscored pending independent review. [Hosted outcomes and review](../eval/reports/phase4-baseline.md#hosted-generation-and-independent-review)
+
+### Final review corrections · 2026-12-17
+
+The mentor accepted the architecture after independent synthetic checks of evidence matching and metrics. `verify_production_source` now checks working bytes against Git blobs from the configured commit. `load_config` reserves the baseline name for the approved configuration hash. `load_saved_run` checks dataset and configuration identities and checks the original trace receipt before exporting or scoring responses. The read-only hosted archive is local under ignored `data/processed/evaluation-archive/`. [Implementation and receipt](../eval/reports/phase4-baseline.md#final-review-corrections--2026-12-17)
+
+`paired_evidence` holds the regular case cohort fixed, counts failures independently on each side and exposes cases excluded from joint measurement. The paired replay measured all 30 regular cases on both sides, with 25 positive-label pairs and zero Hit@5 delta. `review_case` separates submissions from partial and full assessment. Listed but unjudged claims and citation associations remain visible. Compare evaluation wall time, expanded retrieval and generation separately. A reconstructed production end-to-end estimate excludes the extra ranking probe and evaluator quota waits.
+
+Final verification passed 189 isolated and 192 local integration tests. The 34 frozen hashes and `pip check` passed. The correction run used no new hosted calls. Independent label and answer review remain open. [Verification and reproduction](../eval/reports/phase4-baseline.md)
+
+### Personal ownership
+
+The developer attempted the Phase 4 conceptual exercises and teach-back, and both were reviewed. The review clarified four points.
+
+- **Interval gaps.** Collective matching requires continuous coverage of each expected anchor's half-open interval in the same document, page and segment. Touching or overlapping source spans can cover an anchor together. A one-character gap inside the anchor leaves it uncovered, even when spans on either side are present.
+- **Reciprocal rank.** Each eligible case contributes the inverse of its first rank with an evidence hit. A first hit at rank 4 contributes 0.25, and a measured case with no hit through rank 10 contributes zero to MRR@10. Retrieval failures and their denominators are reported separately.
+- **Evidence-unit ground truth.** An expected unit consists of source-anchored evidence with one or more acceptable alternatives. Its anchors and scope come from the official sources and labels. The same unit can match different chunk IDs across strategies. The original labels remain provisional pending independent approval.
+- **Evaluation and context construction.** Production context construction selects chunks and assigns evidence IDs within the token budget. The evaluator measures which labeled units reached retrieval and admission. Its oracle supplies selected source evidence for a separate diagnostic.
+
+The separate programming exercises remain open. They use synthetic cases and can run without Docker or a hosted API.
+
+- [ ] Extend the collective coverage test with two intervals that touch, then introduce a one-character gap and explain the result.
+- [ ] Create a precision example with one relevant, one irrelevant and two unjudged results. Predict the precision and judged count before running the test.
+- [ ] Add a two-fact answer fixture that addresses only one required fact. Explain how it can score full faithfulness and partial completeness.
+
+Next, review the source labels and original captured answers independently. Phase 5 is hybrid retrieval and Reciprocal Rank Fusion. Compare dense-only, lexical-only and hybrid retrieval on the same pinned cases, with explicit candidate-pool sizes and final k. Keep metadata filtering, the dense baseline, the exact-term regressions and the holdout gate. Keep prompt, context estimator and embedding settings fixed for the initial retrieval comparison. Treat measured retrieval gains and human-approved answer quality as separate evidence. [Phase 5 prerequisites](PROJECT_STATE.md#phase-5-prerequisites--hybrid-retrieval-and-reciprocal-rank-fusion)
 
 ## Reusable phase-completion template
 

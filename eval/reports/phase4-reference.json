@@ -1,0 +1,8 @@
+{
+  "dataset_version": "1.0.0-provisional",
+  "development_sha256": "9b88bbb56b30255da179292f371a3ee778872e0c2e362dc500770b7b3ad95370",
+  "holdout_sha256": "c208dc93453f64f93ad786dc1bb193c8c86eb43bd91cb49e28ff78b9625e59b7",
+  "configuration_sha256": "68b4663667047b6878af2ebb4c8c3a33730a586ed9bb5c1e532a803027ef2354",
+  "hosted_sha256": "8542cfcd808133cfabd25b2f6ee64063e6aad9023012b00961fc437892c27e35",
+  "offline_sha256": "a6db089bc107c4411bf129ba8d502fc1d13cd23401a4c1de1932fa5bc7dd2b57"
+}

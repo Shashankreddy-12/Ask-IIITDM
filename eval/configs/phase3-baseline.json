@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "phase3-production-baseline",
+  "production_commit": "0978ede8c814a9617dd76eb209b0d7016bdc1c30",
+  "snapshot_id": "36bacfde4ae495d28bff35a55cdb73c60f354b384807ec04f607927b845a4fd9",
+  "embedding_configuration_id": "48f748620b41c3db9b6a4dec548473001a750cb1ab965cf70bef7a8e8c60a490",
+  "strategy": "fixed",
+  "production_top_k": 5,
+  "rank_pool_k": 10,
+  "context_budget": 6500,
+  "context_estimator": "phase3_serialized_utf8",
+  "context_source_sha256": "302ecd239d3c0e2ed06564a2831f12198436ddf3031af382b5b3e58697c5d097",
+  "prompt_sha256": "46d05df2cffb49cb70f4eef1d18136ea381753842a1c918c5dcb5a298f0d8284",
+  "schema_sha256": "91a8c7b4e28cdc4f6503a71eca77cad118386aa340f00be9ba9092b9f84fccbc",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "generation_settings": {"reasoning_effort": "low", "temperature": 0, "max_completion_tokens": 1024},
+  "oracle_cases": ["P4-DD01", "P4-DE01"]
+}

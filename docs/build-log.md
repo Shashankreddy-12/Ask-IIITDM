@@ -115,3 +115,19 @@ The final isolated run passed 166 tests and the local integration run passed 169
 ## 2026-12-16 · Phase 3 checkpoint approval
 
 The developer approved the verified Phase 3 checkpoint and its explicit 25-file staging list. Phase 4 implementation awaits separate authorization. [Project state](PROJECT_STATE.md)
+
+## 2026-12-16 · Phase 4 evaluation candidate
+
+Started from clean Phase 3 checkpoint `0978ede8c814a9617dd76eb209b0d7016bdc1c30`. All 34 frozen hashes matched. Added 50 provisional source-anchored questions, versioned split and run manifests, and a CLI for stage-specific metrics and independent human review. Measured 30 development cases and two offline oracle contexts. Strict Hit@5 was 21/25, MRR@10 was 0.5963, and the unchanged context budget admitted 17 of 30 expected units. The four original budget losses and Compiler Design miss reproduced. The holdout remains reserved. [Evaluation report](../eval/reports/phase4-baseline.md)
+
+## 2026-12-17 · Phase 4 baseline verified
+
+The offline replay reproduced the rankings and admission decisions across all 32 cases. The paced Groq Free-plan run completed all 30 development and two oracle outcomes with 28 provider requests and 62,763 reported tokens. All 17 citation identities verified. There were zero provider errors, validation failures and blocked cases. Phase 4 remains an uncommitted review candidate pending independent label and semantic review. The isolated suite passed 179 tests and the local integration suite passed 182. [Final evidence](../eval/reports/phase4-baseline.md)
+
+## 2026-12-17 · Phase 4 final review corrections
+
+Verified production sources against the pinned checkpoint inside the evaluator. The corrected paired development replay measured all 30 regular cases on both sides, with zero retrieval failures and zero Hit@5 delta across 25 eligible pairs. Preserved the original hosted trace in the ignored local archive, generated 30 label and 32 answer review rows, and bound review inputs to the saved trace and configuration. The final suites passed 189 isolated and 192 local integration tests. All 34 frozen hashes, dependency and whitespace checks passed. [Correction details and remaining review](../eval/reports/phase4-baseline.md#final-review-corrections--2026-12-17)
+
+## Phase 4 checkpoint approval
+
+The developer approved the corrected Phase 4 engineering checkpoint and its explicit 20-file staging list for continued development. The 50 labels remain provisional, semantic quality remains unscored, and the holdout remains unevaluated. [Project state](PROJECT_STATE.md)

@@ -86,6 +86,14 @@ Local safeguards cover empty evidence, known withheld branch transfer, the histo
 
 The sync HTTP route runs off the event loop. `answer_service()` wires the production dependencies, and tests can inject a retriever and generator through the service constructor. Groq configuration loads lazily. Network, authentication and model failures yield explicit dependency errors. Provider rate limits return 429 and forward a safe `Retry-After` value when available, timeouts return 504, and an invalid completion returns 502. Health and exact retrieval routes preserve their Phase 2 behaviour. [Execution record and source functions](phase3-answering.md)
 
+## Phase 4 evaluation
+
+The evaluation CLI is separate from serving. It validates pinned development and holdout JSONL manifests against the frozen PDF hashes and cleaned spans. The selected development split passes into a runner which verifies an expanded ranking against the original production prefix, measures both strict and collective evidence coverage, and optionally passes the original prefix into `AnswerService`. The answer trace records admitted and excluded chunks and preserves trusted citation metadata. A separate oracle uses preselected source anchors and keeps its results outside rank aggregates.
+
+The evaluator checks production source against the configuration's Git checkpoint before opening runtime dependencies. The approved baseline hash identifies the reserved configuration. Paired reports require identical case IDs and expose both retrieval failures and their effect on measured denominators. The run records evaluation elapsed time, expanded retrieval, generation and the production end-to-end estimate separately.
+
+The review contract validates the saved run, dataset and configuration before accepting judgments. It keeps submission, partial assessment, full assessment and unjudged items visible. Current semantic scores use independent human judgments. Final holdout access requires explicit selection and approved labels. [Source map and measured baseline](../eval/reports/phase4-baseline.md)
+
 ## Later retrieval and answering
 
-Phase 4 will establish a reviewed golden dataset and distinct judgments of factual correctness, claim grounding, citation correctness and abstention. The Phase 2 and Phase 3 diagnostic labels remain provisional. Lexical, hybrid and reranked retrieval are later experiments. Keep the exact dense run available as a comparison baseline. [Roadmap and next action](PROJECT_STATE.md#9-immediate-next-action) · [Retrieval experiments](phase2-retrieval.md#future-controlled-experiments)
+Independent review still needs to establish the golden labels and semantic baseline. The Phase 2 and Phase 3 diagnostic labels remain provisional. Lexical, hybrid and reranked retrieval are later experiments. Keep the exact dense run available as a comparison baseline. [Roadmap and next action](PROJECT_STATE.md#9-immediate-next-action) · [Retrieval experiments](phase2-retrieval.md#future-controlled-experiments)

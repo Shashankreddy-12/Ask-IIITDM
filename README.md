@@ -204,6 +204,19 @@ The offline diagnostic uses live local retrieval and a synthetic generator. The 
 
 For a separate, single-call Groq test, set `ASK_IIITDM_LIVE_GROQ=1` after verifying quota availability and run `python -m pytest -q apps/api/tests/test_groq_generation.py -k live_groq` with the project interpreter. Ordinary tests use local doubles. [Phase 3 execution report](docs/phase3-answering.md)
 
+## Run Phase 4 evaluation
+
+The tracked evaluation dataset has 30 development questions and 20 reserved holdout questions. Labels are provisional. Validate their source anchors, run offline evidence measurements with the local database and cached BGE model, and export a compact review worksheet.
+
+```powershell
+& ./.venv/Scripts/python.exe -m scripts.evaluate validate
+$env:HF_HUB_OFFLINE = '1'
+& ./.venv/Scripts/python.exe -m scripts.evaluate run --output data/processed/phase4-offline-rerun.json
+& ./.venv/Scripts/python.exe -m scripts.evaluate worksheet --output data/processed/phase4-label-review.csv
+```
+
+For hosted development evaluation, confirm the current free-tier plan and available quotas. Use the local key and attestation from the answering setup, add `--mode hosted --request-budget 40 --token-budget 120000`, and select a fresh ignored output path. The evaluator preserves the earlier diagnostics, saves completed cases individually and records quota blocks separately. Holdout performance is reserved for an explicitly authorized final run after independent label approval. [Baseline, metrics and reproduction](eval/reports/phase4-baseline.md) · [Review rubric and judge calibration](eval/datasets/v1/review.md)
+
 ## Project notes
 
 - [Project specification](docs/project-spec.md) covers the planned assistant and evaluation.
