@@ -1,4 +1,4 @@
-"""Database connection and repeatable Phase 2 schema migration."""
+"""Database connections and repeatable retrieval schema migrations."""
 
 from contextlib import contextmanager
 from pathlib import Path
@@ -9,7 +9,7 @@ from pydantic import ValidationError
 
 from ..core.config import Settings
 
-MIGRATION = Path(__file__).resolve().parents[1] / "db/migrations/001_dense_retrieval.sql"
+MIGRATIONS = Path(__file__).resolve().parents[1] / "db/migrations"
 MIGRATION_LOCK = 2126220301
 INGESTION_LOCK = 2126220302
 
@@ -34,19 +34,24 @@ def connect():
 
 
 @contextmanager
-def vector_connection(connection_factory=connect):
+def retrieval_connection(connection_factory=connect, *, vector=False):
     try:
-        from pgvector.psycopg import register_vector
-
         with connection_factory() as connection:
-            register_vector(connection)
+            if vector:
+                from pgvector.psycopg import register_vector
+
+                register_vector(connection)
             yield connection
     except (psycopg.Error, ImportError) as exc:
         raise DatabaseUnavailable(f"Retrieval database operation failed ({type(exc).__name__}).") from exc
 
 
+def vector_connection(connection_factory=connect):
+    return retrieval_connection(connection_factory, vector=True)
+
+
 def migrate(connection) -> dict:
-    """Apply version 1 once under a transaction lock. Preserve any existing local data."""
+    """Apply pending migrations in order under one transaction lock."""
     with connection.transaction():
         connection.execute("SELECT pg_advisory_xact_lock(%s)", (MIGRATION_LOCK,))
         installed = connection.execute(
@@ -62,10 +67,14 @@ def migrate(connection) -> dict:
                 applied_at timestamptz NOT NULL DEFAULT now()
             )
         """)
-        applied = connection.execute(
-            "SELECT 1 FROM retrieval.schema_migrations WHERE version = 1"
-        ).fetchone() is None
-        if applied:
-            connection.execute(MIGRATION.read_text(encoding="utf-8"))
-            connection.execute("INSERT INTO retrieval.schema_migrations (version) VALUES (1)")
-    return installed | {"version": 1, "applied": applied}
+        installed_versions = {row["version"] for row in connection.execute(
+            "SELECT version FROM retrieval.schema_migrations"
+        )}
+        applied = []
+        for version, filename in ((1, "001_dense_retrieval.sql"), (2, "002_lexical_retrieval.sql")):
+            if version in installed_versions:
+                continue
+            connection.execute((MIGRATIONS / filename).read_text(encoding="utf-8"))
+            connection.execute("INSERT INTO retrieval.schema_migrations (version) VALUES (%s)", (version,))
+            applied.append(version)
+    return installed | {"version": 2, "applied": bool(applied), "applied_versions": applied}

@@ -1,6 +1,6 @@
 # Ask-IIITDM engineering journal
 
-This guide supports personal ownership of an AI-assisted implementation. Use it to trace code, explain trade-offs, reproduce checks, and practise debugging before explaining the design in your own words. The developer approved the Phase 4 engineering checkpoint for continued development. The approved Phase 3 production baseline is `0978ede8c814a9617dd76eb209b0d7016bdc1c30`, built on the Phase 2 checkpoint `d6a4efcac2c3b2d561aa7f2d8c0df4db496be074`. The historical Phase 1 freeze remains `7ec56ee` with limited-development approval. [Current project state](PROJECT_STATE.md)
+This guide supports personal ownership of an AI-assisted implementation. Use it to trace code, explain trade-offs, reproduce checks, and practise debugging before explaining the design in your own words. The developer recorded mentor and developer approval of the Phase 5 engineering checkpoint for continued development into Phase 6 on 2026-12-18. The approved Phase 3 production baseline is `0978ede8c814a9617dd76eb209b0d7016bdc1c30`, built on the Phase 2 checkpoint `d6a4efcac2c3b2d561aa7f2d8c0df4db496be074`. The historical Phase 1 freeze remains `7ec56ee` with limited-development approval. [Current project state](PROJECT_STATE.md)
 
 **Evidence labels.** *Verified code* means the behaviour is visible in the checkout. *Reported* means a test or run was recorded. *Theoretical alternative* means the repository contains no comparison experiment. Decision origins identify documented confirmations or implementation discoveries. Where the chooser is unknown, the origin is marked unresolved. Git authorship alone cannot establish who designed a feature.
 
@@ -330,6 +330,48 @@ The separate programming exercises remain open. They use synthetic cases and can
 - [ ] Add a two-fact answer fixture that addresses only one required fact. Explain how it can score full faithfulness and partial completeness.
 
 Next, review the source labels and original captured answers independently. Phase 5 is hybrid retrieval and Reciprocal Rank Fusion. Compare dense-only, lexical-only and hybrid retrieval on the same pinned cases, with explicit candidate-pool sizes and final k. Keep metadata filtering, the dense baseline, the exact-term regressions and the holdout gate. Keep prompt, context estimator and embedding settings fixed for the initial retrieval comparison. Treat measured retrieval gains and human-approved answer quality as separate evidence. [Phase 5 prerequisites](PROJECT_STATE.md#phase-5-prerequisites--hybrid-retrieval-and-reciprocal-rank-fusion)
+
+## Phase 5 · Hybrid retrieval and Reciprocal Rank Fusion
+
+Implementation and offline development experiments were recorded on 2026-12-17 from the clean Phase 4 checkpoint `2a88410`. The unchanged checkout reproduced the Phase 4 baseline before changes. The primary comparison kept the 30 development labels, fixed strategy, snapshot, BGE model and production context budget pinned. Dense remains the default while lexical and hybrid are selectable. [Execution report and reproduction](../eval/reports/phase5-retrieval.md)
+
+- Follow `RetrievalService.retrieve` from configuration-specific snapshot resolution through the common scope predicates and the two SQL statements. Lexical-only uses PostgreSQL's English parser without BGE inference. Snapshot membership keeps inactive and held evidence out of results. [Service](../apps/api/app/retrieval/service.py) · [Migration](../apps/api/app/db/migrations/002_lexical_retrieval.sql)
+- Trace `unique_ranks` and `fuse` with one candidate found by both arms and one found by a single arm. Rank fusion rewards agreement and can push a high single-arm match out of the top five. DE02 and DM03 show this behavior on the provisional labels. [Fusion](../apps/api/app/retrieval/fusion.py) · [Paired analysis](../eval/reports/phase5-retrieval.md#paired-regressions)
+- Hybrid moved S04 and E03 into context. DN02 reached the top five and was excluded by the context budget. The full development questions for E01 and DN04 still missed their pinned rows in the top five. S01 multipart completeness and DN03 term scope remain generation regressions for later evaluation. [Case analysis](../eval/reports/phase5-retrieval.md#named-cases)
+- Test ranking depth, candidate depth and final context depth independently. The recorded runs compare k=5 and k=10 prefixes of the same retrieval call. Sensitivity runs change one RRF factor at a time. The preferred development setting remains an exploratory result. [Experiment runner](../scripts/evaluate_hybrid.py)
+
+### Personal ownership and review
+
+- [ ] Hand-compute an RRF tie and reproduce it with the isolated test fixture.
+- [ ] Predict how the English parser handles the course-code, regulation and hyphenated examples, then compare with the saved `ts_debug` output.
+- [ ] Explain how a generated search vector, a GIN index and active snapshot membership work together during publication.
+- [ ] Verify independent exercise completion. The developer reported attempting the exercises, and teach-back was attempted and reviewed.
+
+## Phase 5.1 · BM25 ranking experiment
+
+On 2026-12-18, the development-only experiment reproduced the Phase 5 dense, lexical and hybrid control traces. The BM25 scorer reads the same PostgreSQL English lexemes, checks term occurrences against stored vector positions and uses complete fixed-strategy snapshot statistics. Dense + BM25 improved Hit@5 by two cases and context admission by four units over dense + `ts_rank`. Its fusion timing covers replay only. [Phase 5.1 execution report](../eval/reports/phase5.1-bm25.md)
+
+Trace `SnapshotBM25.load`, `BM25Index.rank` and `candidate_coverage` to see where metadata scope, ranking and admission act. BM25 moved P4-DE01's Compiler Design row from lexical rank 99 to 18 and fusion placed it below the top ten. P4-DN04's Reinforcement Learning row improved from 360 to 58 and still missed the candidate pool. The archived Phase 5 aliases E02 and M03 correspond to P4-DE02 and P4-DM03. BM25 and exact-identifier augmentation remain offline experiments under the approved engineering checkpoint. [Candidate and identifier analysis](../eval/reports/phase5.1-bm25.md#identifier-diagnostics)
+
+## Phase 5 checkpoint verification · 2026-12-18
+
+The separate checkpoint runs reproduced the three Phase 5 modes, the Phase 5.1 comparison and the exact-identifier diagnostic. Start with `RetrievalService.retrieve` for snapshot scope and lexical SQL, then `fuse` for two-arm contributions. Follow `SnapshotBM25.load` and `BM25Index.rank` for the frozen term statistics, and `exact_matches`, `select_additions` and `compare_case` for the candidate-only experiment. [Verification results and reproduction](../eval/reports/phase5-checkpoint-verification.md)
+
+BM25 followed `ts_rank` because code-only lookups proved the tokens were indexed while the original full questions ranked their expected rows poorly. Positive IDF improved their lexical ranks. Compiler Design entered BM25's candidate pool and finished at fused rank 29. Reinforcement Learning remained outside both pools, so the next diagnostic added scoped, exact-token matches capped at four additional unique candidates. The pinned Reinforcement Learning row was the only added chunk among 30 development cases, taking candidate coverage from 29/30 to 30/30. [BM25 analysis](../eval/reports/phase5.1-bm25.md#identifier-diagnostics) · [Exact-identifier diagnostic](../eval/reports/phase5-exact-identifiers.md)
+
+The two hybrid comparisons illustrate three bottlenecks. `ts_rank` hybrid had two candidate misses, three units below rank 5 but in the top 10, and seven top-five units excluded during context admission. BM25 hybrid had one candidate miss, one fusion miss below rank 10, and six top-five units excluded during admission. It admitted 22/30 units versus 18/30 for `ts_rank` hybrid. The candidate-only diagnostic establishes a larger pool for future comparison. [Rank and context comparisons](../eval/reports/phase5-checkpoint-verification.md#rankings-and-evidence)
+
+The developer's directions retain dense as the production default and keep BM25 and exact augmentation experimental. The developer reported attempting the exercises. Successful independent completion remains unverified. Teach-back was attempted and reviewed. The reported mentor review corrections are recorded below.
+
+| Topic | Correction |
+| --- | --- |
+| BM25 | TF counts normalized lexeme occurrences in a chunk. DF counts eligible strategy chunks that contain the term across the snapshot. Document length and average length use normalized occurrences, and query scope limits eligibility after the global statistics are computed. |
+| Missing RRF contributions | A missing arm contributes zero. Reciprocal ranks start at one for a candidate actually returned by that arm. |
+| Evidence-unit denominators | The evaluation has 30 development cases, 25 cases with expected evidence and 30 expected units. Hit rates and macro scores use the 25 evidence-bearing cases. Pooled evidence counts use the 30 units. |
+| Candidate coverage | Pool membership is measured before fusion, context admission and generation. Each downstream step has a separate outcome. |
+| Production defaults | Omitting the mode selects dense. The lexical and hybrid modes are explicit options. BM25 and exact-identifier augmentation are offline experiments. |
+
+The developer recorded mentor and developer checkpoint approval for continued development into Phase 6. Successful independent exercise completion remains unverified. All 50 labels remain provisional, the holdout remains unevaluated, and independent semantic review remains pending. Dense remains the production default. BM25 and exact-identifier augmentation remain offline experiments. The handoff recommends comparing a cross-encoder on dense-only, hybrid and identifier-augmented candidate sets with the existing budget, then running separate context-budget experiments with fixed rankings. Phase 6 implementation is pending. [Phase 6 handoff](../eval/reports/phase5-checkpoint-verification.md#phase-6-handoff)
 
 ## Reusable phase-completion template
 

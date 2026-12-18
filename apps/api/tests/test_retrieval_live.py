@@ -8,14 +8,15 @@ import numpy as np
 import psycopg
 from psycopg import sql
 from psycopg.rows import dict_row
+from psycopg.types.json import Jsonb
 import pytest
 
 from apps.api.app.core.config import Settings
 from apps.api.app.retrieval.corpus import Corpus, identity
 from apps.api.app.retrieval.database import INGESTION_LOCK, NoActiveSnapshot, connect, migrate, vector_connection
 from apps.api.app.retrieval.embeddings import DIMENSION, EmbeddingService, InferenceError, InvalidText, validate_vectors
-from apps.api.app.retrieval.ingestion import IngestionError, ingest
-from apps.api.app.retrieval.service import MetadataFilters, RetrievalRequest, RetrievalService
+from apps.api.app.retrieval.ingestion import IngestionError, _chunk_payload, ingest
+from apps.api.app.retrieval.service import LEXICAL_SQL, SEARCH_SQL, MetadataFilters, RetrievalRequest, RetrievalService
 from scripts.documents import Document
 from scripts.preprocessing.models import Chunk
 from scripts.retrieval_diagnostics import Question, match_units, score_evidence
@@ -174,6 +175,105 @@ def test_live_ingest_search_and_scope(live_database):
                 WHERE configuration_id = %s AND chunk_id = %s
             """, (np.zeros(DIMENSION, dtype=np.float32), model.configuration_id, hit.chunk_id))
         assert connection.execute("SELECT count(*) AS n FROM retrieval.embeddings").fetchone()["n"] == 5
+
+
+def test_live_lexical_tokens_filters_and_held_chunks(live_database, monkeypatch):
+    alpha = document("alpha", "B.Tech", ["2025"]).model_copy(
+        update={"academic_term": "Aug–Dec 2026", "curriculum_year": 2025},
+    )
+    beta = document("beta", "Dual Degree")
+    compiler = chunk(alpha, "25CS3001 Compiler Design R.26.5", "fixed")
+    other = chunk(beta, "25CS3005 Reinforcement Learning 25CS3005", "fixed")
+    alternate_strategy = chunk(alpha, "25CS3005 on-duty", "structured")
+    held = chunk(alpha, "25CS3005 heldunique", "fixed")
+    corpus = replace(
+        fixture_corpus(), chunks=(compiler, other, alternate_strategy),
+        documents={item.document_id: (item, identity(item.document_id)) for item in (alpha, beta)},
+    )
+    model = FixtureEmbedder()
+    ingest(model, corpus_loader=lambda: corpus, connection_factory=live_database)
+    retriever = RetrievalService(model, live_database)
+    hybrid = RetrievalRequest(mode="hybrid", strategy="fixed", query="25CS3001 25CS3005",
+                              filters=MetadataFilters(programme="B.Tech", academic_term="Aug–Dec 2026"))
+    scoped = retriever.retrieve(hybrid)
+    assert scoped.hybrid_candidates.dense == scoped.hybrid_candidates.lexical == [compiler.chunk_id]
+    assert retriever.retrieve(hybrid.model_copy(update={"top_k": 1})).results == scoped.results[:1]
+    monkeypatch.setattr(model, "embed_query", lambda *_: pytest.fail("lexical attempted model inference"))
+
+    def search(query, strategy="fixed", top_k=10, **filters):
+        return retriever.retrieve(RetrievalRequest(
+            mode="lexical", query=query, strategy=strategy, top_k=top_k, filters=MetadataFilters(**filters),
+        ))
+
+    with live_database() as connection:
+        assert not migrate(connection)["applied"]
+        index = connection.execute("""
+            SELECT pg_get_indexdef(indexrelid) AS definition, indisvalid
+            FROM pg_index WHERE indexrelid = 'retrieval.chunks_search_vector_gin'::regclass
+        """).fetchone()
+        assert index["indisvalid"] and "USING gin (search_vector)" in index["definition"]
+        connection.execute("""
+            INSERT INTO retrieval.chunks (chunk_id, document_id, sha256, strategy, embedding_text, token_count,
+                                          provenance)
+            VALUES (%s, %s, %s, %s, %s, %s, %s)
+        """, (held.chunk_id, alpha.document_id, held.sha256, held.strategy, held.embedding_text,
+              held.token_count, Jsonb(_chunk_payload(held))))
+        assert connection.execute("""
+            SELECT search_vector @@ plainto_tsquery('pg_catalog.english', 'heldunique') AS matched
+            FROM retrieval.chunks WHERE chunk_id = %s
+        """, (held.chunk_id,)).fetchone()["matched"]
+    exact = search("!25CS3001:*?")
+    assert [hit.chunk_id for hit in exact.results] == [compiler.chunk_id]
+    assert exact.results[0].embedding_text == compiler.embedding_text
+    assert exact.results[0].cosine_similarity is None and exact.results[0].lexical_score > 0
+    assert exact.snapshot_id == corpus.snapshot_id and exact.timings.query_embedding_ms == 0
+    assert [hit.chunk_id for hit in search("(R.26.5)").results] == [compiler.chunk_id]
+    assert [hit.chunk_id for hit in search("25CS3005", strategy="structured").results] == [alternate_strategy.chunk_id]
+    assert [hit.chunk_id for hit in search("25CS3005").results] == [other.chunk_id]
+    assert not search("25CS300").results
+    assert not search("heldunique").results
+    assert not search("... ! ?").results and not search("the and or").results
+    assert {hit.chunk_id for hit in search('"25CS3001" & "25CS3005"').results} == {compiler.chunk_id, other.chunk_id}
+    assert [hit.chunk_id for hit in search(
+        "25CS3001 25CS3005 25CS3005", top_k=1, programme="B.Tech", cohort="2025",
+        academic_term="Aug–Dec 2026", version_label="Test", document_type="ordinance",
+        document_id="alpha", curriculum_year=2025,
+    ).results] == [compiler.chunk_id]
+    assert not search("25CS3001", programme="B.Tech", academic_term="Jan–May 2026").results
+
+
+def test_live_hybrid_reads_both_arms_before_new_snapshot_is_visible(live_database, monkeypatch):
+    original = fixture_corpus()
+    revision = replace(original, specification=original.specification | {"name": "revision"}, chunks=original.chunks[1:])
+    model = FixtureEmbedder()
+    ingest(model, corpus_loader=lambda: original, connection_factory=live_database)
+    after_dense = False
+
+    reader = live_database()
+    execute = psycopg.Connection.execute
+
+    def publish_between_arms(connection, sql, params=None, **kwargs):
+        nonlocal after_dense
+        result = execute(connection, sql, params, **kwargs)
+        if connection is reader and sql == SEARCH_SQL:
+            ingest(model, corpus_loader=lambda: revision, connection_factory=live_database)
+            after_dense = True
+        if connection is reader and sql == LEXICAL_SQL:
+            assert after_dense
+        return result
+
+    monkeypatch.setattr(psycopg.Connection, "execute", publish_between_arms)
+    service = RetrievalService(model, lambda: reader)
+    request = RetrievalRequest(mode="hybrid", strategy="fixed", query="exact", top_k=5)
+    before = service.retrieve(request)
+    assert before.snapshot_id == original.snapshot_id
+    assert before.hybrid_candidates.lexical == [original.chunks[0].chunk_id]
+    assert before.results[0].rrf.lexical_rank == 1
+    after = RetrievalService(model, live_database).retrieve(request)
+    assert after.snapshot_id == revision.snapshot_id
+    assert after.hybrid_candidates.lexical == [] and after.results
+    assert original.chunks[0].chunk_id not in {hit.chunk_id for hit in after.results}
+    assert all(hit.rrf.lexical_contribution == 0 and hit.lexical_score is None for hit in after.results)
 
 
 def test_live_isolation_and_failure_recovery(live_database, monkeypatch):

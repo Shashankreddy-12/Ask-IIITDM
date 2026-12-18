@@ -1,12 +1,18 @@
 # Ask-IIITDM project state
 
-**Snapshot · Phase 4 engineering checkpoint approved**
+**Snapshot · Phase 5 engineering checkpoint approved for continued development into Phase 6 on 2026-12-18.**
 
 Phase 0A–0C are complete. Phase 1 is frozen at `7ec56ee` and approved for limited development use with **14 of 15 original acceptance criteria passed**. Unrestricted release readiness remains incomplete.
 
 Phase 2 implementation, source review and final verification are complete. The mentor recommended continued development, and the developer approved the Phase 2 Git checkpoint for that scope. The evidence limitations below still apply. [Final verification and acceptance evidence](phase2-retrieval.md)
 
 The developer approved the corrected Phase 4 engineering checkpoint for continued development. Phase 4 uses the approved Phase 3 production baseline at `0978ede8c814a9617dd76eb209b0d7016bdc1c30`, built on Phase 2. The 50 labels remain provisional, semantic quality for the 32 captured responses remains unscored, and the holdout remains unevaluated. [Phase 3 verification](phase3-answering.md) · [Phase 4 verification](../eval/reports/phase4-baseline.md#final-review-corrections--2026-12-17)
+
+The developer recorded mentor and developer approval of the Phase 5 engineering checkpoint for continued development into Phase 6. Phase 5 adds opt-in PostgreSQL full-text retrieval and reciprocal rank fusion to the shared service. Exact dense retrieval remains the production default. The checkpoint rerun reproduced all original Phase 5 rankings and the primary comparison. Hybrid tied dense at Hit@5 (21/25), reached 23/25 at Hit@10 versus 22/25 for dense, and admitted 18/30 expected units versus 17/30. [Phase 5 execution report](../eval/reports/phase5-retrieval.md) · [Checkpoint verification](../eval/reports/phase5-checkpoint-verification.md)
+
+Phase 5.1 is a separate offline BM25 experiment. All three Phase 5 controls reproduced. Dense + BM25 reached 23/25 at Hit@5 and admitted 22/30 expected units, compared with 21/25 and 18/30 for dense + `ts_rank`. Hit@10 remained 23/25. The Compiler Design row entered BM25's candidate pool and missed the fused prefix. The Reinforcement Learning row missed candidate generation. Results remain provisional pending review, and dense remains the production default. [Phase 5.1 execution report](../eval/reports/phase5.1-bm25.md)
+
+BM25 was investigated because the full `ts_rank` questions placed the pinned Compiler Design and Reinforcement Learning rows at 99 and 360, while code-only inputs found them at 1 and 2. BM25 improved the full-query ranks to 18 and 58, leaving the Reinforcement Learning row outside the 20-candidate pool. The separate exact-identifier diagnostic added that row and raised dense + BM25 union coverage from 29/30 to 30/30 units. Compiler Design was already in the union and ranked 29th in the original BM25 fusion. BM25 and exact-identifier augmentation remain offline experiments. Exact augmentation measured candidate coverage only. [BM25 identifier diagnostics](../eval/reports/phase5.1-bm25.md#identifier-diagnostics) · [Exact-identifier results](../eval/reports/phase5-exact-identifiers.md)
 
 **How to read this document.** *Verified* describes behaviour in source, Git, or local artifact checks. *Reported* describes a recorded execution under its original conditions. *Planned* describes future scope. Unknown applicability, design choices, and evidence gaps are called out explicitly.
 
@@ -37,9 +43,12 @@ flowchart LR
     X --> C["Fixed and structured JSONL chunks"]
     C --> I["Validate freeze and ingest"]
     I --> DB["PostgreSQL + pgvector"]
-    Q["Python, CLI or POST /retrieve"] --> E["Pinned BGE query embedding"]
+    Q["Python, CLI or POST /retrieve"] --> R["Retrieval mode"]
+    R --> E["Pinned BGE query embedding for dense and hybrid"]
+    R --> XQ["PostgreSQL English text search for lexical and hybrid"]
     E --> DB
-    DB --> S["Ranked evidence and coverage warnings"]
+    XQ --> DB
+    DB --> S["Ranked evidence and coverage warnings, with RRF in hybrid"]
     S --> B["Phase 3 budget and coverage guards"]
     B --> L["Groq GPT-OSS 20B when needed"]
     B --> O["Answer and resolved citations"]
@@ -48,7 +57,7 @@ flowchart LR
 
 The extractor combines native text, table geometry, targeted OCR and approved visual corrections. Quality gates apply to pages and individual segments. An eligible chunk carries a document identity and digest, one-based physical pages, half-open offsets into cleaned segments, warnings, and an exact tokenizer count. Retrieval returns the coverage registry with the evidence. Baseline answering uses it to qualify or withhold certain claims. [Architecture](architecture.md)
 
-`GET /health` responds independently of PostgreSQL. `GET /ready` verifies connectivity and the `vector` extension and returns a generic 503 when either is unavailable. Both probes and retrieval operate without Groq configuration. Full-text search, fusion, reranking and the UI are planned.
+`GET /health` responds independently of PostgreSQL. `GET /ready` verifies connectivity and the `vector` extension and returns a generic 503 when either is unavailable. Both probes and retrieval operate without Groq configuration. Phase 5 adds the lexical index and fusion through one shared service. Reranking and the UI are planned.
 
 The offline evaluation CLI lives under `scripts/evaluate.py` and `scripts/evaluation/`. It checks label anchors against the frozen corpus, queries the existing retriever at production k=5 and a checked k=10 prefix, saves the production context trace, and optionally invokes the existing generator. Source matches, citation identity and independent semantic judgments have separate denominators. The holdout requires explicit final access and independently approved labels. [Evaluation design](../eval/reports/phase4-baseline.md)
 
@@ -78,6 +87,7 @@ The pinned dependency file and baseline record the precise package versions. Nod
 | **2 · Embeddings and exact retrieval** | Pin the offline embedding configuration, validate and publish a complete corpus, search by exact cosine distance, and return verifiable evidence. [Execution report](phase2-retrieval.md) | Approved for continued development on 2026-12-14. The first ingestion took 287.23 s and the immediate repeat took 13.59 s with full reuse. Final verification passed all 112 tests with live dependencies enabled. |
 | **3 · Baseline end-to-end RAG** | Reuse exact retrieval, build budgeted evidence and a versioned prompt, and validate hosted structured answers and backend-resolved citations. [Execution report](phase3-answering.md) | Mentor approved continued development subject to final verification. The final isolated run passed 166 tests, and the local integration run passed 169. The original hosted diagnostic completed 20 regular and two oracle cases. The developer approved the checkpoint on 2026-12-16. |
 | **4 · Golden Dataset and RAG Evaluation** | Validate versioned evidence labels, isolate development and holdout, measure rank and admission, and support structured human assessment. [Baseline](../eval/reports/phase4-baseline.md) | Engineering approved for continued development. 50 provisional labels, 30 development and 20 holdout. Development Hit@5 was 21/25 and context hit was 13/25. The original hosted run completed 30 development cases and two oracles. Final verification passed 189 isolated tests and 192 with local integrations. Semantic quality is unscored and the holdout remains unevaluated. |
+| **5 · Hybrid retrieval and Reciprocal Rank Fusion** | Add PostgreSQL English full-text retrieval and unweighted rank fusion behind explicit modes. [Execution report](../eval/reports/phase5-retrieval.md) | Mentor and developer approved continued development on 2026-12-18 after verification on provisional development labels. Dense rankings reproduced. [Checkpoint verification](../eval/reports/phase5-checkpoint-verification.md) |
 
 Git records `1569622` as `feat: initialize backend and auditable document collection pipeline` and `7ec56ee` as `feat: implement validated document preprocessing and chunking pipeline`. The Phase 1.1 and 1.2 labels refer to documented iterations within the latter commit. [Build log](build-log.md) · [Dataset audit](dataset-audit.md) · [Preprocessing report](preprocessing-report.md)
 
@@ -120,6 +130,7 @@ The historical corpus commands are `python -m scripts.download_documents`, `pyth
 - **Baseline answer quality.** The provisional Phase 3 run retrieved a labeled unit on 15 of 17 answerable cases and admitted one on 11. S01 omitted the partner-institution subquestion despite a valid NPTEL citation. Compiler Design was answered only in the checked oracle case. Citations are checked across the answer as a whole. Claim grounding and multi-part completeness need separate review. Registry matching covers a narrow set of phrases and source scopes. The offline GPT-OSS tokenizer replay improved answerable-case admission from 14/20 to 18/20 labeled units under the same 6,500 cap. The production heuristic remains in use. Answer quality and hosted quota performance for the alternative are unverified. [Measured diagnostic](../eval/reports/phase3-baseline.md) · [Targeted review](phase3-answering.md#targeted-review--2026-12-15)
 - **Phase 4 evidence and human review.** Strict and collective matching recovered the same units on this development run. Four expected units missed top five and nine more were lost at admission. Precision remains unscored without independent relevance judgments. Citation identity does not establish claim support. All label decisions and semantic output judgments need independent review. The cross-split leakage checks use lexical overlap, registered facts and source intervals, so human review must also check semantic and version-dependent overlap. [Evaluation results](../eval/reports/phase4-baseline.md) · [Reviewer worksheet](../eval/datasets/v1/review.md)
 - **Phase 4 measured failures and denominators.** Thirty regular cases were measured, with 25 carrying expected units. Hit@5 was 21/25, Hit@10 was 22/25, MRR@10 was 0.5963, and 17 of 30 expected units reached context. The replay had zero retrieval failures. E01 Compiler Design, DN04 reinforcement learning and DN02 handbook dance club missed through rank 10. S04, E03, P01 and P03 lost evidence at admission. S01 omitted partner institutions and DN03 cited a Jan–May notice for a Jul–Nov question. Hosted status counts of 15 answered, 14 insufficient evidence and one conflict describe observed behavior. Formal answer-quality scores remain unscored. [Measured failures and oracle evidence](../eval/reports/phase4-baseline.md)
+- **Phase 5 development limitations.** The full E01 Compiler Design and DN04 Reinforcement Learning questions still missed their pinned rows in the hybrid top ten. The DN02 handbook evidence reached the hybrid top five and was excluded by budget. S04 and E03 reached context while P01 and P03 remained budget losses. Phase 5 added no generation measurements. [Named cases and paired regressions](../eval/reports/phase5-retrieval.md#named-cases)
 
 Use the precise source IDs, pages and safe answering actions in the [limitations registry](../data/coverage_limitations.json). Source metadata caveats are recorded in the [manifest](../data/manifest.json) and [dataset audit](dataset-audit.md).
 
@@ -136,8 +147,8 @@ Use the precise source IDs, pages and safe answering actions in the [limitations
 | Phase | Planned scope |
 |---|---|
 | 4 | Golden Dataset and RAG Evaluation. Engineering checkpoint approved. Independent label and answer review pending. |
-| 5 | Hybrid retrieval and Reciprocal Rank Fusion |
-| 6 | Reranking and retrieval optimization |
+| 5 | Engineering checkpoint approved. BM25 and exact-identifier diagnostics remain experimental. |
+| 6 | Planned cross-encoder reranking and separate context-budget experiments. Implementation is pending. |
 | 7 | Abstention, citations and conversational RAG |
 | 8 | Frontend and optional tool calling |
 | 9 | Deployment, security and testing |
@@ -145,7 +156,7 @@ Use the precise source IDs, pages and safe answering actions in the [limitations
 
 ## 9. Immediate next action
 
-Independently review all 50 source labels and 32 captured responses. Use a new dataset version for label changes and keep judgments bound to the archived run, split and configuration. Phase 5 implementation and final holdout execution each await separate authorization. [Review workflow](../eval/datasets/v1/review.md)
+The Phase 6 handoff is ready for a separate implementation task. Independent review of all 50 provisional source labels and semantic review of the 32 captured responses remain pending. Use a new dataset version for label changes and keep judgments bound to the archived run, split and configuration. The holdout remains unevaluated and awaits independent label approval and explicit final access. [Verification commands and artifact receipts](../eval/reports/phase5-checkpoint-verification.md#reproduction-and-artifacts) · [Review workflow](../eval/datasets/v1/review.md)
 
 ### Phase 5 prerequisites · Hybrid retrieval and Reciprocal Rank Fusion
 
@@ -155,6 +166,12 @@ Independently review all 50 source labels and 32 captured responses. Use a new d
 - Keep holdout evaluation separate from tuning. Describe retrieval changes as provisional results until relevant labels and semantic quality claims receive independent approval. Later comparisons can vary reranking, context budget, chunking, embedding models, generation prompts or providers one factor at a time. [Evaluation baseline](../eval/reports/phase4-baseline.md)
 
 The developer attempted the Phase 2 and Phase 3 coding exercises. Successful completion remains unverified. The Phase 3 teach-back was reviewed with corrections on dependency injection, structured JSON and deterministic local decisions. The Phase 4 conceptual exercises and teach-back were attempted and reviewed. The separate Phase 4 programming exercises remain open. Personal mastery remains partially demonstrated. [Engineering journal](ENGINEERING_JOURNAL.md)
+
+The developer reported attempting the Phase 5 exercises. Independent completion remains unverified. Teach-back was attempted and reviewed, with corrections on BM25, absent RRF contributions, evidence-unit denominators, candidate coverage and production defaults. [Phase 5 personal ownership and review](ENGINEERING_JOURNAL.md#phase-5-checkpoint-verification--2026-12-18)
+
+### Phase 6 handoff
+
+Compare one cross-encoder with the original ranking on each pinned dense-only and hybrid candidate set. Include exact-identifier augmentation as an experimental input, record candidate coverage before reranking and compare final rank and context admission with the existing budget. Run context-budget experiments separately on fixed rankings. Preserve the Phase 4, 5 and 5.1 captures and the holdout gate. [Checkpoint handoff](../eval/reports/phase5-checkpoint-verification.md#phase-6-handoff)
 
 ## 10. Update procedure
 

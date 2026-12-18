@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "name": "phase5.1-bm25-development",
+  "phase5_plan_sha256": "75122d3f837dde7a6722410770f67f3a54b8f73e94cae986ac04f318c88c7a59",
+  "phase5_primary_sha256": "f3757509bf28abee038a2f802601994e0f16b1810bda93edcbbd0abd553dc7c8",
+  "bm25": {
+    "k1": 1.2,
+    "b": 0.75
+  },
+  "identifier_probes": {
+    "P4-DE01": "25CS3001",
+    "P4-DN04": "25CS3005"
+  }
+}

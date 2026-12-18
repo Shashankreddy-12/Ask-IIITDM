@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "name": "phase5-retrieval-development",
+  "starting_commit": "2a88410701715bce5723f3860d289c61fb85e97c",
+  "baseline_config_sha256": "68b4663667047b6878af2ebb4c8c3a33730a586ed9bb5c1e532a803027ef2354",
+  "candidate_depth": 20,
+  "warmup_case_indices": [
+    0,
+    14,
+    29
+  ],
+  "experiments": {
+    "primary": {
+      "modes": [
+        "dense",
+        "lexical",
+        "hybrid"
+      ],
+      "fusion": {
+        "dense_pool": 20,
+        "lexical_pool": 20,
+        "rrf_constant": 60
+      }
+    },
+    "pool-10": {
+      "modes": [
+        "hybrid"
+      ],
+      "fusion": {
+        "dense_pool": 10,
+        "lexical_pool": 10,
+        "rrf_constant": 60
+      }
+    },
+    "pool-40": {
+      "modes": [
+        "hybrid"
+      ],
+      "fusion": {
+        "dense_pool": 40,
+        "lexical_pool": 40,
+        "rrf_constant": 60
+      }
+    },
+    "rrf-10": {
+      "modes": [
+        "hybrid"
+      ],
+      "fusion": {
+        "dense_pool": 20,
+        "lexical_pool": 20,
+        "rrf_constant": 10
+      }
+    },
+    "rrf-30": {
+      "modes": [
+        "hybrid"
+      ],
+      "fusion": {
+        "dense_pool": 20,
+        "lexical_pool": 20,
+        "rrf_constant": 30
+      }
+    }
+  },
+  "changed_production_sources": {
+    "apps/api/app/db/migrations/002_lexical_retrieval.sql": "c9de18c093ee80878a8737e5dd49bd04f2f6e1c0ef13473697c6c942200291a8",
+    "apps/api/app/retrieval/database.py": "6ff30462ba8a8f33365ef62e9ea334e7690a85d5f7b86b89ede98f7074cde887",
+    "apps/api/app/retrieval/fusion.py": "f90322f800a0e697e114433a1b35f626f6af9ac4afebed55e9c1e4a523c3640f",
+    "apps/api/app/retrieval/ingestion.py": "b672dcc408d917910e0d0e9fa4fb0486644b9cf074c5116d54c08e8480fb5f57",
+    "apps/api/app/retrieval/service.py": "b5e87087e67c6a5c0e70b0eb4da4debaaaa0c665838e738441d7fe05f6ccbaca"
+  },
+  "experiment_sources": {
+    "scripts/answer_diagnostics.py": "490a9a36f5b946b40fab7367e08eee93c5caf6faacd59fd89f36766d7e43f4b9",
+    "scripts/evaluate.py": "99158ae64ca06047d62bc8a701d836c96bb970c6fd6b2a8a6f02b449392352ef",
+    "scripts/evaluate_hybrid.py": "712ce6778ab57b715c8c447bc0cea53fba31a30cb20e671e94d3dc07fb5ae603",
+    "scripts/evaluation/artifacts.py": "8385fb0c5a5447d2891b8d588f845b73d02423a331179008d697178b4bc6bc6d",
+    "scripts/evaluation/dataset.py": "0dcf3a6110adabbc845b2b6656ca8613ca8a2f761c80725fec9810eeb37b2bcc",
+    "scripts/evaluation/metrics.py": "b253441a1890db166adf937043b93710ddd653a86cf3899eec9a9330c94e146b",
+    "scripts/evaluation/review.py": "596ae1add5cce04dc0ff1a45ffc1411133ae40329d4c89eda7b66ea9ed7789d5",
+    "scripts/evaluation/run.py": "8e0cdb2c0a6ea66b02ddb67b5837e6bb0b8bf873fff16e71ebdc816620cadd98",
+    "scripts/retrieval_diagnostics.py": "1ce9dbcaa1e9271f766668cecc67e78065185473c56362fcb6924accfe9b15d2"
+  }
+}

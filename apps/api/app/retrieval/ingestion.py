@@ -123,7 +123,9 @@ def publish_snapshot(connection, corpus: Corpus, embedder, generated: dict[str, 
                 INSERT INTO retrieval.snapshot_documents VALUES (%s, %s, %s, %s)
             """, [(snapshot_id, key, digest, Jsonb(metadata)) for key, digest, metadata in documents])
             cursor.executemany("""
-                INSERT INTO retrieval.chunks VALUES (%s, %s, %s, %s, %s, %s, %s) ON CONFLICT DO NOTHING
+                INSERT INTO retrieval.chunks (chunk_id, document_id, sha256, strategy, embedding_text,
+                                              token_count, provenance)
+                VALUES (%s, %s, %s, %s, %s, %s, %s) ON CONFLICT DO NOTHING
             """, [(c.chunk_id, c.document.document_id, c.sha256, c.strategy, c.embedding_text,
                    c.token_count, Jsonb(_chunk_payload(c))) for c in corpus.chunks])
             cursor.executemany("""

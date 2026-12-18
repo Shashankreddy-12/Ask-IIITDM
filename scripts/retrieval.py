@@ -1,4 +1,4 @@
-"""Run local model setup, schema migration, ingestion or exact evidence search."""
+"""Run local model setup, schema migration, ingestion or evidence search."""
 
 import argparse
 from dataclasses import asdict
@@ -14,7 +14,7 @@ from apps.api.app.retrieval.embeddings import (
     MODEL_ARTIFACTS, EmbeddingService, InferenceError, InvalidText, ModelUnavailable, resolve_checkpoint,
 )
 from apps.api.app.retrieval.ingestion import IngestionError, ingest
-from apps.api.app.retrieval.service import MetadataFilters, RetrievalRequest, RetrievalService, Strategy
+from apps.api.app.retrieval.service import MetadataFilters, RetrievalMode, RetrievalRequest, RetrievalService, Strategy
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -23,7 +23,7 @@ def _parser() -> argparse.ArgumentParser:
     commands.add_parser("verify-corpus", help="Verify frozen inputs, provenance and counts")
     commands.add_parser("setup-model", help="Download and verify the pinned model")
     commands.add_parser("check-model", help="Verify the local model and all frozen runtime token IDs")
-    commands.add_parser("migrate", help="Apply Phase 2 database schema migrations")
+    commands.add_parser("migrate", help="Apply pending retrieval database schema migrations")
     ingest_parser = commands.add_parser("ingest", help="Publish the full frozen corpus")
     ingest_parser.add_argument("--batch-size", type=int, default=32)
     ingest_parser.add_argument("--cpu-threads", type=int)
@@ -31,6 +31,7 @@ def _parser() -> argparse.ArgumentParser:
     search.add_argument("query")
     search.add_argument("--strategy", choices=get_args(Strategy), required=True)
     search.add_argument("--top-k", type=int, default=5)
+    search.add_argument("--mode", choices=get_args(RetrievalMode), default="dense")
     search.add_argument("--configuration-id")
     search.add_argument("--document-id")
     search.add_argument("--document-type")
@@ -38,6 +39,7 @@ def _parser() -> argparse.ArgumentParser:
     search.add_argument("--cohort")
     search.add_argument("--curriculum-year", type=int)
     search.add_argument("--version-label")
+    search.add_argument("--academic-term")
     search.add_argument("--json", action="store_true")
     return parser
 
@@ -75,12 +77,21 @@ def main(argv=None) -> int:
         else:
             filters = MetadataFilters(**{name: getattr(args, name) for name in MetadataFilters.model_fields})
             request = RetrievalRequest(query=args.query, strategy=args.strategy, top_k=args.top_k,
-                                       configuration_id=args.configuration_id, filters=filters)
+                                       configuration_id=args.configuration_id, filters=filters, mode=args.mode)
             retrieved = RetrievalService(EmbeddingService()).retrieve(request)
             if not args.json:
-                print(f"Snapshot {retrieved.snapshot_id} | configuration {retrieved.configuration_id}")
+                print(f"Snapshot {retrieved.snapshot_id} | configuration {retrieved.configuration_id}"
+                      f" | mode {retrieved.mode}")
+                if retrieved.hybrid_config:
+                    print(retrieved.hybrid_config.model_dump_json())
                 for hit in retrieved.results:
-                    print(f"\n{hit.rank}. {hit.cosine_similarity:.6f} cosine similarity | "
+                    if hit.rrf is not None:
+                        score = f"{hit.rrf.score:.6f} RRF score"
+                    elif hit.lexical_score is not None:
+                        score = f"{hit.lexical_score:.6f} ts_rank"
+                    else:
+                        score = f"{hit.cosine_similarity:.6f} cosine similarity"
+                    print(f"\n{hit.rank}. {score} | "
                           f"{hit.document.document_id} | physical pages {', '.join(map(str, hit.pages))}")
                     print(f"   {hit.chunk_id}\n   {hit.document.source_url}")
                     for warning in [hit.document.verification_notes, *hit.warnings, *hit.limitation_ids]:

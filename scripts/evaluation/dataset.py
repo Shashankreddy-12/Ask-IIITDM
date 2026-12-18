@@ -122,6 +122,20 @@ def read_dataset(directory: Path = DATASET) -> tuple[Manifest, list[Case]]:
     return manifest, cases
 
 
+def read_development(directory: Path = DATASET) -> tuple[Manifest, list[Case]]:
+    """Check both file digests while withholding holdout labels from the experiment."""
+    manifest = Manifest.model_validate_json((directory / "manifest.json").read_bytes())
+    for split in ("holdout", "development"):
+        content = (directory / f"{split}.jsonl").read_bytes().replace(b"\r\n", b"\n")
+        if sha256(content).hexdigest() != getattr(manifest, f"{split}_sha256"):
+            raise ValueError(f"{split} checksum differs from the dataset manifest.")
+    cases = [Case.model_validate_json(line) for line in content.splitlines()]
+    if len(cases) != 30 or any(case.split != "development" or case.review != "provisional" for case in cases):
+        raise ValueError("Phase 5 requires all 30 provisional development cases.")
+    validate_splits(cases)
+    return manifest, cases
+
+
 def normalize(text: str) -> str:
     return " ".join(re.findall(r"\w+", unicodedata.normalize("NFKC", text).casefold()))
 

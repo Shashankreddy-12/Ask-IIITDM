@@ -94,6 +94,14 @@ The evaluator checks production source against the configuration's Git checkpoin
 
 The review contract validates the saved run, dataset and configuration before accepting judgments. It keeps submission, partial assessment, full assessment and unjudged items visible. Current semantic scores use independent human judgments. Final holdout access requires explicit selection and approved labels. [Source map and measured baseline](../eval/reports/phase4-baseline.md)
 
+## Phase 5 lexical and hybrid retrieval
+
+The shared Python service accepts `dense`, `lexical` and `hybrid` through the retrieval and answer APIs and CLIs. Existing callers default to exact dense search. Each mode searches one active snapshot and one chunking strategy. The common scope predicates cover document ID and type, programme, cohort, curriculum year, version and academic term. Hybrid resolves the active pointer once and runs both arms in one read-only repeatable-read transaction.
+
+Migration 2 stores an English `tsvector` derived from the eligible chunk text and adds a GIN index. PostgreSQL maintains both on chunk writes. Snapshot membership controls which indexed rows are searchable. The lexical query parses bound text into individual English lexemes, quotes those lexemes and joins them with OR. Ranking uses `ts_rank` with normalization 0 and default D/C/B/A weights, with every occurrence carrying the default D weight. Lexical-only retrieval resolves a configuration's active snapshot using metadata and does no embedding inference.
+
+Hybrid takes the first 20 results per arm by default and sums `1/(60 + rank)` once per arm and stable chunk ID. Ranks begin at one. Scores tie by ascending chunk ID. The response carries raw cosine and lexical scores where available, separate contributions, the fused score, ordered candidate IDs and configuration. Empty arms are valid, and arm errors fail the request. The answer path uses the existing whole-chunk admission, coverage guards and provider settings. [Implementation and measured development results](../eval/reports/phase5-retrieval.md)
+
 ## Later retrieval and answering
 
-Independent review still needs to establish the golden labels and semantic baseline. The Phase 2 and Phase 3 diagnostic labels remain provisional. Lexical, hybrid and reranked retrieval are later experiments. Keep the exact dense run available as a comparison baseline. [Roadmap and next action](PROJECT_STATE.md#9-immediate-next-action) · [Retrieval experiments](phase2-retrieval.md#future-controlled-experiments)
+Independent review still needs to establish the golden labels and semantic baseline. BM25 is a future controlled comparison with `ts_rank` in lexical-only and hybrid modes. Reranking is a later experiment. [Roadmap and next action](PROJECT_STATE.md#9-immediate-next-action)

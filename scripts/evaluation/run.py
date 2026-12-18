@@ -81,7 +81,7 @@ def configuration_kind(config: EvaluationConfig, digest: str) -> str:
     return "phase3_baseline_configuration" if digest == BASELINE_SHA256 else "experiment"
 
 
-def verify_production_source(commit: str, root: Path = ROOT) -> None:
+def production_source_differences(commit: str, root: Path = ROOT) -> set[str]:
     """Compare the working files directly with Git blobs, independent of index flags."""
     try:
         tree = check_output(["git", "ls-tree", "-rz", commit, "--", *PRODUCTION_PATHS], cwd=root)
@@ -109,9 +109,15 @@ def verify_production_source(commit: str, root: Path = ROOT) -> None:
         if not any(sha1(f"blob {len(value)}\0".encode() + value).hexdigest() == digest
                    for value in (content, normalized)):
             differences.add(path)
-    if not expected or differences:
-        raise ValueError("Production source differs from the configured commit: "
-                         + (", ".join(sorted(differences)) or "empty source tree"))
+    if not expected:
+        raise ValueError("Production source differs from the configured commit: empty source tree")
+    return differences
+
+
+def verify_production_source(commit: str, root: Path = ROOT) -> None:
+    differences = production_source_differences(commit, root)
+    if differences:
+        raise ValueError("Production source differs from the configured commit: " + ", ".join(sorted(differences)))
 
 
 class RecordedRetriever:

@@ -4,6 +4,7 @@ import argparse
 from dataclasses import asdict
 import json
 import sys
+from typing import get_args
 
 from pydantic import ValidationError
 
@@ -12,7 +13,7 @@ from apps.api.app.answering.generation import GenerationError
 from apps.api.app.answering.service import AnswerTrace, answer_service
 from apps.api.app.retrieval.database import DatabaseUnavailable, NoActiveSnapshot
 from apps.api.app.retrieval.embeddings import InferenceError, InvalidText, ModelUnavailable
-from apps.api.app.retrieval.service import MetadataFilters
+from apps.api.app.retrieval.service import MetadataFilters, RetrievalMode
 
 
 def evidence_ids(trace: AnswerTrace) -> dict:
@@ -31,13 +32,14 @@ def main(argv=None) -> int:
     parser.add_argument("question")
     parser.add_argument("--strategy", choices=("fixed", "structured"), default="fixed")
     parser.add_argument("--top-k", type=int, default=5)
+    parser.add_argument("--mode", choices=get_args(RetrievalMode), default="dense")
     for key in MetadataFilters.model_fields:
         parser.add_argument("--" + key.replace("_", "-"), type=int if key == "curriculum_year" else str)
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--diagnostic", action="store_true", help="Show local rank and admission metadata")
     args = parser.parse_args(argv)
     try:
-        request = AnswerRequest(query=args.question, strategy=args.strategy, top_k=args.top_k, filters={
+        request = AnswerRequest(query=args.question, strategy=args.strategy, top_k=args.top_k, mode=args.mode, filters={
             key: getattr(args, key) for key in MetadataFilters.model_fields
         })
         trace = AnswerTrace() if args.diagnostic else None
