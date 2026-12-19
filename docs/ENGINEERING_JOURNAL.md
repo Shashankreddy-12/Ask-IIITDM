@@ -373,6 +373,42 @@ The developer's directions retain dense as the production default and keep BM25 
 
 The developer recorded mentor and developer checkpoint approval for continued development into Phase 6. Successful independent exercise completion remains unverified. All 50 labels remain provisional, the holdout remains unevaluated, and independent semantic review remains pending. Dense remains the production default. BM25 and exact-identifier augmentation remain offline experiments. The handoff recommends comparing a cross-encoder on dense-only, hybrid and identifier-augmented candidate sets with the existing budget, then running separate context-budget experiments with fixed rankings. Phase 6 implementation is pending. [Phase 6 handoff](../eval/reports/phase5-checkpoint-verification.md#phase-6-handoff)
 
+## Phase 6A · Cross-encoder reranking
+
+The offline experiment started on 2026-12-19 from the clean approved Phase 5 checkpoint `6e66961`. It reconstructs the dense order and both full RRF orders from receipt-verified Phase 5 candidates, then appends the existing exact-only additions to the BM25 union for condition D. The original four pools cover 27, 28, 29 and 30 expected units respectively. Baseline ranking and admission replay pass before the cross-encoder loads. [Phase 6A report and source map](../eval/reports/phase6a-reranking.md)
+
+The cross-encoder sees the original query and a verified chunk's `embedding_text` as one pair. Its own tokenizer measures the full pair and preserves every query token while clipping a document suffix if needed. Score reuse across the four pools avoids scoring duplicate query–chunk pairs. Pool replay keeps original ranks, full text and source provenance. Raw classifier logits determine order with chunk ID as the exact tie-breaker. Evidence matching and context admission happen after ordering, using the existing builder.
+
+All 120 paired rankings preserved membership, provenance, filters and candidate coverage. The model scored 933 unique pairs with zero truncation and a median shared reranking latency of 10.26 seconds. Reranking raised MRR@10 across all pools and improved admission for dense and `ts_rank` hybrid. It lowered Hit@5 in every pool and demoted the faculty-adviser clause outside the top ten. BM25 hybrid admission held at 22/30 and the exact-added Reinforcement Learning row stayed below rank 10. These trade-offs support retaining the existing rankings and using the cross-encoder as an offline reference. [Paired case analysis](../eval/reports/phase6a-reranking.md#paired-case-analysis)
+
+Independent exercise completion, teach-back and checkpoint approval for Phase 6A remain pending. The holdout stays isolated. The checkpoint report records the distinction between actual inference timing and reuse of scores, and Phase 6B remains separate. [Phase 6A execution and review](../eval/reports/phase6a-reranking.md)
+
+## Phase 6A.1 · BGE and MiniLM cross-encoder comparison
+
+MiniLM raised MRR@10 while losing Hit@5 on all four pools. The pinned Compiler Design and Reinforcement Learning rows stayed outside the top ten. Phase 6A.1 compares a pinned local BGE checkpoint against those archived results and original orders. Follow `verify_phase6a` for replay and receipt checks, `load_cuda_reranker` for the explicit CUDA FP32 runtime, and `rerank_with_batch_backoff` for full-query retries after an allocation failure. [Phase 6A.1 report and source map](../eval/reports/phase6a.1-cross-encoder-comparison.md)
+
+The experiment verified all 120 archived original and 120 MiniLM ranking/context rows. On the RTX 4050, both models scored 933 pairs with batch size four and TF32 disabled. BGE truncated 260 pairs, with zero strict anchors newly hidden in the retained-input check. BGE recovered every unit present in each pool within the top five. Both course rows reached rank 3 where present and then hit the context budget. Dense BGE admitted 23/30 units. The three larger pools each admitted 22/30. Against MiniLM, BGE recovered the faculty-adviser clause in context and lost the expected attendance notice for DN03 after a different term moved to rank 1. The matched median shared reranking latency was 719 ms for BGE and 395 ms for MiniLM. [Paired comparisons and timing boundaries](../eval/reports/phase6a.1-cross-encoder-comparison.md#development-results)
+
+The comparison remains experimental pending review. Dense remains the production default. All labels remain provisional. Independent semantic review, exercise completion and teach-back remain pending. The holdout remains unevaluated, and Phase 6B remains separate.
+
+## Phase 6B.1 · Context admission with the GPT-OSS estimate
+
+The offline experiment on 2026-12-19 reproduced all 20 Phase 3 tokenizer diagnostic rows and all 240 production heuristic admissions from the original and BGE ranking orders. Follow `verify_captures` for archive identity checks, `replay_context` for the scoped estimator substitution and `model_input_estimate` for the full serialized messages and schema count. The pinned `o200k_harmony` encoding uses the Phase 3 cache. The builder keeps the 6,500-unit cap, 512 framing allowance, question allowance, 1,024 completion reserve and whole-chunk greedy selection. [Phase 6B.1 report and mentor excerpts](../eval/reports/phase6b.1-context-admission.md)
+
+Tokenizer-based admission gained 4–9 evidence units per order and lost none. BGE with exact identifiers reached 30/30 from 22/30, including both course rows. The unit yield per 1,000 common prompt units fell as the final prompts grew. DN03 gained the expected later attendance notice while the earlier notice still led the rank order. The existing NSS guard kept its conflict status. In DN09, additional sources changed the old historical-only local abstention in five orders. Hosted accounting and semantic quality remain unverified.
+
+The primary and reproduced captures were byte-identical. The serving estimator, dense default, evaluation labels and holdout gate retain their existing status. Mentor review remains pending. [Results and reproduction](../eval/reports/phase6b.1-context-admission.md#reproduction-and-verification)
+
+## Phase 6 checkpoint verification · 2026-12-19
+
+Engineering verification passed. The developer recorded mentor approval and authorized the Phase 6 checkpoint commit on 2026-12-19. The audit checked 32 paired Phase 4 archive rows and 480 Phase 6 ranking/context rows. It independently recalculated all 2,304 Phase 6B.1 budget trials and reproduced the comparison byte for byte. All 34 frozen hashes and 2,322 cached vectors verified. The isolated, local integration and focused CUDA/tokenizer suites passed 241, 249 and 12 tests respectively. [Results, source walkthrough and reproduction](../eval/reports/phase6-checkpoint-verification.md)
+
+The historical Phase 3 figures describe different cohorts. Among 17 answerable cases, the tokenizer went from 14 to 18 of 20 expected units. Across 20 regular cases it went from 14 to 19 of 21. The extra unit was the L02 NSS conflict passage. This evidence supports surfacing the conflict. The applicable rate remains unresolved. [Cohort reconciliation](../eval/reports/phase6-checkpoint-verification.md#phase-3-tokenizer-figures-reconciled)
+
+For review, trace a labeled unit from candidate coverage through ordering, whole-chunk admission and claim support. BGE placed both course rows at rank 3 where eligible, and the tokenizer replay admitted them. DN03 still ranks the earlier term first, and DN09's added FAQ sources can remove the historical-only guard decision. BGE clipped 260 of 933 pairs and the alternative prompts cost more on the same local token scale. Hosted token counts and semantic behavior still need separate review. [Outstanding limitations](../eval/reports/phase6-checkpoint-verification.md#outstanding-limitations)
+
+Personal exercises and teach-back remain open. The independent source-label and answer reviews remain pending. After checkpoint approval, Phase 7 starts with the existing archived answers, focusing on correctness, multipart completeness, grounding, citation support and appropriate abstention. A separately authorized development sample can calibrate provider-reported tokens against both estimates. [Phase 7 handoff](../eval/reports/phase6-checkpoint-verification.md#phase-7-handoff)
+
 ## Reusable phase-completion template
 
 Copy this section for each future phase. Keep historical execution facts and personal completion claims separate.
