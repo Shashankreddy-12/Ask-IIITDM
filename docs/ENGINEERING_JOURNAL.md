@@ -1,6 +1,6 @@
 # Ask-IIITDM engineering journal
 
-This guide supports personal ownership of an AI-assisted implementation. Use it to trace code, explain trade-offs, reproduce checks, and practise debugging before explaining the design in your own words. The mentor and developer approved the Phase 7 offline engineering checkpoint for a local commit. Phase 8 has not started. Earlier phase sections preserve historical handoffs, including the Phase 5 and Phase 6 instructions. The approved Phase 3 production baseline is `0978ede8c814a9617dd76eb209b0d7016bdc1c30`, built on the Phase 2 checkpoint `d6a4efcac2c3b2d561aa7f2d8c0df4db496be074`. The historical Phase 1 freeze remains `7ec56ee` with limited-development approval. [Current project state](PROJECT_STATE.md)
+This guide supports personal ownership of an AI-assisted implementation. Use it to trace code, explain trade-offs, reproduce checks, and practise debugging before explaining the design in your own words. The mentor and developer approved the Phase 7 offline engineering checkpoint for a local commit. They approved the verified Phase 8.1–8.3 checkpoint for continued development and authorized its 25-file local commit. Earlier phase sections preserve historical handoffs, including the Phase 5 and Phase 6 instructions. The approved Phase 3 production baseline is `0978ede8c814a9617dd76eb209b0d7016bdc1c30`, built on the Phase 2 checkpoint `d6a4efcac2c3b2d561aa7f2d8c0df4db496be074`. The historical Phase 1 freeze remains `7ec56ee` with limited-development approval. [Current project state](PROJECT_STATE.md)
 
 **Evidence labels.** *Verified code* means the behaviour is visible in the checkout. *Reported* means a test or run was recorded. *Theoretical alternative* means the repository contains no comparison experiment. Decision origins identify documented confirmations or implementation discoveries. Where the chooser is unknown, the origin is marked unresolved. Git authorship alone cannot establish who designed a feature.
 
@@ -458,6 +458,34 @@ For a walkthrough, trace an archived record through `build_bundle` and `source_s
 The mentor approved the Phase 7 offline engineering checkpoint and the developer authorized its local commit of six modified and 24 new files. The production path retains dense retrieval, the 6,500-unit heuristic, original GPT-OSS-20B answering and the 1,024 reserve. Hosted validation and live PostgreSQL inventory revalidation are outstanding. The Phase 7A in-process holdout parsing incident and its remediation remain documented. Final evaluation requires an independent incident disposition, approved labels, explicit final access and a sealed protocol. The 30 regular and two oracle human reviews, provisional label approval, independent exercise completion and teach-back remain open. [Git manifest](../eval/reports/phase7-checkpoint-verification.md#proposed-git-checkpoint) · [Holdout incident](../eval/reports/phase7b.1-holdout-isolation.md)
 
 Phase 8 has not started. Restore local PostgreSQL connectivity and verify the existing snapshot and vector inventory before real frontend/backend integration. Mock-based frontend work can proceed independently once Phase 8 starts. Multi-turn conversational RAG is deferred to an optional Phase 8 extension. Phase 9 should verify operations, access controls and measured end-to-end behavior. Phase 10 should complete independent review, finalize evaluation authorization and document the result. Documented answer CLI examples may invoke hosted generation and require appropriate authorization to execute. Personal exercises may use the offline reproduction steps and explain the quota stop, strict-versus-collective span gap and separation of evidence from quality. Record mastery only after the developer demonstrates it. [Roadmap and adoption gates](../eval/reports/phase7-checkpoint-verification.md#open-requirements-and-roadmap-audit)
+
+## Phase 8 · Single-turn frontend and local integration
+
+The frontend submits one question and the exact selected scope labels to FastAPI. Trace `serializeFilters`, `useAnswer.submit`, `createLiveClient.answer`, `isAnswerResult` and `AnswerPanel` to follow the request from the form to the cited result. `ServiceStatus` uses the health and readiness probes. `CitationCard` presents physical page numbers and source metadata from the response. Citation validation checks the ordered request-local IDs. Claim support and policy applicability still require source review.
+
+The browser aborts its wait after 45 seconds or when the user selects **Stop waiting**. Controller identity prevents an old response from replacing a newer result. Semantic statuses, provider errors and transport errors have separate render paths. The same-origin proxy keeps the development integration outside FastAPI serving code. The default mock transport accepts only local synthetic fixtures. The existing answer schema provides offsets and metadata, so the UI can show provenance without adding a second retrieval request for excerpt text.
+
+Docker Desktop initially had no engine pipe. Starting it restored the Linux engine. `docker compose start --wait db` restarted the original container with its existing named volume. A repeatable-read, read-only transaction used `_verify_publication` and matched the frozen membership and historical vector inventory. The local integration verified database tests, the cached embedding model, real scoped retrieval and answering through an injected deterministic generator. Hosted requests were zero. [Recovery, commands and verification](../eval/reports/phase8-frontend.md)
+
+The final checkpoint repeated the inventory and receipt checks. All 34 frozen corpus receipts and 50 historical artifact receipts matched. Type checking and build passed, 43 frontend tests passed, 279 backend tests passed with 12 offline skips and 286 backend tests passed with five local-integration skips. The checkpoint preserved the Phase 4 baseline and used the opaque holdout receipt path. No hosted generation was requested. [Final engineering checkpoint](../eval/reports/phase8-frontend.md#final-engineering-checkpoint)
+
+The mentor reviewed the Phase 8 execution report and five frontend source files. The developer reports opening the mock frontend and testing the local frontend-to-backend flow with real retrieval and a deterministic generator. The generator selects the first admitted evidence chunk. The reported run confirms the local workflow from the developer's perspective. Independent semantic review, provisional label approval and hosted validation remain open. Phase 8.4 conversational RAG remains deferred.
+
+### Pending personal exercises
+
+- [ ] Inspect the browser `/api/answer` request and response.
+- [ ] Compare retrieved, admitted and cited evidence counts.
+- [ ] Trace the unknown-citation rejection in `isAnswerResult()`.
+
+### Unanswered teach-back questions
+
+1. Why are both TypeScript and runtime validation necessary?
+2. How are duplicate submissions and stale responses prevented?
+3. Why can five retrieved chunks produce only two citations?
+4. Why does readiness HTTP 200 not establish full RAG availability?
+5. Why were complete responses chosen over streaming?
+
+Personal exercises and teach-back are deferred and remain incomplete. The mentor and developer approved the Phase 8.1–8.3 checkpoint and authorized the exact 25-file local commit. Hosted validation remains pending and Phase 9 awaits separate authorization. [Final engineering checkpoint](../eval/reports/phase8-frontend.md#final-engineering-checkpoint)
 
 ## Reusable phase-completion template
 
