@@ -1,0 +1,93 @@
+{
+  "status": "proposed",
+  "model": "openai/gpt-oss-20b",
+  "audit_sha256": "f49de19366ef7601609aaea3c2422ab4c27a5622aca2cdfc427c10f9ff6e2dc1",
+  "max_calls": 12,
+  "minimum_gap_seconds": 65,
+  "estimated_prompt_tokens": 50071,
+  "maximum_completion_tokens": 12288,
+  "minimum_remaining_daily_tokens": 68503,
+  "calls": [
+    {
+      "key": "A/P4-DD03",
+      "wire_sha256": "2962021a64369d2f39c0952ac669a57f24559b2392bf8982c8e8594c88137275",
+      "reserved_total": 3898,
+      "purpose": "Short heuristic prompt and attendance-waiver attribution"
+    },
+    {
+      "key": "D/P4-DD02",
+      "wire_sha256": "30d891cd2ec80bde9b3576e3730bd7c6bf4bafc114d13a05b2db6d0e8ee80df1",
+      "reserved_total": 3676,
+      "purpose": "Original-generator control for the short grading case"
+    },
+    {
+      "key": "E/P4-DD02",
+      "wire_sha256": "a165857d1badd1175ed563c87e4f29e53413930bc1f941711404d7ff5ab4efd9",
+      "reserved_total": 4957,
+      "purpose": "Extractive strict schema and short grading case"
+    },
+    {
+      "key": "A/P4-DS01",
+      "wire_sha256": "c4302146bee58c452cba87405ceff2adad9ca588fc2b09c5505a703883774fb8",
+      "reserved_total": 3839,
+      "purpose": "Contemporaneous dense/heuristic multipart control"
+    },
+    {
+      "key": "C/P4-DS01",
+      "wire_sha256": "7accc2ce81bacba0bd93931b36148e72b9b6c0c4c76433b7bc543eac96925797",
+      "reserved_total": 6048,
+      "purpose": "Multipart credit transfer with BM25 and tokenizer admission"
+    },
+    {
+      "key": "A/P4-DN03",
+      "wire_sha256": "3706f29a5473b956ff36b33ed603222f2f1e20e5f9721225b38d1f17ebf8e5e4",
+      "reserved_total": 3900,
+      "purpose": "Unicode academic-term query with heuristic admission"
+    },
+    {
+      "key": "D/P4-DN03",
+      "wire_sha256": "c4f15b60fbf68eaa1e5475d1251f7af5c0409516c17fcfb971e5ff2361afc061",
+      "reserved_total": 6104,
+      "purpose": "Unicode academic-term query with the later notice also admitted"
+    },
+    {
+      "key": "B/P4-DN04",
+      "wire_sha256": "f5432f08a45daf01d8670c8db728e34d0b1d3c3c3f4b5c9419fa111cfc58ea59",
+      "reserved_total": 6489,
+      "purpose": "Near-budget dense tokenizer request"
+    },
+    {
+      "key": "D/P4-DN04",
+      "wire_sha256": "8be6a25547cab934e9c049b23159776f0aa853aea8b7d0004b60f1aa8ba348a2",
+      "reserved_total": 6155,
+      "purpose": "Structured curriculum row with the identifier, BGE and tokenizer inputs"
+    },
+    {
+      "key": "D/P4-DS03",
+      "wire_sha256": "32938eba2bdbf80ae618122cc330806db4a7fb7fea237ace943f2411c6717b6f",
+      "reserved_total": 4664,
+      "purpose": "Original-generator control for the longer misconduct case"
+    },
+    {
+      "key": "E/P4-DS03",
+      "wire_sha256": "fa8f7b1198b8f13e43e63bd1af0b5cbf425a5b8bab101301ba07a5c0c137f1ea",
+      "reserved_total": 6177,
+      "purpose": "Longer extractive payload with the unchanged structured completion cap"
+    },
+    {
+      "key": "C/P4-DN10",
+      "wire_sha256": "05f90a35d6a7ab5f5fae1bb8e393505d3bcd5a3d134b938769fdfa55947a2f83",
+      "reserved_total": 6452,
+      "purpose": "Near-budget BM25 tokenizer request"
+    }
+  ],
+  "no_call_guards": {
+    "A/P4-DL02": "original_coverage_guard",
+    "D/P4-DL02": "original_coverage_guard",
+    "E/P4-DL02": "registry_conflict_with_spans",
+    "A/P4-DN09": "original_coverage_guard",
+    "D/P4-DN09": "original_coverage_guard",
+    "E/P4-DN09": "current_scope_unverified",
+    "E/P4-DS02": "current_scope_unverified"
+  }
+}

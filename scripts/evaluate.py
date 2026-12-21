@@ -13,7 +13,7 @@ from apps.api.app.retrieval.corpus import load_frozen_corpus
 from apps.api.app.retrieval.service import retrieval_service
 from scripts.documents import ROOT, load_manifest
 from scripts.evaluation.artifacts import is_reference_cohort, judgment_binding, load_saved_run
-from scripts.evaluation.dataset import DATASET, read_dataset, select_cases, validate_sources
+from scripts.evaluation.dataset import DATASET, read_dataset, read_development, select_cases, validate_sources
 from scripts.evaluation.metrics import Relevance, paired_evidence
 from scripts.evaluation.review import Judgment, review_case, review_key
 from scripts.evaluation.run import (
@@ -230,6 +230,22 @@ def compare(args, manifest, cases):
     return 0
 
 
+def evaluation_inputs(args):
+    """Read holdout labels only for an explicitly authorized holdout command."""
+    if args.command in ("run", "worksheet") and args.split == "holdout":
+        if not args.final_holdout:
+            raise ValueError("Holdout access requires the explicit --final-holdout flag.")
+        return read_dataset(args.dataset)
+    if args.command in ("answer-worksheet", "review", "compare") and args.final_holdout:
+        paths = (args.reference, args.candidate) if args.command == "compare" else (args.run,)
+        splits = {json.loads(path.read_bytes())["split"] for path in paths}
+        if len(splits) > 1:
+            raise ValueError("Paired comparisons require the same split.")
+        if splits == {"holdout"}:
+            return read_dataset(args.dataset)
+    return read_development(args.dataset)
+
+
 def main(argv=None) -> int:
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, default=DATASET)
@@ -238,6 +254,7 @@ def main(argv=None) -> int:
     worksheet = sub.add_parser("worksheet")
     worksheet.add_argument("--split", choices=("development", "holdout"), default="development")
     worksheet.add_argument("--output", type=Path, required=True)
+    worksheet.add_argument("--final-holdout", action="store_true", help="Explicitly open holdout labels for review")
     answer_sheet = sub.add_parser("answer-worksheet")
     answer_sheet.add_argument("--run", type=Path, required=True)
     answer_sheet.add_argument("--config", type=Path, default=BASELINE)
@@ -268,7 +285,7 @@ def main(argv=None) -> int:
     comparison.add_argument("--final-holdout", action="store_true")
     args = parser.parse_args(argv)
     try:
-        manifest, cases = read_dataset(args.dataset)
+        manifest, cases = evaluation_inputs(args)
         if args.command == "worksheet":
             write_worksheet(args.output, [case for case in cases if case.split == args.split])
             return 0

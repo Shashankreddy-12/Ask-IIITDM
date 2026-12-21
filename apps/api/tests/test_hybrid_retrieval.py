@@ -154,10 +154,9 @@ def test_experiment_hashes_holdout_without_parsing_and_rejects_tampering(monkeyp
     monkeypatch.setattr(Case, "model_validate_json", checked)
     _, cases = read_development()
     assert len(cases) == 30 and processed_splits == ["development"] * 30
-    for name in ("manifest.json", "development.jsonl", "holdout.jsonl"):
-        (tmp_path / name).write_bytes((DATASET / name).read_bytes())
-    with (tmp_path / "holdout.jsonl").open("ab") as stream:
-        stream.write(b"\n")
+    (tmp_path / "manifest.json").write_bytes((DATASET / "manifest.json").read_bytes())
+    (tmp_path / "development.jsonl").write_bytes((DATASET / "development.jsonl").read_bytes())
+    (tmp_path / "holdout.jsonl").write_bytes(b"synthetic bytes with a deliberately incorrect hash\n")
     with pytest.raises(ValueError, match="holdout checksum"):
         read_development(tmp_path)
     with pytest.raises(SystemExit):

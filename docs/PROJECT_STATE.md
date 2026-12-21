@@ -1,6 +1,6 @@
 # Ask-IIITDM project state
 
-**Snapshot · Phase 6 is the latest approved engineering checkpoint. Independent semantic review remains open.**
+**Snapshot · Mentor and developer approved the Phase 7 offline engineering checkpoint for a local commit. Phase 8 has not started. Hosted validation is deferred.**
 
 Phase 0A–0C are complete. Phase 1 is frozen at `7ec56ee` and approved for limited development use with **14 of 15 original acceptance criteria passed**. Unrestricted release readiness remains incomplete.
 
@@ -23,6 +23,18 @@ Phase 6B.1 replayed the eight original and BGE orders with the existing 6,500-un
 Final Phase 6 verification checked the original Phase 4 references, all 34 frozen hashes, 2,322 cached vectors, 480 Phase 6 order/context rows and 2,304 Phase 6B.1 budget trials. The new Phase 6B.1 replay matched both saved captures byte for byte. Checks passed with 241 isolated tests, 249 local integration tests and 12 focused CUDA/tokenizer tests. Dense and the original heuristic remain the production defaults. [Engineering checkpoint verification](../eval/reports/phase6-checkpoint-verification.md)
 
 The developer recorded mentor approval of the Phase 6 engineering checkpoint and authorized the checkpoint commit on 2026-12-19. The rerankers and tokenizer estimate remain offline experiments. Independent semantic judgments, label approval, and personal exercises and teach-back remain open. [Engineering journal](ENGINEERING_JOURNAL.md#phase-6-checkpoint-verification--2026-12-19)
+
+Phase 6 was committed as `ab3e3affaaab65d5060c213c4334f00413704901`. Phase 7A prepared a receipt-bound review packet for the 30 regular Phase 4 responses and two separate oracles, with exact source excerpts and a draft claim inventory. The separate DN09 packet records the saved Phase 6 guard transitions. No new answers were generated, and all 32 semantic reviews remain unsubmitted. [Phase 7A execution report](../eval/reports/phase7a-semantic-baseline.md)
+
+The Phase 7A AI-assisted mentor pass is recorded separately from the empty human judgment template. Phase 7B.1 replaced routine legacy-test parsing of actual holdout labels with synthetic gate fixtures and routed ordinary evaluation commands through the opaque-hash-only development reader. The opt-in extractive candidate verifies admitted IDs, exact quotations, provenance and known scope constraints. It abstained in all 16 saved DN09 contexts and cited the NSS conflict passages only when both were admitted. Independent judgments and general semantic validation remain open. [Mentor findings](../eval/reports/phase7a-mentor-findings.md) · [Holdout incident](../eval/reports/phase7b.1-holdout-isolation.md) · [Phase 7B.1 verification](../eval/reports/phase7b.1-answer-reliability.md)
+
+The developer approved the Phase 7B.1 offline experimental candidate. Phase 7C.1 reproduced all 30 historical dense/heuristic context rows and prepared five arms on the same 30 development questions. The audit found 106 eligible payloads, 25 over the 6,500-unit cap and 19 local guards. Only two extractive payloads fit with the 1,024-token completion reserve. The extractive catalog exposes 26/30 units strictly and 29/30 collectively. The proposed pilot caps dispatch at 12 requests and keeps seven no-call probes separate. Hosted accounting, actual provider schema acceptance and semantic quality remain pending. Hosted calls during readiness were zero. [Phase 7C.1 report](../eval/reports/phase7c.1-readiness.md) · [Proposed pilot](../eval/configs/phase7c1-hosted-pilot.json)
+
+Phase 7C.2 groups exact excerpts by source and reconstructs answer text, citations and offsets from selected IDs. All 26 model-bound compact requests fit the fixed budget and four resolve locally. The compact catalog retains 26/30 strict and 29/30 collective evidence units, including the unchanged DN03 whitespace-boundary diagnostic. DS02 now reaches payload capture for the named FAQ and DN09 still abstains in all 16 saved contexts. The revised plan contains six matched pairs and eight separate no-call probes. [Phase 7C.2 report](../eval/reports/phase7c.2-compact-readiness.md) · [Revised pilot](../eval/configs/phase7c2-hosted-pilot.json)
+
+The developer reported mentor approval and authorized the exact Phase 7C.2 plan subject to successful checks. Phase 7C.3 verified the plan, comparison, 12 payload hashes, eight local guard outcomes and Groq Free billing tier. The configured model limits and delayed usage view left remaining quotas unverified. Automatic approval review rejected dispatch before it could create an execution approval record or attempt ledger. The mentor accepted the stop. Hosted attempts, completed pairs and calibration samples are all zero. Hosted success rates and semantic scores are unavailable. [Phase 7C.3 preflight report](../eval/reports/phase7c.3-pilot-execution.md)
+
+The final offline checkpoint independently verified the 34 frozen receipts, 50 historical Phase 4–6 receipts, Phase 7 captures and the exact 12-payload/eight-guard plan replay. Phase 7A, Phase 7B.1 and Phase 7C.2 reproduced against canonical bytes. The offline suite passed 279 tests with 12 opt-in skips. The archived 2,322-vector inventory matched its receipt. PostgreSQL refused the local connection and Docker Desktop was unavailable, so live vector revalidation remains open. [Verification and commands](../eval/reports/phase7-checkpoint-verification.md#verification-results-and-preserved-receipts)
 
 **How to read this document.** *Verified* describes behaviour in source, Git, or local artifact checks. *Reported* describes a recorded execution under its original conditions. *Planned* describes future scope. Unknown applicability, design choices, and evidence gaps are called out explicitly.
 
@@ -123,9 +135,10 @@ docker compose up -d --wait db
 .\.venv\Scripts\python.exe -m scripts.retrieval verify-corpus
 .\.venv\Scripts\python.exe -m scripts.evaluate validate
 .\.venv\Scripts\python.exe -m scripts.evaluate run --output data/processed/phase4-offline-rerun.json
-.\.venv\Scripts\python.exe -m scripts.answer 'Can B.Tech and Dual Degree students change branches?' --json
 .\.venv\Scripts\python.exe -m uvicorn apps.api.app.main:app --host 127.0.0.1 --port 8000
 ```
+
+The answer CLI examples in the project documentation can call hosted generation if the local guard does not resolve the question. Execute them only with appropriate hosted authorization. Use the saved-context and mock-backed commands for offline verification.
 
 For the local integration suite, set `ASK_IIITDM_LIVE_DB=1`, `ASK_IIITDM_LIVE_MODEL=1` and `HF_HUB_OFFLINE=1` in the test shell. A hosted check additionally needs the ignored `GROQ_API_KEY` and fresh confirmation of the account's Free plan and quotas. For diagnostics, use a new `--output` path under `data/processed/` to retain the original runs. [Windows setup and operation](../README.md)
 
@@ -160,18 +173,43 @@ Use the precise source IDs, pages and safe answering actions in the [limitations
 |---|---|
 | 4 | Golden Dataset and RAG Evaluation. Engineering checkpoint approved. Independent label and answer review pending. |
 | 5 | Engineering checkpoint approved. BM25 and exact-identifier diagnostics remain experimental. |
-| 6A | Local cross-encoder reranking implemented for offline development evaluation. Mentor and developer review pending. |
-| 6B.1 | Offline tokenizer-estimate comparison on fixed rankings at the existing budget. Mentor review pending. |
-| 7 | After checkpoint approval, review answer quality, claim grounding, citation correctness and abstention. Calibrate hosted token estimates only with separate authorization. |
-| 8 | Frontend and optional tool calling |
-| 9 | Deployment, security and testing |
-| 10 | Final evaluation, documentation and interview preparation |
+| 6A, 6A.1 and 6B.1 | Approved and committed engineering checkpoint. Local reranking and model-aware admission remain offline experiments. |
+| 7A | AI-assisted mentor findings recorded. Independent human judgments and source-label review remain open. |
+| 7B.1 | Opt-in extractive claim candidate approved for offline experiments. Holdout-isolation remediation remains in force. |
+| 7C.1 | Five-arm offline request audit approved. The original hosted proposal is superseded. |
+| 7C.2 | Grouped extractive comparison and 32-record review worksheet verified. The revised pilot received conditional mentor and developer approval. |
+| 7C.3 | The mentor accepted the pre-dispatch stop. Hosted execution remains deferred pending independently established quota and authorization. |
+| 7 checkpoint | Offline engineering approved by the mentor and developer. The developer authorized the 30-file local commit. |
+| 8 | Pending start. Build a single-turn frontend with source version, programme and page, and distinguish conflict, abstention and technical failures. Restore local database connectivity and verify the existing snapshot before real backend integration. Mock-based frontend work can proceed independently once Phase 8 starts. Conversational RAG is deferred to an optional extension with explicit history, privacy and turn-scoped citation requirements. |
+| 9 | Add reproducible deployment, secret and database controls, operational tests, end-to-end latency and failure monitoring, backup/restore and rollback. |
+| 10 | Finish independent semantic and source-label review, resolve the holdout incident disposition, preregister final evaluation acceptance criteria and run the sealed holdout only after explicit authorization. Complete documentation and personal preparation. |
 
 ## 9. Immediate next action
 
-Prepare the Phase 7A packet for independent semantic review of the 32 archived responses. Independent review of all 50 provisional source labels remains pending. Use a new dataset version for label changes and keep judgments bound to the archived run, split and configuration. The holdout remains unevaluated and awaits independent label approval and explicit final access. [Phase 6 checkpoint](../eval/reports/phase6-checkpoint-verification.md) · [Phase 7 handoff](../eval/reports/phase6-checkpoint-verification.md#phase-7-handoff) · [Review workflow](../eval/datasets/v1/review.md)
+Phase 8 has not started. Before integrating the frontend with the live backend, restore loopback PostgreSQL connectivity and verify the existing active snapshot, embedding configuration, membership and stored vector inventory through the read-only path. Mock-based frontend work can proceed separately when Phase 8 starts. The Phase 7 offline engineering approval covers the local checkpoint with six modified and 24 new files. Earlier milestones remain committed (`7ec56ee` freeze, `d6a4efc` dense retrieval, `0978ede` answering, `2a88410` evaluation, `6e66961` hybrid, `ab3e3af` reranking and context). [Approved tracked scope and reasons](../eval/reports/phase7-checkpoint-verification.md#proposed-git-checkpoint)
+
+### Production and experimental boundaries
+
+Production serves version-aware, source-cited single-turn answers over public IIITDM material. FastAPI uses exact dense BGE/pgvector retrieval by default. Explicit lexical and hybrid modes use PostgreSQL FTS and RRF. The original answer path uses fixed top-five context admission, the 6,500-unit heuristic and the original GPT-OSS-20B contract with a 1,024-token reserve. BM25, exact-identifier augmentation, both cross-encoders, tokenizer admission and both extractive contracts remain evaluation experiments. The current request and prompt carry a single question and no conversation history. The frontend is a placeholder. [Serving source](../apps/api/app/answering/service.py) · [Architecture](architecture.md) · [Checkpoint source review](../eval/reports/phase7-checkpoint-verification.md#source-review-and-execution-flow)
+
+The same 30 development cases include 25 evidence-bearing cases and 30 expected units. Dense ranks matched Hit@5/10 of 21/25 and 22/25 with MRR@10 .5963 and 17/30 admitted units. Phase 5 `ts_rank` hybrid had 21/25 and 23/25 with MRR .6594 and 18/30 admitted. BM25 hybrid had 23/25 at both cutoffs, MRR .7100 and 22/30 admitted. Identifier augmentation moved candidate coverage from 29/30 to 30/30. BGE with that union reached 25/25 at both cutoffs and MRR .7967, with admission increasing from 22/30 to 30/30 under the tokenizer. At the answer boundary, F exposes 26/30 strict and 29/30 collective selectable units. Model-selected evidence and paired semantic results remain unavailable. [Denominators and complete comparison](../eval/reports/phase7-checkpoint-verification.md#consolidated-comparison)
+
+### Review and adoption gates
+
+- **Hosted validation is deferred.** Preserve the approved plan digest `c592fa150436ee32a248e2e26b4c2094ae92da50c87bf27bb908892ad5fa73d1`, 12-payload cap, eight local guards and 65-second pacing. Independently confirm 12 remaining daily requests, 64,422 remaining daily tokens and 6,730 available minute tokens and a valid expiry. Standard Groq quota headers do not establish remaining daily tokens. [Authorization and receipts](../eval/reports/phase7-checkpoint-verification.md#verification-results-and-preserved-receipts) · [Groq rate-limit headers](https://console.groq.com/docs/rate-limits#rate-limit-headers)
+- **Production adoption needs evidence.** Establish schema acceptance, calibrated provider usage including reasoning, and independent paired correctness, completeness, relevance, claim support and citation judgments. Require scope and abstention safety, end-to-end timing and an approved rollback path. Review DN03 term selection and the one-space anchor gap, DS02 named-source rendering, DN09 unseen applicability, reranker truncation, quarantined content and policy uncertainty.
+- **Final holdout evaluation is gated.** Three legacy tests parsed actual holdout labels during the first Phase 7A test run. Subsequent development workflows use opaque receipt verification and synthetic parser tests. Preserve the incident, independently review its implications, approve provisional labels, freeze the evaluation protocol and authorize final access explicitly. No holdout retrieval or semantic run is recorded. [Incident and remediation](../eval/reports/phase7b.1-holdout-isolation.md) · [Independent review workflow](../eval/datasets/v1/review.md)
+- **Ownership is still open.** The 30 regular and two oracle semantic reviews are unsubmitted, all 50 labels remain provisional, and independent exercises and teach-back are unverified. The AI-assisted findings remain separate.
+
+### Fresh-session offline entry points
+
+Use the existing Windows PowerShell `.venv`, dependency pins in `apps/api/requirements.txt` and `apps/api/requirements-retrieval.txt`, and the Phase 3 pinned tokenizer overlay for payload replay. Preserve the ignored canonical captures under `data/processed` and put replays in fresh paths. Start with `scripts.prepare_semantic_review verify`, then `scripts.hosted_pilot replay --phase 7c2` with the tokenizer overlay, and run `python -m pytest -q -rs --ignore=data/processed` with `HF_HUB_OFFLINE=1` and hosted opt-in disabled. See the checkpoint for exact PowerShell commands, saved artifact receipts and how to interpret skipped local integrations. [Reproduction](../eval/reports/phase7-checkpoint-verification.md#reproduction-commands)
+
+The Phase 7 plan and claim-inventory receipts hash exact file bytes. Use an LF-preserving verification checkout on Windows and check the hashes before replay if Git's `core.autocrlf` is enabled. [Pinned receipts](../eval/reports/phase7-checkpoint-verification.md#verification-results-and-preserved-receipts)
 
 ### Phase 5 prerequisites · Hybrid retrieval and Reciprocal Rank Fusion
+
+Historical handoff from Phase 4 to Phase 5. Phase 5 engineering is complete.
 
 - Compare dense-only, lexical-only and hybrid retrieval on the same pinned evaluation labels and case IDs. Preserve the unchanged dense baseline and show each run's failures, measured denominators and paired deltas.
 - Record dense and lexical candidate-pool sizes, fusion settings, and final retrieval k separately. Preserve programme, term, cohort, strategy and snapshot filtering.
@@ -183,6 +221,8 @@ The developer attempted the Phase 2 and Phase 3 coding exercises. Successful com
 The developer reported attempting the Phase 5 exercises. Independent completion remains unverified. Teach-back was attempted and reviewed, with corrections on BM25, absent RRF contributions, evidence-unit denominators, candidate coverage and production defaults. [Phase 5 personal ownership and review](ENGINEERING_JOURNAL.md#phase-5-checkpoint-verification--2026-12-18)
 
 ### Phase 6 handoff
+
+Historical handoff from Phase 5 to Phase 6. Phase 6 engineering is complete.
 
 Compare one cross-encoder with the original ranking on each pinned dense-only and hybrid candidate set. Include exact-identifier augmentation as an experimental input, record candidate coverage before reranking and compare final rank and context admission with the existing budget. Run context-budget experiments separately on fixed rankings. Preserve the Phase 4, 5 and 5.1 captures and the holdout gate. [Checkpoint handoff](../eval/reports/phase5-checkpoint-verification.md#phase-6-handoff)
 

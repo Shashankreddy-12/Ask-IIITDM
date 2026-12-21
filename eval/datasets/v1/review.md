@@ -8,7 +8,8 @@ From the repo root in PowerShell, export the desired split. The worksheet contai
 
 ```powershell
 & ./.venv/Scripts/python.exe -m scripts.evaluate worksheet --output data/processed/phase4-dev-labels.csv
-& ./.venv/Scripts/python.exe -m scripts.evaluate worksheet --split holdout --output data/processed/phase4-holdout-labels.csv
+# Use only for explicitly authorized independent holdout label review.
+& ./.venv/Scripts/python.exe -m scripts.evaluate worksheet --split holdout --final-holdout --output data/processed/phase4-holdout-labels.csv
 ```
 
 | Field | Reviewer action |

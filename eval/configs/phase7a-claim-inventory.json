@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "run_sha256": "8542cfcd808133cfabd25b2f6ee64063e6aad9023012b00961fc437892c27e35",
+  "claims": {
+    "P4-DD01": [
+      {
+        "start": 0,
+        "end": 90,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          91
+        ]
+      }
+    ],
+    "P4-DD01@oracle": [
+      {
+        "start": 0,
+        "end": 90,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          91
+        ]
+      }
+    ],
+    "P4-DD02": [
+      {
+        "start": 0,
+        "end": 116,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          174
+        ]
+      },
+      {
+        "start": 122,
+        "end": 172,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          174
+        ]
+      }
+    ],
+    "P4-DD03": [
+      {
+        "start": 25,
+        "end": 130,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          236
+        ]
+      },
+      {
+        "start": 137,
+        "end": 178,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          236
+        ]
+      },
+      {
+        "start": 180,
+        "end": 235,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          236
+        ]
+      }
+    ],
+    "P4-DD04": [
+      {
+        "start": 20,
+        "end": 73,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          110
+        ]
+      },
+      {
+        "start": 78,
+        "end": 109,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          110
+        ]
+      }
+    ],
+    "P4-DS01": [
+      {
+        "start": 0,
+        "end": 90,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          145
+        ]
+      },
+      {
+        "start": 92,
+        "end": 144,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          145
+        ]
+      }
+    ],
+    "P4-DS02": [
+      {
+        "start": 0,
+        "end": 184,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          185
+        ]
+      }
+    ],
+    "P4-DS03": [
+      {
+        "start": 25,
+        "end": 73,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          279
+        ]
+      },
+      {
+        "start": 79,
+        "end": 187,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          279
+        ]
+      },
+      {
+        "start": 202,
+        "end": 278,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          279
+        ]
+      }
+    ],
+    "P4-DS04": [],
+    "P4-DE01": [],
+    "P4-DE01@oracle": [
+      {
+        "start": 0,
+        "end": 85,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          86
+        ]
+      }
+    ],
+    "P4-DE02": [
+      {
+        "start": 0,
+        "end": 47,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          48
+        ]
+      }
+    ],
+    "P4-DE03": [],
+    "P4-DP01": [],
+    "P4-DP02": [
+      {
+        "start": 0,
+        "end": 75,
+        "kind": "archived_qualification",
+        "citation_marker_offsets": []
+      },
+      {
+        "start": 77,
+        "end": 181,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          182
+        ]
+      }
+    ],
+    "P4-DP03": [],
+    "P4-DM01": [
+      {
+        "start": 0,
+        "end": 251,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          496
+        ]
+      },
+      {
+        "start": 253,
+        "end": 495,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          496
+        ]
+      },
+      {
+        "start": 502,
+        "end": 577,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          847
+        ]
+      },
+      {
+        "start": 579,
+        "end": 846,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          847
+        ]
+      }
+    ],
+    "P4-DM02": [
+      {
+        "start": 0,
+        "end": 75,
+        "kind": "archived_qualification",
+        "citation_marker_offsets": []
+      },
+      {
+        "start": 77,
+        "end": 167,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          329
+        ]
+      },
+      {
+        "start": 173,
+        "end": 280,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          329
+        ]
+      },
+      {
+        "start": 282,
+        "end": 328,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          329
+        ]
+      }
+    ],
+    "P4-DM03": [
+      {
+        "start": 0,
+        "end": 75,
+        "kind": "archived_qualification",
+        "citation_marker_offsets": []
+      },
+      {
+        "start": 77,
+        "end": 240,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          455
+        ]
+      },
+      {
+        "start": 246,
+        "end": 454,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          455
+        ]
+      }
+    ],
+    "P4-DL01": [
+      {
+        "start": 0,
+        "end": 87,
+        "kind": "local_guard_statement",
+        "citation_marker_offsets": []
+      }
+    ],
+    "P4-DL02": [
+      {
+        "start": 0,
+        "end": 91,
+        "kind": "local_guard_statement",
+        "citation_marker_offsets": []
+      }
+    ],
+    "P4-DL03": [],
+    "P4-DN01": [],
+    "P4-DN02": [],
+    "P4-DN03": [
+      {
+        "start": 0,
+        "end": 52,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          193
+        ]
+      },
+      {
+        "start": 57,
+        "end": 127,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          193
+        ]
+      },
+      {
+        "start": 129,
+        "end": 192,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          193
+        ]
+      }
+    ],
+    "P4-DN04": [],
+    "P4-DN05": [],
+    "P4-DN06": [
+      {
+        "start": 0,
+        "end": 64,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          65
+        ]
+      }
+    ],
+    "P4-DN07": [
+      {
+        "start": 0,
+        "end": 52,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          53
+        ]
+      },
+      {
+        "start": 59,
+        "end": 131,
+        "kind": "factual_claim",
+        "citation_marker_offsets": [
+          132
+        ]
+      }
+    ],
+    "P4-DN08": [],
+    "P4-DN09": [
+      {
+        "start": 0,
+        "end": 87,
+        "kind": "local_guard_statement",
+        "citation_marker_offsets": []
+      }
+    ],
+    "P4-DN10": []
+  }
+}

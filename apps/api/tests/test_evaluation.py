@@ -9,7 +9,8 @@ from apps.api.app.answering.generation import Completion, GenerationError
 from apps.api.app.retrieval.corpus import Corpus
 from apps.api.tests.test_answering import Provider, Retriever, evidence
 from scripts.evaluation.dataset import (
-    Case, EvidenceAnchor, Manifest, normalize, read_dataset, select_cases, validate_sources, validate_splits,
+    Case, EvidenceAnchor, Manifest, normalize, read_dataset, read_development, select_cases, validate_sources,
+    validate_splits,
 )
 from scripts.evaluation.metrics import covered_units, paired_evidence, score_case, summarize_evidence
 from scripts.evaluation.review import Judgment, citation_identity, review_case, summarize_answers
@@ -43,29 +44,72 @@ def hit(rank, start, end, *, page=1, segment=0, chunk=None):
     return item.model_copy(update={"sources": [span]})
 
 
-def test_dataset_artifact_pins_and_split_gate():
-    manifest, cases = read_dataset()
+@pytest.fixture
+def synthetic_dataset(tmp_path):
+    development = case(("a", [[anchor()]]), query="What documentary deadline applies?", target="development")
+    holdout = case(("b", [[anchor(45, 55)]]), id="P4-HTEST", split="holdout",
+                   query="Who can attest the registration certificate?", target="holdout")
+    manifest = {"schema_version": 1, "version": "synthetic-test", "snapshot_id": load_config(BASELINE)[0].snapshot_id}
+    for sample in (development, holdout):
+        payload = (sample.model_dump_json() + "\n").encode()
+        (tmp_path / f"{sample.split}.jsonl").write_bytes(payload)
+        manifest[f"{sample.split}_sha256"] = sha256(payload).hexdigest()
+    (tmp_path / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    return tmp_path
+
+
+def test_dataset_artifact_pins_and_split_gate(synthetic_dataset):
+    manifest, cases = read_development()
     assert manifest.version == "1.0.0-provisional"
     assert len(select_cases(cases, "development")) == 30
     assert sum(q.diagnostic_id is not None for q in cases) == 20
-    assert sum(q.split == "holdout" for q in cases) == 20
+    _, cases = read_dataset(synthetic_dataset)
+    assert sum(q.split == "holdout" for q in cases) == 1
     with pytest.raises(ValueError, match="independently approved"):
         select_cases(cases, "holdout", final_holdout=True)
     approved = [q.model_copy(update={"review": "independently_approved", "reviewer": "fixture-reviewer"})
                 for q in cases]
     with pytest.raises(ValueError, match="explicit final access"):
         select_cases(approved, "holdout")
-    assert len(select_cases(approved, "holdout", final_holdout=True)) == 20
+    assert len(select_cases(approved, "holdout", final_holdout=True)) == 1
 
 
-def test_cli_rejects_holdout_before_opening_runtime(monkeypatch, tmp_path):
+def test_cli_rejects_holdout_before_opening_runtime(monkeypatch, synthetic_dataset):
     from scripts import evaluate
 
     monkeypatch.setattr(evaluate, "load_frozen_corpus", lambda: pytest.fail("Holdout should fail before loading corpus"))
-    out = tmp_path / "holdout.json"
+    out = synthetic_dataset / "holdout.json"
     with pytest.raises(SystemExit) as stopped:
-        evaluate.main(["run", "--split", "holdout", "--final-holdout", "--output", str(out)])
+        evaluate.main(["--dataset", str(synthetic_dataset), "run", "--split", "holdout",
+                       "--final-holdout", "--output", str(out)])
     assert stopped.value.code == 2 and not out.exists()
+
+
+def test_development_cli_does_not_parse_holdout(monkeypatch, tmp_path):
+    from scripts import evaluate
+
+    parse = Case.model_validate_json
+    seen = []
+
+    def developmental(line):
+        item = parse(line)
+        assert item.split == "development"
+        seen.append(item.id)
+        return item
+
+    monkeypatch.setattr(Case, "model_validate_json", developmental)
+    monkeypatch.setattr(evaluate, "write_worksheet", lambda *args: None)
+    assert evaluate.main(["worksheet", "--output", str(tmp_path / "unused.csv")]) == 0
+    assert len(seen) == 30
+    with pytest.raises(SystemExit, match="2"):
+        evaluate.main(["worksheet", "--split", "holdout", "--output", str(tmp_path / "unused.csv")])
+    assert len(seen) == 30
+    captured = tmp_path / "development.json"
+    captured.write_text('{"split":"development"}', encoding="utf-8")
+    monkeypatch.setattr(evaluate, "review", lambda args, manifest, cases: 0)
+    assert evaluate.main(["review", "--run", str(captured), "--judgments", str(tmp_path / "unused.json"),
+                          "--output", str(tmp_path / "unused.json"), "--final-holdout"]) == 0
+    assert len(seen) == 60
 
 
 def test_duplicate_ids_exact_near_questions_and_cross_split_anchors():
@@ -335,13 +379,14 @@ def test_review_lifecycle_and_unjudged_claim_and_citation_denominators():
     assert denominators["dimensions"]["faithfulness"]["unassessed_cases"] == 1
 
 
-def test_saved_review_checks_exact_trace_and_all_binding_fields(tmp_path, monkeypatch):
+def test_saved_review_checks_exact_trace_and_all_binding_fields(synthetic_dataset, monkeypatch):
     from argparse import Namespace
     from scripts import evaluate
     from scripts.evaluation.artifacts import judgment_binding, load_saved_run
     from scripts.evaluation.run import RecordedRetriever, request_for
 
-    manifest, cases = read_dataset()
+    tmp_path = synthetic_dataset
+    manifest, cases = read_dataset(synthetic_dataset)
     config, digest = load_config(BASELINE)
     q = cases[0]
     retrieval = Retriever(evidence(1)).retrieve(request_for(q, config)).model_copy(update={
