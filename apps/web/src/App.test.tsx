@@ -135,9 +135,15 @@ describe('answer rendering and provenance', () => {
 describe('error states and mode isolation', () => {
   it.each([
     [422, { detail: [{ msg: 'example', input: 'do not print' }] }, 'Check the question or filters'],
+    [413, { detail: 'Request body is too large.' }, 'Request too large'],
+    [429, { detail: 'Staging request limit exceeded.' }, 'Too many requests'],
+    [503, { detail: 'Staging API is busy.' }, 'Service busy'],
+    [502, { detail: 'Staging API is unavailable.' }, 'Service unavailable'],
+    [504, { detail: 'Staging API timed out.' }, 'Service timed out'],
     [503, { detail: 'Retrieval dependencies are unavailable.' }, 'Retrieval unavailable'],
     [503, { detail: 'unavailable' }, 'Service unavailable'],
     [503, { detail: { code: 'provider_unavailable', message: 'internal provider detail' } }, 'Answer generation failed'],
+    [502, { detail: { code: 'invalid_model_output', message: 'internal provider detail' } }, 'Answer generation failed'],
     [504, { detail: { code: 'provider_timeout', message: 'internal provider detail' } }, 'Answer generation failed'],
     [429, { detail: { code: 'provider_rate_limit', message: 'internal provider detail' } }, 'Answer generation failed'],
   ])('renders HTTP %d safely without retrying', async (status, body, heading) => {

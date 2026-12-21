@@ -1,6 +1,6 @@
 # Ask-IIITDM project state
 
-**Snapshot · The mentor and developer approved Phase 8.1–8.3 for continued development and authorized the 25-file local checkpoint. Hosted validation is deferred.**
+**Snapshot · The mentor approved the final Phase 9 engineering checkpoint for continued development. The developer authorized the 21-file local commit. Hosted validation is deferred.**
 
 Phase 0A–0C are complete. Phase 1 is frozen at `7ec56ee` and approved for limited development use with **14 of 15 original acceptance criteria passed**. Unrestricted release readiness remains incomplete.
 
@@ -39,6 +39,10 @@ The final offline checkpoint independently verified the 34 frozen receipts, 50 h
 Phase 8 adds a single-turn React frontend with literal scope filters, citation navigation, readiness feedback and isolated synthetic demonstrations. Docker Desktop and the existing Compose container were started in place. The final checkpoint reverified the active snapshot, embedding configuration, frozen membership and full historical inventory receipt in a read-only transaction. Type checking and the build passed, along with 43 frontend tests, 279 offline backend tests and 286 backend tests with local integrations. All 34 frozen and 50 historical receipts matched. Hosted generation requests were zero. [Final engineering checkpoint](../eval/reports/phase8-frontend.md#final-engineering-checkpoint)
 
 The mentor reviewed the execution report and five important frontend files. The developer reports opening the mock frontend and testing the local frontend-to-backend flow with real retrieval and an injected deterministic generator. Personal exercises and teach-back are deferred and incomplete. [Developer-reported verification and pending work](ENGINEERING_JOURNAL.md#phase-8--single-turn-frontend-and-local-integration)
+
+Phase 9 adds a separate loopback staging Compose project. It uses built React assets behind Nginx, one FastAPI worker with an offline CPU model and a deterministic fixture, and a PostgreSQL restore in a separate volume. The restore matched the historical inventory and a new vector and provenance content receipt. Staging privileges, limits, logging, failure recovery and latency were verified locally. The approved Phase 8 checkpoint is `75fedb011fb7f6f65d70f6df108386e9a1a7a57a`. [Phase 9 execution report](../eval/reports/phase9-deployment.md)
+
+The mentor review follow-up separates request size, edge throttling, API saturation, backend unavailability and server deadlines in the frontend. Structured provider errors and semantic abstention retain their existing paths. `phase9-review-r1` is the revised web release. API liveness, database readiness and a successful deterministic answer check different parts of the stack. The runbook includes a single-request demo warm-up. [Final verification](../eval/reports/phase9-deployment.md#final-engineering-verification) · [Demo warm-up](staging-deployment.md#readiness-and-demo-warm-up)
 
 **How to read this document.** *Verified* describes behaviour in source, Git, or local artifact checks. *Reported* describes a recorded execution under its original conditions. *Planned* describes future scope. Unknown applicability, design choices, and evidence gaps are called out explicitly.
 
@@ -117,6 +121,7 @@ The pinned dependency files and baseline record the precise package versions. Ph
 | **6 · Reranking and context admission** | Compare MiniLM and BGE on archived candidate pools and compare two context estimates at the existing numerical cap. | Engineering verified and mentor approval recorded on 2026-12-19. Reranking and the tokenizer estimate remain offline. [Checkpoint verification](../eval/reports/phase6-checkpoint-verification.md) |
 | **7 · Answer reliability and pilot readiness** | Prepare archived semantic review, isolate the holdout and verify offline experimental answer contracts. | The offline checkpoint was approved and committed. Hosted calibration stopped at preflight. [Checkpoint verification](../eval/reports/phase7-checkpoint-verification.md) |
 | **8 · Frontend and local integration** | Deliver a single-turn, citation-first web interface, restore the existing database and verify its frozen inventory. | Final engineering checks passed with zero hosted requests. The developer reported manual verification of mock mode and deterministic local integration. The mentor and developer approved the local checkpoint. [Execution report](../eval/reports/phase8-frontend.md) |
+| **9 · Deployment and operations** | Verify a loopback staging stack with private services, least-privilege retrieval, backup and restore, bounded benchmarks and a web image rollback. | Browser, automated and operational checks passed on the local staging copy with zero hosted generation. Native cold startup exceeded the API answer deadline and recovered before the warm comparison. The mentor approved the checkpoint and the developer authorized the local commit. [Execution report](../eval/reports/phase9-deployment.md) |
 
 Git records `1569622` as `feat: initialize backend and auditable document collection pipeline` and `7ec56ee` as `feat: implement validated document preprocessing and chunking pipeline`. The Phase 1.1 and 1.2 labels refer to documented iterations within the latter commit. [Build log](build-log.md) · [Dataset audit](dataset-audit.md) · [Preprocessing report](preprocessing-report.md)
 
@@ -187,12 +192,12 @@ Use the precise source IDs, pages and safe answering actions in the [limitations
 | 7C.3 | The mentor accepted the pre-dispatch stop. Hosted execution remains deferred pending independently established quota and authorization. |
 | 7 checkpoint | Offline engineering approved by the mentor and developer. The developer authorized the 30-file local commit. |
 | 8 | The mentor and developer approved the verified frontend and local integration checkpoint. Phase 8.4 conversational RAG remains optional and deferred. |
-| 9 | Add reproducible deployment, secret and database controls, operational tests, end-to-end latency and failure monitoring, backup/restore and rollback. |
+| 9 | Engineering checkpoint approved for the loopback staging deployment, operational checks, deterministic benchmarks, backup and restore, and frontend image rollback. Personal exercises and teach-back are pending. |
 | 10 | Finish independent semantic and source-label review, resolve the holdout incident disposition, preregister final evaluation acceptance criteria and run the sealed holdout only after explicit authorization. Complete documentation and personal preparation. |
 
 ## 9. Immediate next action
 
-The mentor and developer approved the final Phase 8 checkpoint and authorized the exact 25-file local commit. Phase 9 requires explicit approval and a deployment plan covering the same-origin API boundary, least-privilege server configuration and end-to-end operational verification. Hosted validation still needs separate Phase 7C.3 authorization and quota evidence. [Approved Git scope](../eval/reports/phase8-frontend.md#proposed-git-scope) · [Phase 7 approved scope](../eval/reports/phase7-checkpoint-verification.md#proposed-git-checkpoint)
+The approved Phase 9 checkpoint covers exactly 21 files. Phase 10 and public deployment require separate authorization. Hosted validation still needs Phase 7C.3 authorization and quota evidence. Independent semantic review and provisional label approval remain pending. [Approved Phase 9 scope](../eval/reports/phase9-deployment.md#review-scope-and-next-gates) · [Phase 9 personal exercises and teach-back](ENGINEERING_JOURNAL.md#pending-phase-9-personal-exercises)
 
 ### Production and experimental boundaries
 

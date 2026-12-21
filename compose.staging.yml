@@ -1,0 +1,87 @@
+name: ask-iiitdm-staging
+
+services:
+  db:
+    image: pgvector/pgvector:pg16@sha256:e6d8e5e37ceb25639628e11ca011b90ff6f2b7beb9c2698b2575f3b0038a4c30
+    environment:
+      POSTGRES_USER: staging_admin
+      POSTGRES_DB: ask_iiitdm_staging
+      POSTGRES_PASSWORD_FILE: /run/secrets/staging_admin_password
+    secrets: [staging_admin_password]
+    volumes:
+      - staging_pgdata:/var/lib/postgresql/data
+    command: [postgres, -c, max_connections=24, -c, shared_buffers=128MB]
+    networks: [private]
+    cpus: 1.5
+    mem_limit: 768m
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, staging_admin, -d, ask_iiitdm_staging]
+      interval: 3s
+      timeout: 2s
+      retries: 12
+
+  api:
+    image: "ask-iiitdm-staging-api:${STAGING_RELEASE:-phase9-r1}"
+    build:
+      context: .
+      dockerfile: deploy/staging/api.Dockerfile
+    environment:
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+    secrets: [staging_reader_password]
+    volumes:
+      - type: bind
+        source: ./data/processed/phase9/model-cache
+        target: /srv/ask/data/processed/model-cache
+        read_only: true
+        bind:
+          create_host_path: false
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [private]
+    read_only: true
+    tmpfs: ['/tmp:size=128m,mode=1777']
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: 2.5
+    mem_limit: 3g
+    init: true
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  web:
+    image: "ask-iiitdm-staging-web:${STAGING_WEB_RELEASE:-${STAGING_RELEASE:-phase9-r1}}"
+    build:
+      context: .
+      dockerfile: deploy/staging/web.Dockerfile
+      args:
+        STAGING_RELEASE: "${STAGING_WEB_RELEASE:-${STAGING_RELEASE:-phase9-r1}}"
+    depends_on:
+      api:
+        condition: service_healthy
+    ports: ['127.0.0.1:8088:8080']
+    networks: [edge, private]
+    read_only: true
+    tmpfs: ['/tmp:size=32m,mode=1777']
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: 0.5
+    mem_limit: 128m
+
+networks:
+  edge: {}
+  private:
+    internal: true
+
+volumes:
+  staging_pgdata:
+
+secrets:
+  staging_admin_password:
+    file: ./data/processed/phase9/secrets/admin
+  staging_reader_password:
+    file: ./data/processed/phase9/secrets/reader

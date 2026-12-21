@@ -19,6 +19,12 @@ A local client calls Uvicorn and FastAPI on `127.0.0.1:8000`. The host Python pr
 
 A row for `vector` in `pg_extension` proves the configured database accepted a query and has the extension installed. A missing row, configuration validation failure or driver error produces a generic 503 response. The application does not log exception details or the connection string. The independent smoke script also exercises the distance operator.
 
+## Staging deployment
+
+The separate staging Compose project publishes Nginx on loopback. Nginx serves the built React client and strips `/api` when proxying the four existing FastAPI routes. Its API locations return JSON errors independently of the frontend fallback. The API and PostgreSQL connect through an internal network. The staging database is a verified logical restore in its own volume, with a separate administrator and a read-only serving role.
+
+The staging ASGI adapter imports the existing routers and injects offline CPU retrieval with the pinned model and a deterministic evidence-selection fixture. The production application and its hosted generator retain their existing entry point and configuration. A request deadline, bounded concurrent jobs, database timeouts and an edge rate limit guard the isolated deployment. Correlated structured logs describe timings and outcomes without including question or answer text. [Runbook](staging-deployment.md) · [Phase 9 verification](../eval/reports/phase9-deployment.md)
+
 ## Database lifecycle
 
 The [pgvector project's image](https://github.com/pgvector/pgvector#docker) supplies the extension binaries. `CREATE EXTENSION IF NOT EXISTS vector` enables them in the initialized database. Compose checks TCP readiness with `pg_isready`. The named volume retains the PostgreSQL data directory across container recreation. The `pg16` tag follows PostgreSQL 16 image updates, so exact patch and extension versions may change on a new pull.

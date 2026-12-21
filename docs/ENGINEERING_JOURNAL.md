@@ -487,6 +487,38 @@ The mentor reviewed the Phase 8 execution report and five frontend source files.
 
 Personal exercises and teach-back are deferred and remain incomplete. The mentor and developer approved the Phase 8.1–8.3 checkpoint and authorized the exact 25-file local commit. Hosted validation remains pending and Phase 9 awaits separate authorization. [Final engineering checkpoint](../eval/reports/phase8-frontend.md#final-engineering-checkpoint)
 
+## Phase 9 · Local staging and operations
+
+Trace `compose.staging.yml`, `web.Dockerfile`, `nginx.conf` and `create_app` from the production frontend bundle through the existing FastAPI routes to the isolated database. The adapter supplies a deterministic first-admitted fixture and two-thread CPU retrieval. `Operations` owns the three concurrent RAG slots until work completes, even when a browser disconnects or the 15-second API deadline is reached. Nginx provides separate rate and connection limits. The API and edge logs use the same request ID.
+
+Follow `manage.backup`, `source_inventory`, `manage.target`, `manage.restore` and `manage.verify` to see how the original volume remains a read-only source and the staging target is checked before restoration. The historical vector statistics and the new content receipt answer different verification questions. The first-admitted fixture checks the citation path. It leaves answer support and completeness for independent semantic review.
+
+The implementation used PostgreSQL 16.16 with pgvector 1.0.0, separate staging credentials and the pinned BGE model. The local checks covered rejected schema and row writes, rate and concurrency limiting, database statement deadlines and recovery. The first native request reached the API deadline while model loading continued. A second benchmark separated cold recovery from warm latency. Benchmark throughput reflects bounded synthetic request pacing. Fixture timings provide no hosted provider evidence. A web-only image rollback restored the first release and reverified the database receipt. [Operational measurements and rollback](../eval/reports/phase9-deployment.md) · [Staging commands](staging-deployment.md)
+
+The Phase 8 personal exercises and unanswered teach-back questions above remain deferred and incomplete. Hosted calibration, independent review, label approval and final holdout authorization are pending.
+
+### Final Phase 9 verification
+
+Follow `failureFor` and `StatusMessage` from the Nginx or staging adapter response to the visible failure. The 503 concurrency message depends on the adapter's existing detail string. Structured provider errors take precedence over operational status handling. The review rebuilt and deployed the frontend independently of the API and database. The runbook separates liveness, database readiness and a deterministic warm-up after an API worker restart. The original benchmark, cold-start record and frontend-only rollback evidence remain the historical measurements. [Final results and source excerpts](../eval/reports/phase9-deployment.md#final-engineering-verification)
+
+The mentor approved the final Phase 9 engineering checkpoint for continued development. The developer authorized the exact 21-file local commit. Hosted validation, public deployment and Phase 10 authorization remain pending. [Approved Phase 9 scope](../eval/reports/phase9-deployment.md#review-scope-and-next-gates)
+
+### Pending Phase 9 personal exercises
+
+- [ ] Inspect staging containers and resource usage.
+- [ ] Trace one request ID through Nginx and FastAPI logs.
+- [ ] Explain source and restored database content receipt comparison.
+
+### Unanswered Phase 9 teach-back questions
+
+1. Why separate staging and original database volumes?
+2. Why use one FastAPI worker initially?
+3. How do rate limiting and concurrency limiting differ?
+4. Why might the first RAG request be much slower?
+5. What exactly did our rollback rehearsal prove?
+
+Personal exercises and teach-back remain pending developer demonstration.
+
 ## Reusable phase-completion template
 
 Copy this section for each future phase. Keep historical execution facts and personal completion claims separate.

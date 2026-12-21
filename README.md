@@ -50,6 +50,16 @@ foreach ($route in 'health','ready') {
 
 Stop foreground Uvicorn with Ctrl+C. Use `docker compose stop db` to stop PostgreSQL while retaining data. Repeat the start commands to resume. If the API is already running, use the checks above without launching a second copy.
 
+## Deploy the local staging stack
+
+Use the [staging runbook](docs/staging-deployment.md) to build the Nginx and FastAPI images, prepare separate secrets and restore the original database's verified logical backup into the dedicated staging volume. The staging project publishes only [127.0.0.1:8088](http://127.0.0.1:8088), serves the production frontend build and uses an explicitly labelled deterministic answer fixture. The original Compose project remains the native development database. [Phase 9 execution results](eval/reports/phase9-deployment.md)
+
+Once the isolated restore is verified, start the retained images and volumes from the repository root.
+
+```powershell
+docker compose --env-file deploy/staging/staging.env.example -f compose.staging.yml -p ask-iiitdm-staging up -d --no-build --wait
+```
+
 ## Database smoke check
 
 Pytest replaces the database connection. Run this separate live check after starting Compose.
