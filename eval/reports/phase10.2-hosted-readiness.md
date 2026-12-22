@@ -1,6 +1,6 @@
 # Phase 10.2 · Hosted pilot preparation
 
-**Status · Public metadata projection implemented. The separately versioned sanitized pilot is offline-only.** Phase 10.1 was committed at `019c90297b06caf317eaabf930392b6ab51f6f39` for engineering readiness. The historical plan, captures and stop remain recorded below. The new authorization protocol is a proposal for mentor review. Independent judgments, authoritative labels, hosted validation and holdout authorization remain pending. Hosted requests in this work were zero.
+**Status · Public metadata safety is checkpointed. The mentor approved the revised five-file sanitized runner for offline engineering readiness.** Phase 10.1 was committed at `019c90297b06caf317eaabf930392b6ab51f6f39`. The 22 authorized metadata-safety paths were committed at `0a76bad47e1b41b95abf32e06e935328459723d4`. The historical plan, captures and stop remain recorded below. Independent judgments, source-backed revised label approval, hosted validation and holdout authorization remain pending. Hosted requests in this work were zero.
 
 ## Pinned pilot and offline verification
 
@@ -151,7 +151,9 @@ Reproduce after setting `PYTHONPATH` to the Phase 3 tokenizer overlay and `HF_HU
 & ./.venv/Scripts/python.exe -m scripts.prepare_sanitized_pilot --output data/processed/phase10.2-sanitized-pilot-check.json
 ```
 
-## Proposed alternative quota and authorization protocol
+## Earlier quota protocol design
+
+The implementation below supersedes the initial proposal's quota-evidence binding and reset handling. This section records the design that led to the bounded runner.
 
 The supplied screenshot values are reported evidence of configured ceilings only: 10 RPM, 100 RPD, 8,000 TPM and 200,000 TPD, with no visible project override. A dashboard delayed by up to 15 minutes cannot show real-time headroom. The 58,010-token and 5,691-token reservations are local planning bounds. No live balance or provider usage was established in this work. A quiet period without an account-wide usage check cannot establish daily spend.
 
@@ -161,7 +163,7 @@ The supplied screenshot values are reported evidence of configured ceilings only
 4. **Decide at the pair boundary.** Default to ending after the first matched pair. Continue only if the mentor and developer have expressly granted conditional continuation on this exact plan and the operator records both validated responses, observed usage and header checks, continued quiet-window and reset evidence, and sufficient conservative balance for every unopened reservation. For the ten remaining payloads the untouched starting reservation is 51,945 tokens. Local accounting subtracts a conservative charge for prior calls from the evidenced starting lower bound and checks applicable live provider signals. It may reduce confidence or stop the run. It cannot increase headroom or guarantee a provider balance. Recheck sufficiency and expiry before each next dispatch and between pairs.
 5. **Bound the run and preserve evidence.** Cap the whole plan at 12 attempts and one exclusive ledger. Bind expiry to actual pacing and request/validation overhead. Require enough remaining time before each dispatch and pair transition, with the historical timing floor of 745 seconds for a full uninterrupted schedule as a minimum reference. Stop when an evidence or authorization window expires. Retain observed, failed and unattempted counts and the distinction between validated technical output and independent semantic judgment.
 
-The proposed authorization record would bind the sanitized plan SHA-256 and allowlisted payload hashes, operator, mentor and developer approval references, provider/model/project scope and Free-tier and quiet-window evidence references, observed ceilings/reset windows and timestamped balance evidence or explicitly bounded usage assumptions. It would explicitly encode UTC not-before and expiry, first-pair-only or conditional continuation, the 12-attempt cap, 65-second minimum gap, the completion cap, reservation method, fail-closed criteria and local ledger destination. Approval of this design would enable a separate implementation and test review. Execution would still require its own evidence-backed authorization. No alternative runner or executable approval record exists.
+The implemented authorization record and command are below. Actual execution still requires separate evidence-backed authorization. No executable approval record or live attempt ledger was created.
 
 ## Evaluation attribution and adjudication
 
@@ -189,3 +191,69 @@ The mentor approved offline engineering readiness, and the developer authorized 
 - New offline plan: `scripts/prepare_sanitized_pilot.py`, `eval/configs/phase10-sanitized-hosted-pilot.json`.
 - Tests: `apps/api/tests/test_answering.py`, `apps/api/tests/test_hosted_pilot_readiness.py`, `apps/api/tests/test_public_metadata.py`.
 - Documentation: `docs/PROJECT_STATE.md`, `docs/ENGINEERING_JOURNAL.md`, `eval/reports/phase10.2-hosted-readiness.md`.
+
+## Bounded sanitized runner and authorization record
+
+`verified_calls()` verifies a prepared bundle against the pinned manifest and holds the exact wire bytes for the allowlisted calls. `authorize()` validates durable signoffs. `check_runtime()` checks a separate operator-verified quota record immediately before execution. The CLI loads fixed replay contexts before reading minute evidence and uses the already inspected offline bundle, avoiding a tokenizer replay during the dispatch window. `execute()` creates one exclusive ledger and persists each attempt before sending it. The historical runner remains restricted to mock transport. [Runner](../../scripts/run_sanitized_pilot.py) · [Simulation tests](../../apps/api/tests/test_sanitized_pilot_runner.py)
+
+| Authorization JSON fields | Required values and evidence |
+| --- | --- |
+| `decision`, `plan_sha256`, `allowed_payloads`, `mode` | `developer_and_mentor_approved`, exact sanitized digest `eb7d4a3ca67692282aa9f06ff7ae674ffcd29da4eb498cc1365ffb82b3ae41c9`, exact mapping from manifest call keys to wire hashes. Include only the initial two entries for `first_pair_only`, or all 12 for `conditional_full`. The manifest fixes order, cap, pace and reserves. |
+| `operator`, `operator_ref`, `mentor_ref`, `developer_ref` | Operator identity must match `--operator`. Every reference has a sibling `filename` and `sha256`, with distinct role receipt digests. Each referenced JSON signoff has `role`, `actor`, `decision: "approve_sanitized_execution"` and `authorization_sha256`. The last is `authorization_digest()` over canonical sorted JSON of the normalized authorization minus the three role references. The operator signoff actor must match the operator field. |
+| `scope`, `scope_ref`, `key_sha256` | Scope fields are `provider: "groq"`, `model: "openai/gpt-oss-20b"`, `organization`, `project` and `tier: "free"`. Scope evidence must substantiate permissions and link the local key to this account and project. Fingerprint the key locally. The runner checks it only after preflight and exclusive ledger creation, before constructing real transport. Keep the key and its fingerprint private. |
+| `not_before_utc`, `expires_utc` | Explicit UTC timestamps for the signed authorization. A run requires runway within both this window and the separate runtime evidence window. |
+| `max_attempts`, `total_token_reservation`, `largest_minute_reservation` | For the first pair use `2`, `6065`, `3222`. For conditional full use `12`, `58010`, `5691`. These are plan reservations, including each call's 512-token margin once. |
+| `completion_cap`, `minimum_gap_seconds`, `stop_policy`, `quota_policy` | `1024`, `65`, `stop_on_first_failure_v2`, and either `evidence_required` or `bounded_free_tier_diagnostic`. The bounded policy is available only for the first pair with explicit signoff. |
+| `ledger_name` | Exactly `phase10.2-sanitized-attempts-<full sanitized digest>.jsonl`. The CLI fixes the destination under ignored `data/processed` and refuses a second run for this plan. |
+
+The operator provides the following **separate runtime JSON** next to the authorization and sibling receipts under ignored `data/processed`. A refreshed observation can change its evidence file, hash and validity timestamps without changing the role signoffs. Changes to signed fields require new signoffs.
+
+| Runtime JSON fields | Evidence and rules |
+| --- | --- |
+| `authorization_sha256`, `operator`, `scope` | Match the signed digest, operator and account/model scope exactly. |
+| `reviewed_utc`, `valid_until_utc`, `quiet_since_utc`, `quiet_until_utc`, `quiet_ref` | Record recent operator review and the receipted organization-wide quiet window, including other projects. The signed expiry, quiet window and durable runtime/daily evidence deadlines must cover the remaining schedule. Initial runway is at least 105 seconds for two attempts and 955 seconds for 12. Minute observations need 20 seconds at first dispatch. |
+| `ceilings`, `limits_ref`, `split_token_limits` | Verify effective model limits at both organization and project scopes. Record `daily_requests`, `daily_tokens`, `minute_requests`, and `minute_tokens` in `ceilings`. With `split_token_limits: "present"`, also record both directional token ceilings in `minute_input_tokens` and `minute_output_tokens`. These are ceilings, kept separate from remaining balances. |
+| `bounds` | With `evidence_required`, cover each applicable measure named in `ceilings`. Each bound has `method`, `observed_utc`, `valid_until_utc`, `value`, and a receipt. Use `provider_remaining` for a provider-backed lower bound. Use `reconciled_provider_usage` for a defensible usage upper bound with `window_start_utc`, `covered_from_utc`, and `covered_through_utc` spanning the provider-evidenced window start through observation. Support the stated validity against the source and intervening use. The runner imposes no fixed window start or duration. |
+| `diagnostic_review_ref`, `usage_covered_through_utc` | Required only for bounded diagnostic use. Record what remains unknown, the source and cutoff of relevant provider usage/log evidence, any known competing traffic, and why the quiet window covers dashboard lag. The runner requires at least 15 minutes of quiet time at review and usage coverage through at least its start. Include any available valid bounds. A known shortfall or stale evidence blocks the run even in this mode. Delayed charts and ceilings alone do not establish a balance. |
+
+### Handling uncertain Free-tier quota
+
+Prefer provider evidence for every measure. If exact remaining quota is unavailable, the mentor and developer may separately authorize `bounded_free_tier_diagnostic` for **one matched pair only**. This accepts risk of provider rejection with verified Free-tier scope, effective ceilings, a receipted quiet window and usage review. It does not assert that the pair's 6,065 tokens are available. Unobserved initial daily balances are recorded as null. The first reply must be valid and its observed RPD and TPM must cover the single remaining attempt before the second call can proceed. The maximum remains two attempts, with a 1,024-token completion cap per call and at least 65 seconds after completion. Any failure ends the run. This mode has no continuation to a third call or later upgrade on the same ledger. Conditional full mode requires all applicable balances or defensible bounds and enough daily headroom for the entire 58,010-token reservation up front.
+
+Groq documents RPD for the request limit, remaining and reset headers, and TPM for the corresponding token headers. They provide no TPD balance or RPM balance. The runner accepts in-range counter increases and decreases. It stops on malformed or missing headers, incompatible reported ceilings, insufficient reported RPD for pending calls, or insufficient observed TPM for the next reservation. It records the reset durations and gives no quota credit for the passage of time or a reset. Observed TPM is used conservatively with the operator's quiet-window evidence and 65-second pacing. It is a previous observation, with provider enforcement still authoritative. RPM and any directional token limits are covered by the verified profile, pacing and per-call caps. [Groq header semantics](https://console.groq.com/docs/rate-limits#rate-limit-headers) · [Groq project limits](https://console.groq.com/docs/projects#rate-limit-management)
+
+Each valid response is charged measured total usage. Missing or contradictory results stop the run and charge at least that attempt's reservation. The ledger records the eight offline probes separately. It binds the runtime evidence digest and records attempts, validated responses, and complete pairs. No automatic retry or resume follows a stop, crash or expiry. The runner validates local evidence integrity and declared coverage. The operator and approvers must authenticate provider records and verify account activity. Simulations establish the local behavior only. Actual provider response compatibility and actual quota are unverified.
+
+### Execution checklist and remaining developer actions
+
+1. Confirm the operator, Free-tier organization and project, key fingerprint and GPT-OSS-20B permission. Decide whether to seek evidence-required first-pair or full mode, or explicit acceptance of the bounded first-pair uncertainty.
+2. Prepare and inspect the exact ignored bundle **before** the short observation window. Reuse an already verified bundle and keep it private. The offline builder uses the pinned tokenizer overlay. The runner checks pinned wire hashes without rerunning tokenization.
+3. Obtain new operator, mentor and developer signoffs on the durable contract and its expiry. Verify the bundle and durable authorization offline with `preflight`. No credentials are accessed and no ledger is created. The mentor's acceptance of offline engineering does not authorize dispatch.
+4. Shortly before authorized execution, verify applicable provider ceilings, account-wide quiet and usage records, and gather the supported current bounds. Write and verify the separate runtime JSON and sibling receipts. Refresh only that record if minute evidence expires before dispatch. If neither approved policy has sufficient evidence, stop before dispatch.
+5. Only with explicit live approval, run `execute` with the exact reviewed bundle and records. Allow the pace and time checks to run. After any stop or interruption, preserve the one-time ledger and review failed, completed and unattempted records. Never rerun the same ledger or interpret a syntactically validated answer as an independent judgment.
+
+Print the exact schemas without creating approval or runtime records:
+
+```powershell
+& ./.venv/Scripts/python.exe -c "import json; from scripts.run_sanitized_pilot import Authorization, RuntimeQuota; print(json.dumps([Authorization.model_json_schema(), RuntimeQuota.model_json_schema()], indent=2))"
+```
+
+With the above prerequisites, the commands are:
+
+```powershell
+$env:HF_HUB_OFFLINE = '1'
+$pilotBundle = 'data/processed/phase10.2-sanitized-pilot-reviewed.json'
+$pilotApproval = 'data/processed/sanitized-authorization/approval.json'
+$pilotRuntime = 'data/processed/sanitized-authorization/runtime-quota.json'
+$env:PYTHONPATH = (Resolve-Path data/processed/phase3-budget-review/tokenizer).Path
+& ./.venv/Scripts/python.exe -m scripts.prepare_sanitized_pilot --output $pilotBundle
+& ./.venv/Scripts/python.exe -m scripts.run_sanitized_pilot preflight --operator '<authorized operator>' --bundle $pilotBundle --approval $pilotApproval
+# Future execution after separate authorization. Preflight also accepts --runtime-quota for an offline check.
+& ./.venv/Scripts/python.exe -m scripts.run_sanitized_pilot execute --operator '<authorized operator>' --bundle $pilotBundle --approval $pilotApproval --runtime-quota $pilotRuntime
+```
+
+The targeted sanitized and historical runner suite passed **45 tests**. The full offline backend suite passed **334 tests with 12 opt-in skips** and one existing telemetry deprecation warning. A fake clock advanced beyond the first minute observation and the operator replaced it while all three signoff files stayed byte-identical. The evidence-required first-pair and conditional simulations completed two and 12 attempts. The bounded diagnostic completed two while preserving unknown daily-token headroom as null. Simulations also covered replenishing and irregular counters, incompatible limits, insufficient and missing headers, missing evidence, expiry of authorization or runtime evidence between pairs and the existing attempt/transport safeguards. Replaying the historical and sanitized captures reproduced their original digests with eight local guards each. Historical stop receipts matched. No executable authorization, live ledger or hosted generation was created.
+
+The approved runner checkpoint scope is exactly five paths. The two new paths are `scripts/run_sanitized_pilot.py` and `apps/api/tests/test_sanitized_pilot_runner.py`. The three modified paths are `docs/PROJECT_STATE.md`, `docs/ENGINEERING_JOURNAL.md` and this report. No payloads, credentials, approval records, evidence files or attempt ledgers are in scope.
+
+The mentor recommends `first_pair_only` with `bounded_free_tier_diagnostic`. The prepared bundle was replayed offline. Only the two initial DD02 requests are in the unsigned review proposal. The developer still needs to verify and bind the real operator, organization, project, key fingerprint and scope receipt before calculating the durable authorization digest. Current quota evidence and genuine live signoffs are separate pending inputs. The proposal and provider evidence remain in ignored local storage.

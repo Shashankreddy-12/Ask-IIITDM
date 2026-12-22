@@ -1,6 +1,6 @@
 # Ask-IIITDM project state
 
-**Snapshot · The mentor approved Phase 10.1 engineering readiness and accepted Claude v2 as an AI-assisted diagnostic. Phase 10.2 public metadata and the sanitized pilot are verified offline. Independent judgments, label approval, hosted validation and final holdout approval are pending.**
+**Snapshot · Phase 10.2 metadata safety is checkpointed at `0a76bad47e1b41b95abf32e06e935328459723d4`. The mentor approved the five-file sanitized runner checkpoint for offline readiness. Independent judgments, source-backed revised label approval, hosted validation and final holdout approval are pending.**
 
 Phase 0A–0C are complete. Phase 1 is frozen at `7ec56ee` and approved for limited development use with **14 of 15 original acceptance criteria passed**. Unrestricted release readiness remains incomplete.
 
@@ -202,7 +202,7 @@ Use the precise source IDs, pages and safe answering actions in the [limitations
 
 ## 9. Immediate next action
 
-Collect independent development label and archived answer judgments. Adjudicate source-backed label proposals before approving a new dataset version. Review the proposed Phase 10.2 quota protocol before any work on an execution path. Dispatch requires a separate, current, plan-bound approval from the mentor and developer. Holdout access and public deployment require separate authorization. All prior pending personal exercises and teach-back remain open. [Reviewer guide](../eval/reports/phase10.1-review-readiness.md#reviewer-guide) · [Proposed quota protocol](../eval/reports/phase10.2-hosted-readiness.md#proposed-alternative-quota-and-authorization-protocol)
+Collect independent development label and archived answer judgments. Adjudicate source-backed label proposals before approving a new dataset version. The mentor recommends a `first_pair_only` bounded Free-tier diagnostic. The offline bundle and unsigned review proposal remain local. Before dispatch, verify the account and key, finalize the plan-bound digest, obtain genuine live signoffs and gather current operator-verified quota evidence. Holdout access and public deployment require separate authorization. All prior pending personal exercises and teach-back remain open. [Reviewer guide](../eval/reports/phase10.1-review-readiness.md#reviewer-guide) · [Execution checklist](../eval/reports/phase10.2-hosted-readiness.md#execution-checklist-and-remaining-developer-actions)
 
 ### Production and experimental boundaries
 

@@ -572,6 +572,12 @@ The mentor approved offline engineering readiness for the public projection and 
 
 Previous exercises and all unanswered interview and teach-back questions remain pending. Record mastery only after developer demonstration.
 
+### Bounded sanitized runner
+
+The developer-authorized metadata checkpoint `0a76bad47e1b41b95abf32e06e935328459723d4` contains exactly 22 files. The mentor accepted the offline runner. The follow-up separates `authorize()` from `check_runtime()` so the operator can refresh minute evidence without regenerating role signoffs or replaying tokenization. Trace `check_headers()` to see why a reset or an increasing counter leaves local daily token accounting unchanged. An explicitly authorized diagnostic can record uncertain headroom for only the first pair. Conditional full mode requires evidenced headroom and valid headers to continue. Fake-clock simulations verify the runner locally. Hosted dispatch, independent human review, source-backed revised label approval and final holdout authorization remain pending. [Authorization contract and checklist](../eval/reports/phase10.2-hosted-readiness.md#bounded-sanitized-runner-and-authorization-record)
+
+The mentor approved the five-file runner checkpoint for offline engineering readiness and recommended the bounded first-pair diagnostic. The developer authorized the local commit. The private draft keeps the proposed two wire hashes, caps and UTC expiry separate from the account, fingerprint, scope receipt and signoffs that are still needed. No executable approval record or real attempt ledger was created. Earlier exercises and teach-back remain pending, including the mock pair and expiry walkthrough.
+
 ## Reusable phase-completion template
 
 Copy this section for each future phase. Keep historical execution facts and personal completion claims separate.
