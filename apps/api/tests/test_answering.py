@@ -132,7 +132,8 @@ def test_shared_service_with_trusted_citations_and_diagnostics():
     hit = retriever.items[0]
     assert (citation.chunk_id, citation.document_hash, citation.source_url, citation.pages, citation.sources) == (
         hit.chunk_id, hit.sha256, hit.document.source_url, hit.pages, hit.sources)
-    assert citation.programme == hit.document.programme and citation.warnings[0] == "scope warning"
+    assert citation.programme == hit.document.programme
+    assert "Consult the official PDF if the exact wording or table layout matters." in citation.warnings
     assert result.generation_attempts == 1
     assert "evidence" not in result.model_dump()
 

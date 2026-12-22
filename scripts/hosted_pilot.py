@@ -14,17 +14,18 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, ValidationErro
 
 from apps.api.app.answering.context import DEFAULT_BUDGET
 from apps.api.app.answering.contracts import ModelAnswer, TokenUsage
-from apps.api.app.answering.generation import Completion, GenerationError, GROQ_MODEL, GROQ_URL, GroqGenerator
+from apps.api.app.answering.generation import Completion, GenerationError, GROQ_MODEL, GROQ_URL
 from scripts.audit_reliable_answer import SavedContexts
 from scripts.documents import ROOT
 from scripts.evaluate import LOCAL_OUTPUT
 from scripts.evaluation.compact_answer import VERSION, GroupedExcerptDraftV1
 from scripts.evaluation.compact_readiness import (
-    COMPARISON, ENGINES, PHASE7C1_SHA256, checked_prior, comparison_case, run_comparison_case,
+    COMPARISON, ENGINES, PHASE7C1_SHA256, capture_historical_comparison, checked_prior, comparison_case,
+    run_comparison_case,
 )
 from scripts.evaluation.context_budget import load_tokenizer
 from scripts.evaluation.hosted_readiness import (
-    ARMS, AUDIT, CaptureRequest, RequestCaptured, measures, verify_historical_receipts, wire,
+    ARMS, AUDIT, RequestCaptured, measures, verify_historical_receipts, wire,
 )
 from scripts.evaluation.reliable_answer import CandidateDraft, CandidateError
 from scripts.evaluation.run import BASELINE, load_config
@@ -143,7 +144,7 @@ def verify_replay(plan, rows):
         fixed = comparison_case(saved, arm, case_id)
         cases[key] = fixed
         try:
-            result = run_comparison_case(fixed, saved.sources, CaptureRequest(), config.generation_settings)
+            result = capture_historical_comparison(fixed, saved.sources, config.generation_settings)
         except RequestCaptured as captured:
             if (key in plan.no_call_guards or wire(captured.body) != wire(rows[key]["payload"])
                     or measures(captured.body, fixed.request.query, encoding) != rows[key]["sizes"]):
@@ -251,9 +252,12 @@ def quota_stop(record, pending, daily_tokens):
     return None
 
 
-def execute(plan, digest, rows, approval_path):
+def execute(plan, digest, rows, approval_path, *, transport: httpx.MockTransport | None = None):
+    """Retain the historical execution checks and ledger for offline simulation only."""
     now = lambda: datetime.now(timezone.utc)
     approval = require_approval(approval_path, plan, digest, now())
+    if not isinstance(transport, httpx.MockTransport):
+        raise ValueError("Historical requests contain internal metadata and are offline-only.")
     sources, settings, cases = verify_replay(plan, rows)
     approval = require_approval(approval_path, plan, digest, now())
     phase = "7c2" if plan.predecessor_audit_sha256 else "7c1"
@@ -272,8 +276,7 @@ def execute(plan, digest, rows, approval_path):
             append_event(ledger, {"kind": "local_no_call", "key": key, "status": row["local_status"],
                                   "decision_code": row["local_decision_code"], "answer": row["local_answer"],
                                   "independent_judgments": empty_judgments()})
-        key = GroqGenerator().check_access()
-        with httpx.Client(transport=httpx.HTTPTransport(retries=0), trust_env=False, follow_redirects=False,
+        with httpx.Client(transport=transport, trust_env=False, follow_redirects=False,
                           timeout=httpx.Timeout(15.0, connect=3.0)) as client:
             for index, call in enumerate(plan.calls):
                 if index:
@@ -286,7 +289,7 @@ def execute(plan, digest, rows, approval_path):
                 start = perf_counter()
                 try:
                     response = client.post(ENDPOINT, content=wire(rows[call.key]["payload"]), headers={
-                        "Authorization": f"Bearer {key}", "Content-Type": "application/json",
+                        "Content-Type": "application/json",
                     })
                 except httpx.HTTPError as error:
                     record = {"kind": "response", "classification": "provider_failure", "error": type(error).__name__,

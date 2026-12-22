@@ -531,6 +531,47 @@ The mentor approved engineering readiness. The checkpoint compared all 40 admitt
 
 Independent submissions and source-backed label adjudication remain pending. Carry forward all earlier personal exercises and unanswered teach-back questions. Phase 10 still includes separately authorized hosted validation and configuration selection. Final holdout access requires independent disposition of the Phase 7A incident, approved labels, a frozen protocol and explicit authorization. Phase 11 covers a secure student beta and usage analytics. Conversational RAG remains deferred.
 
+## Phase 10.2 · Hosted pilot preparation
+
+The existing Phase 7C.2 replay checked all 12 exact payloads across six D/F pairs and eight separate local guards. The three Phase 7C.3 historical receipts matched and the hosted attempt ledger remains absent. Nineteen targeted pilot and grouped-answer tests passed. The public Groq documentation lists the pinned model and strict structured outputs. The relevant account's effective limits and current remaining quota still need confirmation. Dispatch requires fresh plan-specific mentor and developer approval, including a valid UTC expiry. Zero hosted requests were made. Production settings and the holdout boundary remain in place. [Hosted readiness and approval inputs](../eval/reports/phase10.2-hosted-readiness.md)
+
+### Pending personal exercises
+
+- [ ] Trace a Phase 10.1 answer's cited excerpts, any full admitted text, and the reference label in the two worksheets. Explain what each establishes.
+- [ ] Run the offline Phase 7C.2 replay and explain why the eight local guards have no hosted payload.
+- [ ] Inspect the correct Groq organization and project Limits and usage views. Identify which figures are configured ceilings and where authoritative remaining quota can be obtained without a generation request.
+
+### Unanswered interview and teach-back questions
+
+1. How can a citation cover every recorded source span while the model receives additional text?
+2. How do two local prompt estimates, the completion reserve and the quota margin combine to set the dispatch budget?
+3. Which quota windows do Groq's documented response headers represent, and how would you confirm remaining daily tokens before the first call?
+4. What does the matched D/F comparison control, and which comparison is needed to select a production configuration?
+
+Earlier personal exercises and unanswered questions remain pending wherever recorded. Independent semantic review, provisional label approval and final holdout authorization remain open.
+
+### Offline safety and regression audit
+
+Phase 10.2 offline readiness is accepted. Hosted dispatch remains unauthorized. The reported Claude review is provisional AI evaluation and no judgments were imported. In archived DN01, DN06 and DN07, the manifest's raw calendar `verification_notes` passed through `assess_coverage()` into qualifications. DN06 and DN07 also received the note through `resolve_citations()`. Current serialization preserves both paths. Follow `context._scope()` and the diagnostic retrieval route for further exposure. The grouped-excerpt prompt omits the raw note from source scope and can still forward it through qualifications.
+
+All six D payloads include internal registry and source metadata. F/DN03 carries a raw calendar qualification. The local scan identified no personal contact values or secret signatures in the pinned requests. Five focused existing tests passed for DD03, DN03, DS01, DL02 and the grouped validation path. Saved contexts show better evidence availability and bounded contract checks. The DS01 pinned payload has only one part, and correct hosted selections remain unverified. Preserve the planned payloads and separately review public metadata projection and any replacement pilot before authorization. No hosted requests were sent, the receipts matched and the holdout stayed opaque. All earlier exercises and teach-back remain pending. [Safety audit and proposed scope](../eval/reports/phase10.2-hosted-readiness.md#offline-safety-and-regression-audit)
+
+### Public projection and sanitized pilot
+
+Follow `provider_messages()` from the internally admitted context to the allowlisted provider input. `public_qualifications()`, `resolve_citations()` and `public_retrieval()` preserve the frontend response shape for answers and expose vetted academic scope and warnings. The internal estimator still uses the original 6,500-unit budget and 1,024 completion reserve. Guards still see the full registry. Existing retrieval and generation defaults remain in force. Current DN01, DN06 and DN07 projections withhold the raw calendar note while retaining the public term caution.
+
+The Phase 7C.1/C.2 original bytes replay only offline. The new sanitized diagnostic captured all 12 payloads and reproduced eight guards without dispatch. Local planning amounts are 58,010 daily tokens and 5,691 for the largest minute reservation, including margins. The alternative first-pair protocol is documentation awaiting mentor review. It has no hosted entry point. Claude v1 remains a reported provisional diagnostic and v2 is mentor-accepted as AI-assisted. Detailed submissions were unavailable here. Preserve the original labels and unfilled human judgments. [Implementation, preservation and protocol](../eval/reports/phase10.2-hosted-readiness.md)
+
+### Pending projection and quota walkthrough
+
+The mentor approved offline engineering readiness for the public projection and sanitized plan. The developer authorized the exact 22-file local commit. Independent human judgments, source-backed label adjudication, holdout and hosted execution approvals remain pending.
+
+- [ ] Trace a private note from the manifest into the raw guard input and verify the projected provider and HTTP representations with a synthetic fixture.
+- [ ] Explain how the sanitized plan preserves the evidence while changing the request digests and token estimates.
+- [ ] Work through a mock first pair with expired or incomplete quota evidence and explain the stop decision.
+
+Previous exercises and all unanswered interview and teach-back questions remain pending. Record mastery only after developer demonstration.
+
 ## Reusable phase-completion template
 
 Copy this section for each future phase. Keep historical execution facts and personal completion claims separate.

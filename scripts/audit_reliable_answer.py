@@ -12,6 +12,7 @@ from scripts.evaluate import LOCAL_OUTPUT, output_path, save
 from scripts.evaluate_reranking import verified_trace
 from scripts.evaluation.dataset import read_development
 from scripts.evaluation.reliable_answer import FrozenSources, run_candidate
+from scripts.evaluation.review import historical_citations
 from scripts.prepare_semantic_review import CONTEXT_REPLAY, CONTEXT_REPLAY_SHA256
 
 PACKET = LOCAL_OUTPUT / "phase7a-semantic-baseline/review-packet.json"
@@ -62,13 +63,20 @@ class SavedContexts:
         return request, result, {key: Evidence.model_validate(row) for key, row in admitted.items()}
 
 
+def historical_guard_result(result, coverage, admitted):
+    ids = [citation.evidence_id for citation in result.citations]
+    return result.model_copy(update={"qualifications": coverage.qualifications,
+                                     "citations": historical_citations(ids, admitted)}).model_dump(mode="json")
+
+
 def paired_guard_diagnostics(saved):
     dn09 = {}
     for key, condition in saved.dn09["conditions"].items():
         variants = {}
         for mode, trace in condition["guard_traces"].items():
             request, result, admitted = saved.context("P4-DN09", condition=key, mode=mode)
-            baseline = assess_coverage(request, result, admitted).decision
+            coverage = assess_coverage(request, result, admitted)
+            baseline = coverage.decision
             if bool(baseline) != bool(trace["coverage"]["decision"]) or (
                 baseline and baseline.status != trace["coverage"]["decision"]["status"]
             ):
@@ -78,19 +86,22 @@ def paired_guard_diagnostics(saved):
                 raise ValueError(f"DN09 candidate applicability is unresolved in {key}/{mode}.")
             variants[mode] = {
                 "baseline_local_decision": asdict(baseline) if baseline else None,
-                "candidate_local_result": candidate.model_dump(mode="json"), "generation_attempted": False,
+                "candidate_local_result": historical_guard_result(candidate, coverage, admitted),
+                "generation_attempted": False,
                 "admitted_document_ids": [item.document.document_id for item in admitted.values()],
             }
         dn09[key] = variants
     conflict = {}
     for label, condition in (("original_admitted", None), ("both_statements_admitted", "bge_D")):
         request, result, admitted = saved.context("P4-DL02", condition=condition)
-        baseline = assess_coverage(request, result, admitted).decision
+        coverage = assess_coverage(request, result, admitted)
+        baseline = coverage.decision
         candidate = run_candidate(request, result, admitted, saved.sources, NoGeneration())
         if candidate.status != "conflicting_evidence" or len(candidate.claims) != (2 if condition else 0):
             raise ValueError("Conflict rendering does not match the admitted statements.")
         conflict[label] = {"baseline_local_decision": asdict(baseline),
-                           "candidate_local_result": candidate.model_dump(mode="json"), "generation_attempted": False}
+                           "candidate_local_result": historical_guard_result(candidate, coverage, admitted),
+                           "generation_attempted": False}
     return {"phase4_review_packet_sha256": PACKET_SHA256, "phase6_context_sha256": CONTEXT_REPLAY_SHA256,
             "phase7a_dn09_sha256": DN09_SHA256, "dn09": dn09, "dl02": conflict,
             "scope": "Local guard replay only. No semantic judgments or generated responses."}

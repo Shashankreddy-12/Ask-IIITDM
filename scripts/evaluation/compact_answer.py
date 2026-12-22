@@ -10,6 +10,8 @@ from pydantic import Field, ValidationError
 from apps.api.app.answering.contracts import AnswerRequest, GenerationSettings
 from apps.api.app.answering.coverage import assess_coverage
 from apps.api.app.answering.generation import Generator
+from apps.api.app.answering.public_context import public_qualifications
+from apps.api.app.public_metadata import source_metadata
 from apps.api.app.retrieval.service import Evidence, RetrievalResult
 from scripts.evaluation.reliable_answer import (
     CandidateDraft, CandidateError, DraftClaim, FrozenSources, Selection, StrictModel, candidate_guard,
@@ -40,11 +42,6 @@ SOURCE_REPORT = re.compile(
     r"[^?;]{0,40}\b(?:say|state|specify|give|require|list|describe|recommend)\w*\b", re.I,
 )
 SOURCE_VERSION = re.compile(r"\b(?:20\d{2}|historical|version\s+[\w.-]+|r\.\d+(?:\.\d+)?)\b", re.I)
-SOURCE_SCOPE_FIELDS = {
-    "document_id", "title", "document_type", "programme", "department", "curriculum_year",
-    "publication_date", "effective_from", "effective_to", "applicable_batches", "academic_term",
-    "version_label", "metadata_verification_status",
-}
 
 
 class ExcerptPick(StrictModel):
@@ -84,14 +81,14 @@ def grouped_messages(request, questions, excerpts, admitted, qualifications):
         if excerpt.document_id not in sources:
             document = admitted[excerpt.evidence_id].document
             sources[excerpt.document_id] = {
-                "scope": document.model_dump(mode="json", include=SOURCE_SCOPE_FIELDS, exclude_none=True),
+                "scope": source_metadata(document, exclude_none=True),
                 "excerpts": {},
             }
         sources[excerpt.document_id]["excerpts"][excerpt.excerpt_id[1:]] = excerpt.quote
     payload = {"parts": questions, "sources": list(sources.values())}
     if filters := request.filters.model_dump(exclude_none=True):
         payload["scope_filters"] = filters
-    if qualifications:
+    if qualifications := public_qualifications(qualifications):
         payload["qualifications"] = [value.detail for value in qualifications]
     if len(questions) > 1 or request.query not in questions.values():
         payload["question"] = request.query

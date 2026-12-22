@@ -31,11 +31,24 @@ def review_key(row: dict) -> str:
     return row["id"] + ("@oracle" if row["oracle"] else "")
 
 
-def citation_identity(result, admitted) -> dict:
+def historical_citations(ids, admitted):
+    """Rebuild the original citation metadata only for offline archive checks."""
+    citations = resolve_citations(ids, admitted)
+    for citation, key in zip(citations, ids, strict=True):
+        item = admitted[key]
+        note = item.document.verification_notes
+        citation.warnings = list(dict.fromkeys(item.warnings + ([note] if note else [])))
+        citation.limitation_ids = item.limitation_ids
+    return citations
+
+
+def citation_identity(result, admitted, *, historical=False) -> dict:
     ids = [citation.evidence_id for citation in result.citations]
     inline = list(dict.fromkeys(INLINE_ID.findall(result.answer)))
-    valid = (ids == inline and all(key in admitted for key in ids)
-             and result.citations == resolve_citations(ids, admitted))
+    valid = ids == inline and all(key in admitted for key in ids)
+    if valid:
+        resolver = historical_citations if historical else resolve_citations
+        valid = result.citations == resolver(ids, admitted)
     return {"valid": valid, "count": len(ids), "ids": ids}
 
 

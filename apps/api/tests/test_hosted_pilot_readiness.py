@@ -77,7 +77,6 @@ def test_plan_binds_audit_exact_payload_ceiling_and_guards(plan_files):
 def test_approval_failures_stop_before_replay_or_credentials(plan_files, monkeypatch, tmp_path):
     plan, digest, rows = write_plan(plan_files)
     monkeypatch.setattr(pilot, "verify_replay", lambda *_: pytest.fail("replay started without approval"))
-    monkeypatch.setattr(pilot.GroqGenerator, "check_access", lambda *_: pytest.fail("read credentials"))
     with pytest.raises(ValueError, match="separate developer and mentor approval"):
         pilot.execute(plan, digest, rows, None)
     now = datetime.now(timezone.utc)
@@ -93,6 +92,9 @@ def test_approval_failures_stop_before_replay_or_credentials(plan_files, monkeyp
         path.write_bytes(wire(approved | changes))
         with pytest.raises(ValueError, match="does not bind this plan"):
             pilot.execute(plan, digest, rows, path)
+    path.write_bytes(wire(approved))
+    with pytest.raises(ValueError, match="offline-only"):
+        pilot.execute(plan, digest, rows, path)
 
 
 def mocked_response(content, *, prompt=1900, model=pilot.GROQ_MODEL):
@@ -135,9 +137,7 @@ def test_mock_transport_stops_on_first_error_and_never_resends(plan_files, monke
         expires_utc=datetime.now(timezone.utc) + timedelta(hours=1), remaining_daily_requests=100,
         remaining_daily_tokens=200000, available_tokens_per_minute=8000))
     monkeypatch.setattr(pilot, "verify_replay", lambda *_: (None, None, {plan_files.key: None}))
-    monkeypatch.setattr(pilot.GroqGenerator, "check_access", lambda *_: "synthetic-fixture")
     monkeypatch.setattr(pilot, "sleep", lambda *_: pytest.fail("attempted to continue after error"))
-    real_client = httpx.Client
 
     def reply(request):
         events.append(request)
@@ -146,21 +146,15 @@ def test_mock_transport_stops_on_first_error_and_never_resends(plan_files, monke
         assert json.loads(ledger.read_bytes().splitlines()[-1])["kind"] == "request_started"
         return httpx.Response(429, json={"error": "synthetic rate limit"})
 
-    def mock_client(**settings):
-        settings["transport"].close()
-        return real_client(transport=httpx.MockTransport(reply), **{
-            key: value for key, value in settings.items() if key != "transport"
-        })
-
-    monkeypatch.setattr(pilot.httpx, "Client", mock_client)
-    path, stopped = pilot.execute(plan, digest, rows, None)
+    transport = httpx.MockTransport(reply)
+    path, stopped = pilot.execute(plan, digest, rows, None, transport=transport)
     assert stopped == "provider_failure"
     assert [json.loads(line)["kind"] for line in path.read_bytes().splitlines()] == [
         "plan", "local_no_call", "request_started", "response", "finished",
     ]
     assert json.loads(path.read_bytes().splitlines()[-2])["classification"] == "provider_failure"
     with pytest.raises(FileExistsError):
-        pilot.execute(plan, digest, rows, None)
+        pilot.execute(plan, digest, rows, None, transport=transport)
     assert len(events) == 1
 
 

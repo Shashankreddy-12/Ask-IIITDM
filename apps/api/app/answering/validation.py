@@ -5,6 +5,7 @@ import re
 
 from pydantic import ValidationError
 
+from ..public_metadata import limitation_ids, source_warnings
 from ..retrieval.service import Evidence
 from .contracts import Citation, ModelAnswer
 from .generation import Completion, GenerationError
@@ -69,7 +70,6 @@ def resolve_citations(ids: list[str], admitted: dict[str, Evidence]) -> list[Cit
             curriculum_year=doc.curriculum_year, academic_term=doc.academic_term,
             effective_from=doc.effective_from.isoformat() if doc.effective_from else None,
             effective_to=doc.effective_to.isoformat() if doc.effective_to else None,
-            warnings=list(dict.fromkeys([*item.warnings, *([doc.verification_notes] if doc.verification_notes else [])])),
-            limitation_ids=item.limitation_ids,
+            warnings=source_warnings(item), limitation_ids=limitation_ids(item.limitation_ids),
         ))
     return citations

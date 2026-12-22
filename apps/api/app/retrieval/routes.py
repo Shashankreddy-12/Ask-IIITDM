@@ -6,7 +6,8 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from .database import DatabaseUnavailable, NoActiveSnapshot
 from .embeddings import InferenceError, InvalidText, ModelUnavailable
-from .service import RetrievalRequest, RetrievalResult, RetrievalService, retrieval_service
+from .public import PublicRetrievalResult, public_retrieval
+from .service import RetrievalRequest, RetrievalService, retrieval_service
 
 router = APIRouter()
 
@@ -16,9 +17,9 @@ router = APIRouter()
     500: {"description": "Retrieval inference failed"},
 })
 def retrieve(request: RetrievalRequest,
-             service: Annotated[RetrievalService, Depends(retrieval_service)]) -> RetrievalResult:
+             service: Annotated[RetrievalService, Depends(retrieval_service)]) -> PublicRetrievalResult:
     try:
-        return service.retrieve(request)
+        return public_retrieval(service.retrieve(request))
     except InvalidText as exc:
         raise HTTPException(422, str(exc)) from None
     except NoActiveSnapshot:

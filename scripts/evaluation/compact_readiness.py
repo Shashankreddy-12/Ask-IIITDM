@@ -3,9 +3,12 @@
 from argparse import ArgumentParser
 from dataclasses import replace
 from hashlib import sha256
+import json
 from pathlib import Path
 
 from apps.api.app.answering.context import DEFAULT_BUDGET
+from apps.api.app.answering.coverage import assess_coverage
+from apps.api.app.public_metadata import SOURCE_FIELDS
 from scripts.audit_reliable_answer import SavedContexts
 from scripts.evaluate import LOCAL_OUTPUT, output_path, save
 from scripts.evaluate_reranking import verified_trace
@@ -13,7 +16,7 @@ from scripts.evaluation.compact_answer import VERSION, distinct_excerpts, run_co
 from scripts.evaluation.context_budget import load_tokenizer
 from scripts.evaluation.dataset import read_development
 from scripts.evaluation.hosted_readiness import (
-    AUDIT, CaptureRequest, RequestCaptured, completion_probe, fixed_case, measures, run_fixed,
+    AUDIT, CaptureRequest, RequestCaptured, capture_historical_fixed, completion_probe, fixed_case, measures, run_fixed,
     schema_profile, selectable_evidence, verify_historical_receipts, wire,
 )
 from scripts.evaluation.metrics import covered_units
@@ -41,9 +44,34 @@ def run_comparison_case(fixed, sources, generator, settings):
     return run_fixed(fixed, sources, generator, settings)
 
 
+def capture_historical_comparison(fixed, sources, settings):
+    """Reconstitute the historical grouped metadata only after offline capture."""
+    if fixed.engine != VERSION:
+        return capture_historical_fixed(fixed, sources, settings)
+    try:
+        return run_comparison_case(fixed, sources, CaptureRequest(), settings)
+    except RequestCaptured as captured:
+        message = captured.body["messages"][1]
+        user = json.loads(message["content"])
+        docs = {item.document.document_id: item.document for item in fixed.admitted.values()}
+        for group in user["sources"]:
+            group["scope"] = docs[group["scope"]["document_id"]].model_dump(
+                mode="json", include=SOURCE_FIELDS | {"metadata_verification_status"}, exclude_none=True,
+            )
+        question = user.pop("question", None)
+        user.pop("qualifications", None)
+        coverage = assess_coverage(fixed.request, fixed.retrieval, fixed.admitted)
+        if coverage.qualifications:
+            user["qualifications"] = [entry.detail for entry in coverage.qualifications]
+        if question is not None:
+            user["question"] = question
+        message["content"] = json.dumps(user, ensure_ascii=False, separators=(",", ":"))
+        raise
+
+
 def capture(saved, fixed, encoding, settings):
     try:
-        outcome = run_comparison_case(fixed, saved.sources, CaptureRequest(), settings)
+        outcome = capture_historical_comparison(fixed, saved.sources, settings)
     except RequestCaptured as captured:
         body = captured.body
         sizes = measures(body, fixed.request.query, encoding)

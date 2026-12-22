@@ -13,7 +13,9 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from apps.api.app.answering.contracts import AnswerRequest, Citation, GenerationSettings, Qualification
 from apps.api.app.answering.coverage import CLARIFY, CURRENT_UNKNOWN, EMPTY, NSS, assess_coverage
 from apps.api.app.answering.generation import Completion, Generator
+from apps.api.app.answering.public_context import public_qualifications
 from apps.api.app.answering.validation import INLINE_ID, _unique_fields, resolve_citations
+from apps.api.app.public_metadata import public_registry, source_metadata
 from apps.api.app.retrieval.service import Evidence, RetrievalResult, matches_filters
 from scripts.preprocessing.models import Chunk, CleanedPage
 
@@ -302,7 +304,7 @@ def render(status, text, verified, admitted, qualifications, missing, reason, hi
     if missing and verified and questions:
         lines.append("Verified excerpts were unavailable for: " + ", ".join(questions[key] for key in missing))
     return CandidateAnswer(status=status, answer="\n\n".join(lines), claims=verified,
-                           citations=resolve_citations(ids, admitted), qualifications=qualifications,
+                           citations=resolve_citations(ids, admitted), qualifications=public_qualifications(qualifications),
                            missing_parts=missing, decision_code=reason)
 
 
@@ -355,8 +357,8 @@ def run_candidate(request: AnswerRequest, retrieval: RetrievalResult, admitted: 
         return decision
     payload = {
         "question": request.query, "parts": questions, "scope_filters": request.filters.model_dump(exclude_none=True),
-        "coverage_registry": retrieval.limitations,
-        "sources": {key: item.document.model_dump(mode="json") for key, item in admitted.items()},
+        "coverage_registry": public_registry(retrieval.limitations),
+        "sources": {key: source_metadata(item.document) for key, item in admitted.items()},
         "excerpts": [excerpt.model_dump() for excerpt in excerpts.values()],
     }
     completion = generator.generate(

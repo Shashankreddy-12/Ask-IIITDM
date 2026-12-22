@@ -1,0 +1,159 @@
+{
+  "version": "phase10.2-sanitized-df-v1",
+  "status": "offline_only",
+  "historical_plan_sha256": "c592fa150436ee32a248e2e26b4c2094ae92da50c87bf27bb908892ad5fa73d1",
+  "model": "openai/gpt-oss-20b",
+  "generation_settings": {
+    "reasoning_effort": "low",
+    "temperature": 0,
+    "max_completion_tokens": 1024
+  },
+  "max_attempts": 12,
+  "minimum_gap_seconds": 65,
+  "application_budget": 6500,
+  "estimated_prompt_tokens": 39578,
+  "maximum_completion_tokens": 12288,
+  "per_attempt_quota_margin": 512,
+  "local_daily_reservation": 58010,
+  "largest_minute_reservation": 5691,
+  "paired_evidence_sha256": {
+    "P4-DD02": "7d0a72420198a6e00f6e35887f8814528434d0b1994a6e537dbcafb65a28b760",
+    "P4-DS02": "483d2dac57a76bf2681e7d7d1154df9ff3868ea58ed2e227217382e09683b3d7",
+    "P4-DE01": "98e2add8e64360844d894d942aeba2b33903b36d05163871f56504915c316fa2",
+    "P4-DN04": "0d82ef3c83b98cef57d4fd40a55bcaeef6ffe7e2da57c10a1ecd0b0fa3d8fa55",
+    "P4-DS01": "701f9f68125348d50b1b1e098f11ead3680624633225c281077bbf37daed6503",
+    "P4-DN03": "07c97af4a7ab2a21ee75e05cdb5a44ea9c78f41ae3b78220cc46f10324f42218"
+  },
+  "calls": [
+    {
+      "key": "D/P4-DD02",
+      "wire_sha256": "c75e521703fb50714f54fc2e155150482004663de9bd49210312aa01610d4419",
+      "prompt_estimate_messages_schema": 1624,
+      "prompt_estimate_full_wire": 1686,
+      "completion_reserve": 1024,
+      "reserved_total": 2710
+    },
+    {
+      "key": "F/P4-DD02",
+      "wire_sha256": "f3a2c8016223e5eb998857a9561385e51cd4adde9a4552f09b49ba92e302c4f9",
+      "prompt_estimate_messages_schema": 1245,
+      "prompt_estimate_full_wire": 1307,
+      "completion_reserve": 1024,
+      "reserved_total": 2331
+    },
+    {
+      "key": "D/P4-DS02",
+      "wire_sha256": "ecbf3e5dbceb9cdeb3066ec98183977e9c5c507bc5ef5c80e49f6fb065f70ddb",
+      "prompt_estimate_messages_schema": 4093,
+      "prompt_estimate_full_wire": 4155,
+      "completion_reserve": 1024,
+      "reserved_total": 5179
+    },
+    {
+      "key": "F/P4-DS02",
+      "wire_sha256": "d4c74a9a529c35b0091b7370f84454861768c5a55f327e85e268d5a440958a5b",
+      "prompt_estimate_messages_schema": 3407,
+      "prompt_estimate_full_wire": 3469,
+      "completion_reserve": 1024,
+      "reserved_total": 4493
+    },
+    {
+      "key": "D/P4-DE01",
+      "wire_sha256": "18852dbef3ba26f086ce160493a2f8f7a0ee6071cbb3268840a56c4d00431f99",
+      "prompt_estimate_messages_schema": 4040,
+      "prompt_estimate_full_wire": 4102,
+      "completion_reserve": 1024,
+      "reserved_total": 5126
+    },
+    {
+      "key": "F/P4-DE01",
+      "wire_sha256": "eb46b74bbdfe9a43e43f9e16a58ad1b0ce01854ef6148261ea9e65d539250208",
+      "prompt_estimate_messages_schema": 3028,
+      "prompt_estimate_full_wire": 3090,
+      "completion_reserve": 1024,
+      "reserved_total": 4114
+    },
+    {
+      "key": "D/P4-DN04",
+      "wire_sha256": "97e78c646be077617265208115cacdde4990c51fe26f0400c8bad237441901a8",
+      "prompt_estimate_messages_schema": 4011,
+      "prompt_estimate_full_wire": 4073,
+      "completion_reserve": 1024,
+      "reserved_total": 5097
+    },
+    {
+      "key": "F/P4-DN04",
+      "wire_sha256": "37d25c951245b304a835ebcb72fa58998d5a634cb9e68dc1b65f95a95ff8815a",
+      "prompt_estimate_messages_schema": 3149,
+      "prompt_estimate_full_wire": 3211,
+      "completion_reserve": 1024,
+      "reserved_total": 4235
+    },
+    {
+      "key": "D/P4-DS01",
+      "wire_sha256": "53810c5e6c06f90cb08bec35848642909bc1a2566e3dc9b167162b341dc06060",
+      "prompt_estimate_messages_schema": 3909,
+      "prompt_estimate_full_wire": 3971,
+      "completion_reserve": 1024,
+      "reserved_total": 4995
+    },
+    {
+      "key": "F/P4-DS01",
+      "wire_sha256": "d1ef85d3a9d7a3f2ec2be35973fc864e95af59c672fadc0f1d100ddb86eca59c",
+      "prompt_estimate_messages_schema": 3144,
+      "prompt_estimate_full_wire": 3206,
+      "completion_reserve": 1024,
+      "reserved_total": 4230
+    },
+    {
+      "key": "D/P4-DN03",
+      "wire_sha256": "5e3bacde46dd8614c0a1c42d691c97bf7eebf63154a123edd0f786e73c0fd9cd",
+      "prompt_estimate_messages_schema": 3884,
+      "prompt_estimate_full_wire": 3946,
+      "completion_reserve": 1024,
+      "reserved_total": 4970
+    },
+    {
+      "key": "F/P4-DN03",
+      "wire_sha256": "9eb254e31e1ce13b60e99337fe2cb0812c9ce5aec70f4591253b253b618b9c8a",
+      "prompt_estimate_messages_schema": 3300,
+      "prompt_estimate_full_wire": 3362,
+      "completion_reserve": 1024,
+      "reserved_total": 4386
+    }
+  ],
+  "local_guards": {
+    "D/P4-DL01": {
+      "decision_code": "original_coverage_guard",
+      "status": "insufficient_evidence"
+    },
+    "F/P4-DL01": {
+      "decision_code": "coverage_guard",
+      "status": "insufficient_evidence"
+    },
+    "D/P4-DL02": {
+      "decision_code": "original_coverage_guard",
+      "status": "conflicting_evidence"
+    },
+    "F/P4-DL02": {
+      "decision_code": "registry_conflict_with_spans",
+      "status": "conflicting_evidence"
+    },
+    "D/P4-DL03": {
+      "decision_code": "original_coverage_guard",
+      "status": "insufficient_evidence"
+    },
+    "F/P4-DL03": {
+      "decision_code": "coverage_guard",
+      "status": "insufficient_evidence"
+    },
+    "D/P4-DN09": {
+      "decision_code": "original_coverage_guard",
+      "status": "insufficient_evidence"
+    },
+    "F/P4-DN09": {
+      "decision_code": "current_scope_unverified",
+      "status": "insufficient_evidence"
+    }
+  }
+}

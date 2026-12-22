@@ -8,6 +8,7 @@ from .context import DEFAULT_BUDGET, MAX_BUDGET, PROMPT_VERSION, RESPONSE_SCHEMA
 from .contracts import AnswerRequest, AnswerResult, GenerationSettings, TokenUsage
 from .coverage import CLARIFY, CURRENT_UNKNOWN, EMPTY, Decision, assess_coverage
 from .generation import Generator, GroqGenerator
+from .public_context import provider_messages, public_qualifications
 from .validation import resolve_citations, validate_completion
 
 
@@ -48,7 +49,8 @@ class AnswerService:
         if decision is None:
             if trace is not None:
                 trace.stage = "generation"
-            completion = self.generator.generate(context.messages, RESPONSE_SCHEMA, self.settings)
+            messages = provider_messages(request, retrieval.limitations, context.admitted)
+            completion = self.generator.generate(messages, RESPONSE_SCHEMA, self.settings)
             if trace is not None:
                 trace.stage = "response_validation"
                 trace.finish_reason = completion.finish_reason
@@ -74,7 +76,7 @@ class AnswerService:
         return AnswerResult(
             status=decision.status, answer=decision.answer,
             citations=resolve_citations(list(decision.citations), context.admitted),
-            qualifications=coverage.qualifications, snapshot_id=retrieval.snapshot_id,
+            qualifications=public_qualifications(coverage.qualifications), snapshot_id=retrieval.snapshot_id,
             embedding_configuration_id=retrieval.configuration_id, strategy=request.strategy,
             provider=self.generator.provider, model=self.generator.model,
             returned_model=completion.model if completion else None, generation_settings=self.settings,

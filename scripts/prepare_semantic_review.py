@@ -135,7 +135,7 @@ def response_record(case, label, archived, draft_plan, chunks, pages):
     claims, citations = [], []
     if answer is not None:
         resolved = AnswerResult.model_validate(answer)
-        identity = citation_identity(resolved, evidence)
+        identity = citation_identity(resolved, evidence, historical=True)
         if not identity["valid"] or identity != archived["citation_identity"] or resolved.admitted_count != len(admitted):
             raise ValueError(f"Archived resolution mismatch for {case.id}.")
         claims = claims_for(answer, draft_plan)

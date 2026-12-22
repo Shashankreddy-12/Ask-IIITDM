@@ -78,6 +78,7 @@ def schema_profile(schema):
 
 class RequestCaptured(Exception):
     def __init__(self, body):
+        super().__init__("Offline provider request captured.")
         self.body = body
 
 
@@ -115,6 +116,22 @@ def run_fixed(fixed, sources, generator, settings):
     with patch.object(service, "build_context", return_value=context):
         return service.AnswerService(RecordedRetriever(fixed.retrieval), generator, settings=settings).answer(
             fixed.request)
+
+
+def capture_historical_fixed(fixed, sources, settings):
+    """Reproduce the legacy wire format using only an in-memory capture generator."""
+    try:
+        return run_fixed(fixed, sources, CaptureRequest(), settings)
+    except RequestCaptured as captured:
+        messages = captured.body["messages"]
+        if fixed.engine == "extractive":
+            user = json.loads(messages[1]["content"])
+            user["coverage_registry"] = fixed.retrieval.limitations
+            user["sources"] = {key: item.document.model_dump(mode="json") for key, item in fixed.admitted.items()}
+            messages[1]["content"] = json.dumps(user, ensure_ascii=False)
+        else:
+            captured.body["messages"] = build_messages(fixed.request, fixed.retrieval.limitations, fixed.admitted)
+        raise
 
 
 def measures(body, question, encoding):
@@ -239,7 +256,7 @@ def build_audit(saved, encoding, config):
                    "saved_admission_estimate": fixed.recorded["estimated_input_units"],
                    "completion_reserve": config.generation_settings.max_completion_tokens}
             try:
-                result = run_fixed(fixed, saved.sources, CaptureRequest(), config.generation_settings)
+                result = capture_historical_fixed(fixed, saved.sources, config.generation_settings)
             except RequestCaptured as capture:
                 body = capture.body
                 sizes = measures(body, fixed.request.query, encoding)
