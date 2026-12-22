@@ -519,6 +519,18 @@ The mentor approved the final Phase 9 engineering checkpoint for continued devel
 
 Personal exercises and teach-back remain pending developer demonstration.
 
+## Phase 10.1 · Independent development review readiness
+
+The checkout started clean on `main` at the approved Phase 9 checkpoint `f7fd6a77fe94328dbae5334bcbcb71d1f2fbf98d`. The existing Phase 7A packet, Phase 7C.2 index and Phase 4 scorer already bind review records to the original development archive and sources. The new Markdown renderer brings the background and entry fields onto the same page and splits source-label review from answer assessment. It checks the packet digest, development identity, regular and oracle keys, and unsubmitted record status before writing fresh local files. [Renderer](../scripts/phase10_review_worksheets.py) · [Reviewer guide](../eval/reports/phase10.1-review-readiness.md#reviewer-guide)
+
+In `label_worksheet`, follow the required fact IDs through evidence units, alternatives and exact spans. A combined alternative requires each span. In `answer_worksheet`, distinguish the evidence admitted to generation, the subset cited, and the source anchors in the provisional reference. A match to a stored citation ID verifies which passage was returned. The reviewer judges what it supports and whether the programme, cohort and term apply. Use separate correctness, completeness, grounding and handling assessments. Preserve explicit source uncertainty and report unjudged fields over the full cohort. [Reporting rules](../eval/reports/phase10.1-review-readiness.md#judgment-and-reporting-rules)
+
+The worksheet covers all 30 provisional development labels, 30 regular archived responses and two oracle controls, with 39 draft claims and qualifications across the answer cohorts. The official sources, physical pages and cleaned spans come from the existing verified packet. The original Phase 4 archive and empty JSON judgment template remain available for formal review submissions. Prior AI-assisted findings and the DN09 guard diagnostics remain separate. Zero hosted requests were made and the holdout was checked only by its opaque receipt. [Verification](../eval/reports/phase10.1-review-readiness.md#verification-and-remaining-decisions)
+
+The mentor approved engineering readiness. The checkpoint compared all 40 admitted chunk occurrences to the original archive. The 17 citations each contain all recorded source spans. Ten chunks, including five cited ones, additionally have a prefix in the prompt text. The worksheet now shows the exact full admitted text wherever it differs from the displayed source spans. A synthetic case verifies an additional source span and prefixes in both cited and uncited chunks. [Checkpoint](../eval/reports/phase10.1-review-readiness.md#final-engineering-checkpoint)
+
+Independent submissions and source-backed label adjudication remain pending. Carry forward all earlier personal exercises and unanswered teach-back questions. Phase 10 still includes separately authorized hosted validation and configuration selection. Final holdout access requires independent disposition of the Phase 7A incident, approved labels, a frozen protocol and explicit authorization. Phase 11 covers a secure student beta and usage analytics. Conversational RAG remains deferred.
+
 ## Reusable phase-completion template
 
 Copy this section for each future phase. Keep historical execution facts and personal completion claims separate.

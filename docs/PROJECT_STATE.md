@@ -1,6 +1,6 @@
 # Ask-IIITDM project state
 
-**Snapshot · The mentor approved the final Phase 9 engineering checkpoint for continued development. The developer authorized the 21-file local commit. Hosted validation is deferred.**
+**Snapshot · The mentor approved Phase 10.1 engineering readiness. Independent judgments, label approval, hosted validation and final holdout approval are pending.**
 
 Phase 0A–0C are complete. Phase 1 is frozen at `7ec56ee` and approved for limited development use with **14 of 15 original acceptance criteria passed**. Unrestricted release readiness remains incomplete.
 
@@ -43,6 +43,8 @@ The mentor reviewed the execution report and five important frontend files. The 
 Phase 9 adds a separate loopback staging Compose project. It uses built React assets behind Nginx, one FastAPI worker with an offline CPU model and a deterministic fixture, and a PostgreSQL restore in a separate volume. The restore matched the historical inventory and a new vector and provenance content receipt. Staging privileges, limits, logging, failure recovery and latency were verified locally. The approved Phase 8 checkpoint is `75fedb011fb7f6f65d70f6df108386e9a1a7a57a`. [Phase 9 execution report](../eval/reports/phase9-deployment.md)
 
 The mentor review follow-up separates request size, edge throttling, API saturation, backend unavailability and server deadlines in the frontend. Structured provider errors and semantic abstention retain their existing paths. `phase9-review-r1` is the revised web release. API liveness, database readiness and a successful deterministic answer check different parts of the stack. The runbook includes a single-request demo warm-up. [Final verification](../eval/reports/phase9-deployment.md#final-engineering-verification) · [Demo warm-up](staging-deployment.md#readiness-and-demo-warm-up)
+
+The Phase 9 checkpoint is committed at `f7fd6a77fe94328dbae5334bcbcb71d1f2fbf98d`. Phase 10.1 reuses the pinned Phase 7A review packet to prepare separate source-linked worksheets for all 30 provisional development labels and all 30 regular archived answers plus two oracle controls. The forms contain zero independent judgments. Prior AI-assisted findings remain separate. [Reviewer guide and results](../eval/reports/phase10.1-review-readiness.md)
 
 **How to read this document.** *Verified* describes behaviour in source, Git, or local artifact checks. *Reported* describes a recorded execution under its original conditions. *Planned* describes future scope. Unknown applicability, design choices, and evidence gaps are called out explicitly.
 
@@ -122,6 +124,7 @@ The pinned dependency files and baseline record the precise package versions. Ph
 | **7 · Answer reliability and pilot readiness** | Prepare archived semantic review, isolate the holdout and verify offline experimental answer contracts. | The offline checkpoint was approved and committed. Hosted calibration stopped at preflight. [Checkpoint verification](../eval/reports/phase7-checkpoint-verification.md) |
 | **8 · Frontend and local integration** | Deliver a single-turn, citation-first web interface, restore the existing database and verify its frozen inventory. | Final engineering checks passed with zero hosted requests. The developer reported manual verification of mock mode and deterministic local integration. The mentor and developer approved the local checkpoint. [Execution report](../eval/reports/phase8-frontend.md) |
 | **9 · Deployment and operations** | Verify a loopback staging stack with private services, least-privilege retrieval, backup and restore, bounded benchmarks and a web image rollback. | Browser, automated and operational checks passed on the local staging copy with zero hosted generation. Native cold startup exceeded the API answer deadline and recovered before the warm comparison. The mentor approved the checkpoint and the developer authorized the local commit. [Execution report](../eval/reports/phase9-deployment.md) |
+| **10.1 · Independent review readiness** | Prepare development-only label and answer worksheets, with exact cited passages, full admitted evidence and separate reporting for oracle controls. | The mentor approved the engineering readiness checkpoint. Independent human judgments and label adjudication remain pending. [Readiness report](../eval/reports/phase10.1-review-readiness.md) |
 
 Git records `1569622` as `feat: initialize backend and auditable document collection pipeline` and `7ec56ee` as `feat: implement validated document preprocessing and chunking pipeline`. The Phase 1.1 and 1.2 labels refer to documented iterations within the latter commit. [Build log](build-log.md) · [Dataset audit](dataset-audit.md) · [Preprocessing report](preprocessing-report.md)
 
@@ -193,11 +196,12 @@ Use the precise source IDs, pages and safe answering actions in the [limitations
 | 7 checkpoint | Offline engineering approved by the mentor and developer. The developer authorized the 30-file local commit. |
 | 8 | The mentor and developer approved the verified frontend and local integration checkpoint. Phase 8.4 conversational RAG remains optional and deferred. |
 | 9 | Engineering checkpoint approved for the loopback staging deployment, operational checks, deterministic benchmarks, backup and restore, and frontend image rollback. Personal exercises and teach-back are pending. |
-| 10 | Finish independent semantic and source-label review, resolve the holdout incident disposition, preregister final evaluation acceptance criteria and run the sealed holdout only after explicit authorization. Complete documentation and personal preparation. |
+| 10 | Complete independent semantic and source-label review, hosted validation and production configuration selection. Resolve the holdout incident disposition, preregister final evaluation acceptance criteria and run the sealed holdout only after explicit authorization. |
+| 11 | Secure internet-accessible student beta and usage analytics. |
 
 ## 9. Immediate next action
 
-The approved Phase 9 checkpoint covers exactly 21 files. Phase 10 and public deployment require separate authorization. Hosted validation still needs Phase 7C.3 authorization and quota evidence. Independent semantic review and provisional label approval remain pending. [Approved Phase 9 scope](../eval/reports/phase9-deployment.md#review-scope-and-next-gates) · [Phase 9 personal exercises and teach-back](ENGINEERING_JOURNAL.md#pending-phase-9-personal-exercises)
+Collect independent development label and archived answer judgments. Adjudicate source-backed label proposals before approving a new dataset version. Phase 10.2 prepares the existing hosted pilot in parallel with that review. Dispatch still requires separate mentor and developer approval and current quota evidence. Holdout access and public deployment require separate authorization. All prior pending personal exercises and teach-back remain open. [Reviewer guide](../eval/reports/phase10.1-review-readiness.md#reviewer-guide) · [Phase 9 personal exercises and teach-back](ENGINEERING_JOURNAL.md#pending-phase-9-personal-exercises)
 
 ### Production and experimental boundaries
 
