@@ -26,13 +26,14 @@ from scripts.prepare_phase10_3_comparison import CALL_ORDER, CONTROL_ORDER, froz
 PLAN_DIGEST = "56df69ca63a0e2941023cdc79585a7a4d0dec617b47b88d82ac548dcb6b39e65"
 MANIFEST = ROOT / "eval/configs/phase10.3-controlled-comparison.json"
 LEDGER_NAME = f"phase10.3-attempts-{PLAN_DIGEST}.jsonl"
+BOUNDED_POLICY = "phase10.3_bounded_full_free_tier_diagnostic"
 
 
 class Authorization(bounded.Authorization):
     plan_sha256: Literal[PLAN_DIGEST]
     ledger_name: Literal[LEDGER_NAME]
     mode: Literal["conditional_full"]
-    quota_policy: Literal["evidence_required"]
+    quota_policy: Literal["evidence_required", BOUNDED_POLICY]
     max_attempts: Literal[12]
     total_token_reservation: Literal[48495]
     largest_minute_reservation: Literal[5005]
@@ -96,9 +97,21 @@ def authorize(calls, approval, directory, operator, now):
 
 def validate_runtime(calls, approval, runtime, directory, now):
     # The current transport reconciles RPD and aggregate TPM headers. Do not infer independent directional headroom.
-    if runtime.split_token_limits != "absent" or runtime.diagnostic_review_ref or runtime.usage_covered_through_utc:
-        raise ValueError("This full-run binding requires aggregate token limits and the evidence-required profile.")
-    return bounded.check_runtime(approval, runtime, directory, calls, now)
+    if runtime.split_token_limits != "absent" or runtime.usage_covered_through_utc is not None:
+        raise ValueError("This full-run binding requires aggregate token limits and its own evidence profile.")
+    uncertain = approval.quota_policy == BOUNDED_POLICY
+    if uncertain:
+        if (runtime.diagnostic_review_ref is None
+                or runtime.reviewed_utc - runtime.quiet_since_utc < timedelta(minutes=15)):
+            raise ValueError("Bounded full-run diagnostic requires a usage review and at least 15 minutes of confirmed quiet.")
+        bounded.read_receipt(runtime.diagnostic_review_ref, directory)
+    elif runtime.diagnostic_review_ref is not None:
+        raise ValueError("An uncertain usage review cannot substitute for quota evidence under this policy.")
+    return bounded.check_runtime(approval, runtime, directory, calls, now, allow_unknown_balances=uncertain)
+
+
+def runtime_check(approval, runtime, directory, calls, now):
+    return validate_runtime(calls, approval, runtime, directory, now)
 
 
 def replay_inputs(plan, calls):
@@ -251,7 +264,7 @@ def execute(plan, calls, approval, runtime, directory, operator, ledger, evaluat
             yield send
 
     return bounded.execute_bound(calls, plan["local_outcomes"], approval, runtime, directory, ledger,
-                                 evaluator, authorized_transport, now=now, **clock)
+                                 evaluator, authorized_transport, now=now, runtime_check=runtime_check, **clock)
 
 
 def main(argv=None):
@@ -292,7 +305,8 @@ def main(argv=None):
         if args.review_dir is None:
             raise ValueError("Execution requires a fresh private review output directory.")
         destination = output_path(args.review_dir)
-        transport = partial(bounded.bound_transport, calls=calls, runtime=runtime, directory=directory, now=now)
+        transport = partial(bounded.bound_transport, calls=calls, runtime=runtime, directory=directory, now=now,
+                            runtime_check=runtime_check)
         evaluator = partial(evaluate_response, saved, settings, inputs)
         stopped = execute(plan, calls, approval, runtime, directory, args.operator, ledger, evaluator, transport, now=now)
         write_review(destination, ledger, calls, saved, inputs, local)

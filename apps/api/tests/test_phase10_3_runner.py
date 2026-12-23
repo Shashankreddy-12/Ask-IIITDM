@@ -89,6 +89,8 @@ def simulated_response(call, failure=None):
                "x-ratelimit-remaining-tokens": "6000", "x-ratelimit-reset-tokens": "7s"}
     if failure == "headers":
         headers.pop("x-ratelimit-remaining-tokens")
+    if failure == "low_next_quota":
+        headers["x-ratelimit-remaining-tokens"] = "10"
     return httpx.Response(429 if failure == "429" else 200, headers=headers, json={
         "model": "other" if failure == "model" else "openai/gpt-oss-20b",
         "choices": [{"finish_reason": "length" if failure == "finish" else "stop",
@@ -213,3 +215,34 @@ def test_interrupted_attempt_is_never_reported_as_unattempted():
     assert report["terminal"] is None
     assert report["outcomes"][phase.CALL_ORDER[0]]["state"] == "attempted_without_recorded_response"
     assert report["outcomes"][phase.CALL_ORDER[1]]["state"] == "unattempted"
+
+
+@pytest.mark.parametrize("fault,expected_attempts", [(None, 12), ("429", 1), ("low_next_quota", 1)])
+def test_bounded_full_diagnostic_uses_unknown_balances(comparison, authority, tmp_path, fault, expected_attempts):
+    approval, runtime = authority
+    raw = approval.model_dump() | {"quota_policy": phase.BOUNDED_POLICY}
+    digest = phase.bounded.authorization_digest(phase.Authorization.model_validate(raw))
+    for role in ("operator", "mentor", "developer"):
+        ref = raw[role + "_ref"]
+        path = tmp_path / ref["filename"]
+        data = wire(json.loads(path.read_bytes()) | {"authorization_sha256": digest})
+        path.write_bytes(data)
+        ref["sha256"] = sha256(data).hexdigest()
+    approval = phase.Authorization.model_validate(raw)
+    separate_review = receipt(tmp_path, "bounded-review")
+    runtime = phase.bounded.RuntimeQuota.model_validate(runtime.model_dump() | {
+        "authorization_sha256": digest, "bounds": {}, "diagnostic_review_ref": separate_review,
+    })
+    no_review = runtime.model_copy(update={"diagnostic_review_ref": None})
+    with pytest.raises(ValueError, match="usage review"):
+        simulate(comparison, (approval, no_review), tmp_path)
+    too_short = runtime.model_copy(update={"quiet_since_utc": runtime.reviewed_utc - timedelta(minutes=14)})
+    with pytest.raises(ValueError, match="confirmed quiet"):
+        simulate(comparison, (approval, too_short), tmp_path)
+    stop, sent, ledger = simulate(comparison, (approval, runtime), tmp_path, fault)
+    assert len(sent) == expected_attempts
+    assert (stop is None) == (fault is None)
+    start = ledger_events(ledger)[0]
+    assert start["starting_request_lower_bound"] is None and start["starting_token_lower_bound"] is None
+    with pytest.raises(ValidationError):
+        phase.bounded.Authorization.model_validate(raw | {"ledger_name": phase.bounded.LEDGER_NAME})

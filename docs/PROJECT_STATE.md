@@ -1,5 +1,7 @@
 # Ask-IIITDM project state
 
+The Phase 10.3 hosted comparison is terminal with six completed pairs, 12 validated responses and 23,661 observed tokens. The mentor selected Arm F for integration and further validation. The dense default remains in force pending adoption approval. [Terminal results and limitations](../eval/reports/phase10.3-hosted-readiness.md#terminal-run-and-ai-assisted-source-review)
+
 **Snapshot · Phase 10.3 offline comparison prepared for mentor review.** The mentor accepted the terminal Phase 10.2 hosted first pair. The current serving defaults remain in force. Broader hosted validation, independent judgments, source-backed revised label approval and final holdout approval remain pending. [Offline comparison](../eval/reports/phase10.3-offline-preparation.md) · [First-pair results](../eval/reports/phase10.2-hosted-readiness.md#completed-first-pair-hosted-checkpoint)
 
 Phase 0A–0C are complete. Phase 1 is frozen at `7ec56ee` and approved for limited development use with **14 of 15 original acceptance criteria passed**. Unrestricted release readiness remains incomplete.

@@ -621,6 +621,8 @@ The mentor approved the runner engineering checkpoint and the developer authoriz
 
 ## Reusable phase-completion template
 
+Phase 10.3 terminal verification matched the exclusive ledger `896f9f2f3cbba8b2df6b7b4d454309b6595059af834f44f8525c13cd0b1937e8`, all six pairs and the 8,414 A / 15,247 F token totals. The mentor accepted engineering and selected F for integration and further validation. The source comparison, including DS02, is AI-assisted. [Terminal results](../eval/reports/phase10.3-hosted-readiness.md#terminal-run-and-ai-assisted-source-review)
+
 Copy this section for each future phase. Keep historical execution facts and personal completion claims separate.
 
 - **Phase, date, status and commit reference.** ___

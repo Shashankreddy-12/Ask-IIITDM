@@ -234,7 +234,7 @@ def authorize(bundle, approval, directory, operator, now):
     return calls
 
 
-def check_runtime(approval, runtime, directory, calls, now):
+def check_runtime(approval, runtime, directory, calls, now, *, allow_unknown_balances=False):
     if (runtime.authorization_sha256 != authorization_digest(approval) or runtime.operator != approval.operator
             or runtime.scope != approval.scope):
         raise ValueError("Runtime evidence does not match the signed authorization and account.")
@@ -264,7 +264,7 @@ def check_runtime(approval, runtime, directory, calls, now):
                 or runtime.reviewed_utc - runtime.quiet_since_utc < timedelta(minutes=15)):
             raise ValueError("Bounded diagnostic requires reviewed usage coverage and a quiet period covering dashboard lag.")
         references.append(runtime.diagnostic_review_ref)
-    elif runtime.bounds.keys() != required.keys():
+    elif not allow_unknown_balances and runtime.bounds.keys() != required.keys():
         raise ValueError("This authorization requires evidence of headroom for every relevant quota measure.")
     for reference in references:
         read_receipt(reference, directory)
@@ -349,8 +349,8 @@ def execute(bundle, approval, runtime, directory, operator, ledger, evaluator, o
 
 
 def execute_bound(calls, guards, approval, runtime, directory, ledger, evaluator, open_transport, *,
-                  now=lambda: datetime.now(timezone.utc), tick=monotonic, wait=sleep):
-    balances = check_runtime(approval, runtime, directory, calls, now())
+                  now=lambda: datetime.now(timezone.utc), tick=monotonic, wait=sleep, runtime_check=check_runtime):
+    balances = runtime_check(approval, runtime, directory, calls, now())
     requests, tokens = balances.get("daily_requests"), balances.get("daily_tokens")
     if ledger.name != approval.ledger_name:
         raise ValueError("Use the exclusive sanitized pilot ledger for this plan.")
@@ -367,7 +367,7 @@ def execute_bound(calls, guards, approval, runtime, directory, ledger, evaluator
             append_event(stream, {"kind": "local_no_call", "key": key, **guard})
         # Revalidate fresh evidence after exclusive creation and before accessing credentials.
         try:
-            check_runtime(approval, runtime, directory, calls, now())
+            runtime_check(approval, runtime, directory, calls, now())
             send = transport_stack.enter_context(open_transport(approval, stream))
         except (OSError, ValueError, GenerationError, httpx.HTTPError):
             stopped = "pre_transport_failure"
@@ -379,7 +379,7 @@ def execute_bound(calls, guards, approval, runtime, directory, ledger, evaluator
                     check_runway(approval, runtime, before, pending)
                     verify_signoffs(approval, directory)
                     if not attempts:
-                        check_runtime(approval, runtime, directory, calls, before)
+                        runtime_check(approval, runtime, directory, calls, before)
                     if ((tokens is not None and tokens < sum(item.reserve for item in calls[index:]))
                             or (requests is not None and requests < pending)):
                         raise ValueError("Insufficient remaining reservation.")
@@ -474,8 +474,8 @@ def groq_transport(approval, stream, *, bundle, runtime, directory, operator, no
 
 
 @contextmanager
-def bound_transport(approval, stream, *, calls, runtime, directory, now):
-    check_runtime(approval, runtime, directory, calls, now())
+def bound_transport(approval, stream, *, calls, runtime, directory, now, runtime_check=check_runtime):
+    runtime_check(approval, runtime, directory, calls, now())
     ledger = Path(stream.name)
     if stream.closed or ledger.name != approval.ledger_name:
         raise ValueError("Real transport requires the active sanitized ledger.")
