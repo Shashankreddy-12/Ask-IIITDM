@@ -1,7 +1,7 @@
 """Run only the pinned sanitized pilot with separate evidence-backed authorization."""
 
 from argparse import ArgumentParser
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from functools import partial
@@ -344,24 +344,34 @@ def usage_stop(record, call):
 def execute(bundle, approval, runtime, directory, operator, ledger, evaluator, open_transport, *,
             now=lambda: datetime.now(timezone.utc), tick=monotonic, wait=sleep):
     calls = authorize(bundle, approval, directory, operator, now())
+    return execute_bound(calls, bundle["plan"]["local_guards"], approval, runtime, directory, ledger,
+                         evaluator, open_transport, now=now, tick=tick, wait=wait)
+
+
+def execute_bound(calls, guards, approval, runtime, directory, ledger, evaluator, open_transport, *,
+                  now=lambda: datetime.now(timezone.utc), tick=monotonic, wait=sleep):
     balances = check_runtime(approval, runtime, directory, calls, now())
     requests, tokens = balances.get("daily_requests"), balances.get("daily_tokens")
-    if ledger.name != LEDGER_NAME:
+    if ledger.name != approval.ledger_name:
         raise ValueError("Use the exclusive sanitized pilot ledger for this plan.")
     attempts = validated = 0
     stopped = None
-    with ledger.open("xb") as stream:
-        append_event(stream, {"kind": "plan", "plan_sha256": PLAN_DIGEST, "mode": approval.mode,
+    with ledger.open("xb") as stream, ExitStack() as transport_stack:
+        append_event(stream, {"kind": "plan", "plan_sha256": approval.plan_sha256, "mode": approval.mode,
                               "quota_policy": approval.quota_policy,
                               "runtime_quota_sha256": sha256(wire(runtime.model_dump(mode="json"))).hexdigest(),
                               "authorized_token_reservation": approval.total_token_reservation,
                               "authorized_attempts": len(calls), "starting_token_lower_bound": tokens,
                               "starting_request_lower_bound": requests})
-        for key, guard in bundle["plan"]["local_guards"].items():
+        for key, guard in guards.items():
             append_event(stream, {"kind": "local_no_call", "key": key, **guard})
         # Revalidate fresh evidence after exclusive creation and before accessing credentials.
-        check_runtime(approval, runtime, directory, calls, now())
-        with open_transport(approval, stream) as send:
+        try:
+            check_runtime(approval, runtime, directory, calls, now())
+            send = transport_stack.enter_context(open_transport(approval, stream))
+        except (OSError, ValueError, GenerationError, httpx.HTTPError):
+            stopped = "pre_transport_failure"
+        else:
             for index, call in enumerate(calls):
                 pending = len(calls) - index
                 try:
@@ -459,16 +469,22 @@ def replay_evaluator():
 @contextmanager
 def groq_transport(approval, stream, *, bundle, runtime, directory, operator, now=lambda: datetime.now(timezone.utc)):
     calls = authorize(bundle, approval, directory, operator, now())
+    with bound_transport(approval, stream, calls=calls, runtime=runtime, directory=directory, now=now) as send:
+        yield send
+
+
+@contextmanager
+def bound_transport(approval, stream, *, calls, runtime, directory, now):
     check_runtime(approval, runtime, directory, calls, now())
     ledger = Path(stream.name)
-    if stream.closed or ledger.name != LEDGER_NAME:
+    if stream.closed or ledger.name != approval.ledger_name:
         raise ValueError("Real transport requires the active sanitized ledger.")
 
     def read_ledger():
         return [json.loads(line) for line in ledger.read_bytes().splitlines()]
 
     entries = read_ledger()
-    if (len(entries) != 9 or entries[0].get("plan_sha256") != PLAN_DIGEST or entries[0].get("mode") != approval.mode
+    if (len(entries) != 9 or entries[0].get("plan_sha256") != approval.plan_sha256 or entries[0].get("mode") != approval.mode
             or any(entry["kind"] != "local_no_call" for entry in entries[1:])):
         raise ValueError("Real transport requires a fresh ledger with eight local guard records.")
     key = GroqGenerator().check_access()

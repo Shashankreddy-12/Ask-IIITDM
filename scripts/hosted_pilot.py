@@ -173,7 +173,7 @@ def empty_judgments():
                           "claims", "addressed_fact_ids", "reviewer", "notes"))
 
 
-def response_record(response, elapsed_ms, row, fixed, sources, settings):
+def response_record(response, elapsed_ms, row, fixed, sources, settings, *, replay=None):
     record = {"kind": "response", "latency_ms": elapsed_ms, "http_status": response.status_code,
               "provider_request_id": response.headers.get("x-request-id"),
               "provider_response": response.text, "independent_judgments": empty_judgments()}
@@ -213,7 +213,9 @@ def response_record(response, elapsed_ms, row, fixed, sources, settings):
         record |= {"schema_compliance": False, "classification": "validation_failure", "error": "response_schema"}
     else:
         try:
-            answer = run_comparison_case(fixed, sources, ReplayCompletion(result), settings)
+            generator = ReplayCompletion(result)
+            answer = (run_comparison_case(fixed, sources, generator, settings) if replay is None
+                      else replay(generator))
         except (CandidateError, GenerationError) as error:
             record |= {"classification": "validation_failure", "error": error.code}
         else:

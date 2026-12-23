@@ -60,7 +60,7 @@ Ask-IIITDM is a citation-first retrieval-augmented generation (RAG) project for 
 - **Mandatory product scope.** Repeatable collection and ingestion, structure-aware chunking, vector and PostgreSQL full-text retrieval, rank fusion, reranking, version-aware answers, citations, abstention, custom evaluation, and reproducible deployment with operational controls.
 - **Optional product scope.** Multilingual answers, feedback, source-change notifications, richer evidence previews, and tool calling. The specification treats OCR as corpus-dependent. Targeted OCR is implemented because this corpus includes scans. The roadmap schedules a frontend, with richer UI features optional.
 - **Timeline and constraints.** Phase 0 setup and collection were checkpointed on 2026-12-11. Phase 1 was frozen and checkpointed on 2026-12-13. Later phases follow the roadmap below. The repository records no committed delivery dates for them. [Product specification](project-spec.md)
-- **Developer learning workflow.** Trace the shared service from entry point to dependencies, reproduce the relevant checks, then try a small independent change and explain its trade-offs in teach-back. Record attempted work, demonstrated behaviour and review corrections before requesting checkpoint approval. [Engineering journal](ENGINEERING_JOURNAL.md)
+- **Engineering checkpoints.** Review reproducible evidence, verification results and outstanding approvals. Future checkpoints omit routine personal exercises and teach-back. [Engineering journal](ENGINEERING_JOURNAL.md)
 
 ## 2. Current architecture
 
@@ -207,7 +207,7 @@ Use the precise source IDs, pages and safe answering actions in the [limitations
 
 ## 9. Immediate next action
 
-Review the exact Phase 10.3 offline plan with the mentor. The 12-attempt schedule reserves 48,495 local tokens with a largest minute reservation of 5,005. The DD02 ledger remains terminal at the Phase 10.2 checkpoint `b8ea1446e25facdc674694ec9fe51d75d9e31f69`. Phase 10.3 dispatch needs separate approval and evidenced quota. Collect source adjudications and independent judgments before formal scoring. Holdout access and public deployment require separate authorization. All prior pending personal exercises and teach-back remain open. [Reviewer guide](../eval/reports/phase10.1-review-readiness.md#reviewer-guide) · [Verified plan and handoff](../eval/reports/phase10.3-offline-preparation.md)
+The mentor approved the Phase 10.3 runner engineering checkpoint and the developer authorized its seven paths. The private unsigned draft binds the exact 12-attempt plan. Execution requires genuine signoffs, a verified quiet window and evidenced quota for the 48,495-token reservation and 5,005-token largest minute reservation. The DD02 ledger remains terminal. Collect source adjudications and independent judgments before formal scoring. Holdout access and public deployment require separate authorization. [Authorization and operator checklist](../eval/reports/phase10.3-hosted-readiness.md#proposed-live-authorization-and-checklist)
 
 ### Production and experimental boundaries
 
@@ -220,7 +220,7 @@ The same 30 development cases include 25 evidence-bearing cases and 30 expected 
 - **Broader hosted validation is pending.** The original Phase 7 plan and preflight stop remain offline history. Phase 10.2 supplied measurements for the single authorized DD02 pair. A new comparison requires fresh quota evidence and approval. [First-pair checkpoint](../eval/reports/phase10.2-hosted-readiness.md#completed-first-pair-hosted-checkpoint)
 - **Production adoption needs evidence.** Establish schema acceptance, calibrated provider usage including reasoning, and independent paired correctness, completeness, relevance, claim support and citation judgments. Require scope and abstention safety, end-to-end timing and an approved rollback path. Review DN03 term selection and the one-space anchor gap, DS02 named-source rendering, DN09 unseen applicability, reranker truncation, quarantined content and policy uncertainty.
 - **Final holdout evaluation is gated.** Three legacy tests parsed actual holdout labels during the first Phase 7A test run. Subsequent development workflows use opaque receipt verification and synthetic parser tests. Preserve the incident, independently review its implications, approve provisional labels, freeze the evaluation protocol and authorize final access explicitly. No holdout retrieval or semantic run is recorded. [Incident and remediation](../eval/reports/phase7b.1-holdout-isolation.md) · [Independent review workflow](../eval/datasets/v1/review.md)
-- **Ownership is still open.** The 30 regular and two oracle semantic reviews are unsubmitted, all 50 labels remain provisional, and independent exercises and teach-back are unverified. The AI-assisted findings remain separate.
+- **Independent evaluation remains open.** The 30 regular and two oracle semantic reviews are unsubmitted. All 50 labels remain provisional. The AI-assisted findings remain separate.
 
 ### Fresh-session offline entry points
 
@@ -252,4 +252,4 @@ Compare one cross-encoder with the original ranking on each pinned dense-only an
 1. After a phase, record the date, scope, Git reference, and current readiness. Separate what changed from proposed work.
 2. Link measured results to an execution record. Add environment and input/configuration hashes where they affect reproducibility. Keep old measurements dated as baselines rather than editing their original scope.
 3. Update limitations only with updated evidence. Preserve a short rationale for any lifted gate, design change or remaining uncertainty. Keep the tracked baseline and source registry aligned if the corpus is deliberately refreshed.
-4. Add a journal entry using its phase template. Label clearly who decided, what was measured, and what is hypothetical. Leave personal exercises and teach-back unchecked until the developer reports completing them.
+4. Add a journal entry using its phase template. Label clearly who decided, what was measured, and what is hypothetical. Preserve prior learning entries as historical records.

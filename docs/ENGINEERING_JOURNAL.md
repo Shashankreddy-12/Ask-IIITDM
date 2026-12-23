@@ -609,6 +609,16 @@ Unanswered teach-back questions
 3. Which comparison measures count missing or unjudged outcomes, and which require joint valid responses?
 4. Why are local reservations, provider usage and fresh quota evidence three different quantities?
 
+### Phase 10.3 hosted binding preparation
+
+The mentor approved the offline engineering checkpoint and the developer authorized `d222f4d785229116aa6e42933da46cdda108736c` in exactly six paths. The uncommitted follow-up reuses the Phase 10.2 execution loop, exclusive ledger, runtime evidence checks and byte-bound transport for the exact Phase 10.3 plan. It requires a full-run authorization, validates A and F response contracts, and preserves failed and unattempted results for a masked review packet. There were zero hosted requests and no live approval record. The DD02 ledger and authorization remain terminal. [Verification and operator handoff](../eval/reports/phase10.3-hosted-readiness.md)
+
+F's 27,791-token reservation exceeds A's 20,704-token reservation for this complete-pipeline comparison. Review actual consumption alongside answer quality and calculate cost per successfully grounded answer after independent judgments and evidence of actual cost. Preserve DN03's literal coverage and record the space discrepancy separately. Dataset approval, independent review, hosted execution, production adoption and holdout access remain gated.
+
+The developer removed personal exercises and teach-back from future routine phase deliverables and progression gates. Historical entries retain their recorded status.
+
+The mentor approved the runner engineering checkpoint and the developer authorized the exact seven paths. Reverification matched the 12 wire receipts, eight local outcomes, 34 frozen and 50 historical receipts, Phase 10.2 terminal records and opaque holdout digest. All 67 focused tests passed. The private unsigned draft reuses the prior account-scope receipt and matches the configured key locally. It supplies no live signoffs or fresh quota claims. [Checkpoint and live prerequisites](../eval/reports/phase10.3-hosted-readiness.md)
+
 ## Reusable phase-completion template
 
 Copy this section for each future phase. Keep historical execution facts and personal completion claims separate.
@@ -619,7 +629,4 @@ Copy this section for each future phase. Keep historical execution facts and per
 - **Important source functions.** Path, symbol, input/output, decision points, and failure cases. ___
 - **Key decisions.** Decision, problem, rationale, alternatives, trade-offs, evidence, and origin. Label hypothetical comparisons and unresolved decisions. ___
 - **Debugging history.** Symptom, root cause, diagnosis, fix, verification, and remaining risk. ___
-- **Concepts and interview questions.** Short revision notes and answers tied to real code. ___
-- **Personal exercises.** 1–3 independent tasks. Leave them unchecked. ___
-- **Teach-back and reflections.** Purpose, flow, alternatives, code, failure and small modification. Record personal mastery only on developer confirmation. ___
 - **Open issues and next scope.** ___
