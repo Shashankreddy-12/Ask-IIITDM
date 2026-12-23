@@ -264,7 +264,7 @@ def test_advanced_answer_service_rejects_unknown_excerpt_id():
     assert exc.value.http_status == 502
 
 
-def test_advanced_answer_service_preserves_partial_coverage_within_4_status_contract():
+def test_advanced_answer_service_returns_answered_for_named_source_fact():
     doc = _doc(doc_id="faq-2025", title="FAQ 2025", doc_type="faq", term=None)
     item = _evidence(1, "c" * 64, "NPTEL credit cap is 9 credits.", doc=doc)
     retriever = _StubRetriever(_retrieval([item]))

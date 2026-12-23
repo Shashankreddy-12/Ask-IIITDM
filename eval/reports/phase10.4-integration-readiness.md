@@ -50,7 +50,29 @@
 - Dependency integrity: `pip check` → `No broken requirements found.`
 - Frontend (`apps/web`): `tsc --noEmit` passed, **49/49 Vitest tests passed**, `vite build` succeeded (`238.83 kB` JS / `75.09 kB` gzip).
 
-## 4. Remaining Open Gates
-- Independent human review of Phase 4 and Phase 10.3 responses, provisional label approval, holdout incident disposition, production default switch, and Phase 11 public deployment remain open gates.
-- Note for Phase 11 hosting: no-reranker peak RSS is `632.7 MiB`, so select infrastructure with ≥1 GiB RAM (or reduce memory footprint before deploying to a 512 MiB tier).
-- Bounded 5-request Groq Free verification (`P4-DD03`, `P4-DS01`, `P4-DS02`, `P4-DN03`, `P4-DE01`, max 23,000 reserved tokens, 65 s gap, zero retries) executes **after** the local Phase 10.4 commit.
+## 4. Hosted Verification Results (Option B, `attempts-r2.jsonl`)
+
+- **First attempt ledger (preserved, untouched):** `data/processed/phase10.4-hosted/attempts.jsonl` (SHA-256 `ffd78d969a17c8d1d70e7f9b8f41459a9c3def497431c4bf0e0a7bcefe3a33ef`) records **1 spent `P4-DD03` call** against `a89143f9a712b3b191d05d3f3c25a2a08a7229c4`. Groq returned HTTP 200 (`openai/gpt-oss-20b`, `reasoning_tokens=40`, ~824 ms), and the response was **lost** before validation because the initial scratch runner passed positional arguments to `Completion(...)` in the wrong order.
+- **Runner moved into repository:** [run_phase10_4_hosted.py](../../scripts/run_phase10_4_hosted.py) uses the committed `AdvancedAnswerService` and `GroqGenerator` directly (never constructing `Completion`), wraps `client_factory` to persist raw provider responses before any validation, wraps `generate()` only to record its return value, enforces an exclusive ledger (`attempts-r2.jsonl`), and requires explicit `--allow-guarded-no-retry` while `GroqGenerator` hardcodes `MAX_ATTEMPTS = 2` (leaving `apps/api/app/` untouched at `a89143f`).
+- **Pre-dispatch fake-SDK tests:** [test_phase10_4_hosted_runner.py](../../apps/api/tests/test_phase10_4_hosted_runner.py) passed **5/5** (`8.13 s`): full 5-case dry-run, `MAX_ATTEMPTS=2` default refusal, and single-call stop-on-failure ledger records for HTTP 429 (`Retry-After: 0.5`), timeout (`APITimeoutError`), and HTTP 503.
+- **Option B terminal run (against `a89143f9a712b3b191d05d3f3c25a2a08a7229c4`):**
+  - Exclusive ledger: `data/processed/phase10.4-hosted/attempts-r2.jsonl` (SHA-256 `29e9ffacf6edc88b12f452f522279e3217b5650afc894ad72d7297b6cb8072c4`).
+  - Completed: **5/5**, `generation_attempts=1` on every case, `stopped_reason: null`, 65 s gap between calls, zero retries.
+  - Tokens: reserved **20,806** (limit 23,000) | prompt **12,528** | completion **463** (reasoning **257**) | **total 12,991**.
+  - Results bundle: `data/processed/phase10.4-hosted/results-r2.json`.
+
+| Case | Status | Tokens (p / c / r / total) | Observed outcome (AI-assisted, dev cohort) | Cited chunk & spans |
+| --- | --- | --- | --- | --- |
+| `P4-DD03` | `answered` | `1625 / 58 / 19 / 1683` | Includes ordinary `85%` rule, `15%` personal waiver, `10%` conditional leave, and `75%` floor together. | `S1` · `attendance-jan-may-2026` · `p1 seg0 [0:1882)`, `p2 seg0 [0:54)` |
+| `P4-DS01` | `answered` | `2533 / 96 / 57 / 2629` | Directly answers both MoU partner-institution and NPTEL credit-transfer pathways in one sentence. Omits nothing asked by the question (omits unasked in-house contrast before `"Whereas"` and separate 9-credit NPTEL cap on pp. 3–4). | `S3` · `faq-2025` · `p2 seg9–12`, `p3 seg0–4` |
+| `P4-DS02` | `answered` | `2769 / 86 / 47 / 2855` | One exact sentence on registering for at least one more semester; zero tangential 157-credit `S4` excerpts. | `S1` · `faq-2025` · `p1 seg7–8`, `p2 seg0–3` |
+| `P4-DN03` | `answered` | `2512 / 156 / 106 / 2668` | One contiguous merged quote from the Jul–Nov 2026 circular (prior approval, Form E7 to OOE, portal upload before OD). | `S2` · `attendance-jul-nov-2026` · `p1 seg0 [0:1882)` |
+| `P4-DE01` | `answered` | `3089 / 67 / 28 / 3156` | Exact `25CS3001 \| Compiler Design` from the `bt-cse-2025` syllabus header (`S1`, pp. 30–31) rather than the p. 3 curriculum row. | `S1` · `bt-cse-2025` · `p30 seg2`, `p31 seg0–2` |
+
+### Important Limitations and Open Gates
+- **Development cases, not unseen evaluation:** All 5 hosted checks are drawn from the same 30-case development cohort used during engineering. They do not substitute for unseen evaluation or independent human review.
+- **Chunk-level citations:** Returned citation `sources` span the entire admitted chunk (e.g., `S3` in `P4-DS01` lists nine segments across pp. 2–3), not the narrower selected excerpt span.
+- **Raw table-row rendering:** Table excerpts render with pipe delimiters verbatim (e.g., `P4-DE01`: `“Course Code | 25CS3001 | Course Title | Compiler Design | | |” [S1]`).
+- **Single-part completeness limitation:** `AdvancedAnswerService.answer()` assigns every query to a single part (`questions = {"P1": request.query}`), so multi-part questions cannot track per-subquestion completeness independently at the schema level.
+- **Open gates:** Independent human review of Phase 4, Phase 10.3, and Phase 10.4 responses, provisional approval of all 50 labels, Phase 7A holdout incident disposition, production default switch (`baseline` remains default), and Phase 11 public deployment remain open gates.
+- **Phase 11 hosting note:** No-reranker peak RSS is `632.7 MiB`, so select infrastructure with ≥1 GiB RAM (or reduce memory footprint before deploying to a 512 MiB tier).
