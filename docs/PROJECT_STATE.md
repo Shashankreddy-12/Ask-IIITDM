@@ -1,6 +1,6 @@
 # Ask-IIITDM project state
 
-**Snapshot · The mentor accepted the terminal Phase 10.2 hosted first pair.** The current serving defaults remain in force. Independent judgments, source-backed revised label approval, broader hosted validation and final holdout approval are pending. [First-pair results](../eval/reports/phase10.2-hosted-readiness.md#completed-first-pair-hosted-checkpoint)
+**Snapshot · Phase 10.3 offline comparison prepared for mentor review.** The mentor accepted the terminal Phase 10.2 hosted first pair. The current serving defaults remain in force. Broader hosted validation, independent judgments, source-backed revised label approval and final holdout approval remain pending. [Offline comparison](../eval/reports/phase10.3-offline-preparation.md) · [First-pair results](../eval/reports/phase10.2-hosted-readiness.md#completed-first-pair-hosted-checkpoint)
 
 Phase 0A–0C are complete. Phase 1 is frozen at `7ec56ee` and approved for limited development use with **14 of 15 original acceptance criteria passed**. Unrestricted release readiness remains incomplete.
 
@@ -130,7 +130,7 @@ The pinned dependency files and baseline record the precise package versions. Ph
 | **9 · Deployment and operations** | Verify a loopback staging stack with private services, least-privilege retrieval, backup and restore, bounded benchmarks and a web image rollback. | Browser, automated and operational checks passed on the local staging copy with zero hosted generation. Native cold startup exceeded the API answer deadline and recovered before the warm comparison. The mentor approved the checkpoint and the developer authorized the local commit. [Execution report](../eval/reports/phase9-deployment.md) |
 | **10.1 · Independent review readiness** | Prepare development-only label and answer worksheets, with exact cited passages, full admitted evidence and separate reporting for oracle controls. | The mentor approved the engineering readiness checkpoint. Independent human judgments and label adjudication remain pending. [Readiness report](../eval/reports/phase10.1-review-readiness.md) |
 | **10.2 · Public metadata and sanitized hosted diagnostic** | Project safe metadata at prompt and HTTP boundaries. Validate the bounded D/F runner and complete the authorized first pair. | Metadata and runner checkpoints committed. Mentor accepted one technically validated hosted pair. Its ledger is terminal. Ten other payloads remain undispatched. [Phase 10.2 report](../eval/reports/phase10.2-hosted-readiness.md) |
-| **10.3 · Proposed controlled development comparison** | Compare current serving against the strongest existing advanced candidate with source adjudication and independent review. | Mentor conditionally approved offline preparation. Dispatch and production changes require separate approval. [Phase 10.3 proposal](../eval/reports/phase10.3-controlled-comparison-proposal.md) |
+| **10.3 · Controlled development comparison** | Compare the current A serving pipeline with the existing F candidate. | Twelve exact provider-bound wire bodies and eight local outcomes verified offline over ten development cases. Adjudication and paired review forms are ready. Dispatch and production changes require separate approval. [Offline results and gates](../eval/reports/phase10.3-offline-preparation.md) |
 
 Git records `1569622` as `feat: initialize backend and auditable document collection pipeline` and `7ec56ee` as `feat: implement validated document preprocessing and chunking pipeline`. The Phase 1.1 and 1.2 labels refer to documented iterations within the latter commit. [Build log](build-log.md) · [Dataset audit](dataset-audit.md) · [Preprocessing report](preprocessing-report.md)
 
@@ -207,7 +207,7 @@ Use the precise source IDs, pages and safe answering actions in the [limitations
 
 ## 9. Immediate next action
 
-Collect independent development label and answer judgments. Review the proposed Phase 10.3 cohort, gates and budget with the mentor. The first-pair ledger stays terminal. Any later controlled comparison needs a new exact plan and separately approved dispatch. Holdout access and public deployment require separate authorization. All prior pending personal exercises and teach-back remain open. [Reviewer guide](../eval/reports/phase10.1-review-readiness.md#reviewer-guide) · [Controlled comparison proposal](../eval/reports/phase10.3-controlled-comparison-proposal.md)
+Review the exact Phase 10.3 offline plan with the mentor. The 12-attempt schedule reserves 48,495 local tokens with a largest minute reservation of 5,005. The DD02 ledger remains terminal at the Phase 10.2 checkpoint `b8ea1446e25facdc674694ec9fe51d75d9e31f69`. Phase 10.3 dispatch needs separate approval and evidenced quota. Collect source adjudications and independent judgments before formal scoring. Holdout access and public deployment require separate authorization. All prior pending personal exercises and teach-back remain open. [Reviewer guide](../eval/reports/phase10.1-review-readiness.md#reviewer-guide) · [Verified plan and handoff](../eval/reports/phase10.3-offline-preparation.md)
 
 ### Production and experimental boundaries
 

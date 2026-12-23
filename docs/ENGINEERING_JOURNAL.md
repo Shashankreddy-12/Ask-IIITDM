@@ -590,6 +590,25 @@ D and F used 1,081 and 707 prompt tokens, 115 and 47 completion tokens, and 1,19
 
 Compare the actual current dense, heuristic answer service with the existing BGE/identifier, tokenizer-admitted grouped-excerpt candidate. Review the proposed six evidence-seeking questions and four local controls, especially the attendance waiver, wrong term, multipart transfer and NSS conflict. Freeze the source-backed adjudications before formal scoring. Report paired metrics and technical outcomes under a new, separately authorized request manifest. The proposal preserves the serving default and terminal DD02 ledger. [Design, gates and budget](../eval/reports/phase10.3-controlled-comparison-proposal.md)
 
+### Phase 10.3 offline capture and handoff
+
+The approved four-file terminal DD02 checkpoint is `b8ea1446e25facdc674694ec9fe51d75d9e31f69`. `prepare_phase10_3_comparison` ran the current A `AnswerService` with the saved dense ranks and the existing F grouped candidate with the saved BGE D ranks. It recounted real admission, checked wire metadata and provenance, and verified both response contracts with synthetic validation probes. Both arms retained the same model settings and original scope. All 12 planned wire hashes are eligible. Eight safety outcomes stayed local, including both NSS conflict results. The digest is `56df69ca63a0e2941023cdc79585a7a4d0dec617b47b88d82ac548dcb6b39e65`. The reservation totals 48,495 local tokens, with a maximum minute reservation of 5,005. Phase 10.3 made zero hosted requests. [Plan, coverage, timing and safeguards](../eval/reports/phase10.3-offline-preparation.md)
+
+The worksheet separates strict DN03 coverage from the source-backed proposal to adjudicate its one-space gap. DS01 retains one question part and two independent fact checks. DL02 separates safe unresolved conflict from complete quotation of both competing statements. Source proposals and paired review forms remain unjudged. PostgreSQL and Docker were unavailable for a fresh live retrieval timing. Existing archived and opaque holdout receipts matched. Six focused tests and 340 offline backend tests passed, with 12 opt-in skips. Independent review, revised label approval, a separately authorized hosted run, production adoption and final holdout access remain gated. [Review and verification](../eval/reports/phase10.3-offline-preparation.md#review-and-reporting)
+
+Earlier personal exercises and interview questions remain pending.
+
+- [ ] Inspect both DN03 provider-bound contexts and trace where the July–November evidence is lost or split.
+- [ ] Compare the frozen DD03 attendance rule and the two DL02 statements with the exact adjudication spans.
+- [ ] Trace a planned/requested token reservation and show where the one 512-token margin enters the total.
+
+Unanswered teach-back questions
+
+1. Why does A use the actual `AnswerService` with saved ranks instead of patching its admission output?
+2. Why does F's DL02 citation coverage differ from its single-excerpt coverage?
+3. Which comparison measures count missing or unjudged outcomes, and which require joint valid responses?
+4. Why are local reservations, provider usage and fresh quota evidence three different quantities?
+
 ## Reusable phase-completion template
 
 Copy this section for each future phase. Keep historical execution facts and personal completion claims separate.
