@@ -89,4 +89,11 @@ class AnswerService:
 
 
 def answer_service() -> AnswerService:
+    from ..core.config import PipelineSettings
+
+    settings = PipelineSettings()
+    if settings.pipeline_mode == "advanced":
+        from .advanced import build_advanced_answer_service
+
+        return build_advanced_answer_service(settings)  # type: ignore[return-value]
     return AnswerService(retrieval_service(), GroqGenerator())
