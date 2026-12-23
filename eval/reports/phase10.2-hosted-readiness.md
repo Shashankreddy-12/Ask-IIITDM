@@ -1,6 +1,55 @@
 # Phase 10.2 · Hosted pilot preparation
 
-**Status · Public metadata safety is checkpointed. The mentor approved the revised five-file sanitized runner for offline engineering readiness.** Phase 10.1 was committed at `019c90297b06caf317eaabf930392b6ab51f6f39`. The 22 authorized metadata-safety paths were committed at `0a76bad47e1b41b95abf32e06e935328459723d4`. The historical plan, captures and stop remain recorded below. Independent judgments, source-backed revised label approval, hosted validation and holdout authorization remain pending. Hosted requests in this work were zero.
+**Status · The mentor accepted the completed, terminal first-pair hosted diagnostic.** The public metadata checkpoint is `0a76bad47e1b41b95abf32e06e935328459723d4` and the five-file bounded runner checkpoint is `ad78cc40f97b145927dd6e00172dbce789722c70`. Two requests were sent on December 22, 2026. Independent judgments, source-backed revised label approval, broader hosted validation and holdout authorization remain pending.
+
+## Completed first-pair hosted checkpoint
+
+The approved digest `9dbac2844e5a13a9fde25641aac2a1bd81d36bf49acf08c6f17186527e6fc489` bound `first_pair_only` and `bounded_free_tier_diagnostic` for `phase10.2-sanitized-df-v1`. Complete offline preflight passed. Groq returned `openai/gpt-oss-20b` for both dispatches. Both finished with `stop`, passed schema and citation validation, and were classified `validated_awaiting_semantic_review`. The terminal result was two attempts, two validated responses, one completed pair, zero retries and no stop reason. The eight local guards consumed no hosted requests. The other ten manifest payloads were outside the authorized first pair and remain undispatched.
+
+| Ledger observation | D/P4-DD02 | F/P4-DD02 | F reduction within this pair |
+| --- | ---: | ---: | ---: |
+| Dispatch time on December 22, UTC | 17:15:21.170 | 17:16:27.078 | — |
+| HTTP status | 200 | 200 | — |
+| Prompt tokens | 1,081 | 707 | 34.6% |
+| Completion tokens | 115 | 47 | 59.1% |
+| Total tokens | 1,196 | 754 | 37.0% |
+| Reported reasoning tokens within completion | 28 | 8 | — |
+| Runner-observed provider HTTP latency | 859 ms | 703 ms | 18.2% |
+| Provider-reported queue time | 368.129 ms | 367.690 ms | — |
+| Provider-reported prompt time | 68.500 ms | 45.124 ms | — |
+| Provider-reported completion time | 121.220 ms | 48.867 ms | — |
+| Provider-reported total processing time | 189.720 ms | 93.991 ms | — |
+
+Each reduction uses `(D − F) / D` on the observed matched pair. The latency comparison uses runner-observed provider HTTP timing. These figures describe one grading question and supply no dataset-level estimate.
+
+| Provider header | D/P4-DD02 | F/P4-DD02 |
+| --- | ---: | ---: |
+| `x-ratelimit-limit-requests` | 100 | 100 |
+| `x-ratelimit-remaining-requests` | 99 | 98 |
+| `x-ratelimit-reset-requests` | `14m24s` | `28m48s` |
+| `x-ratelimit-limit-tokens` | 8,000 | 8,000 |
+| `x-ratelimit-remaining-tokens` | 6,712 | 7,178 |
+| `x-ratelimit-reset-tokens` | `9.66s` | `6.165s` |
+
+The observed daily-request and minute-token headers passed the run's checks. The changed reset durations and increased remaining minute counter were recorded as returned. No daily-token balance was inferred.
+
+**D answer**
+
+> The Jan‑May 2026 grading notice specifies that Continuous Evaluation (CED) carries 25% weightage, the Mid‑Semester Examination (MSE) carries 25% weightage, and the End‑Semester Examination (ESE) carries 50% weightage [S1].
+
+**F answer**
+
+> “The assessment system shall have 25% weightage each in Continuous Evaluation (CED)
+> and Mid-Semester Examination (MSE), and 50% weightage for End-Semester
+> Examination (ESE).” [S1]
+
+Both citations resolved to `grading-jan-may-2026`, physical page 1, segment 0 and cited chunk `94ad96f6c9badc43bd087787682545f377ebd0653c198955707e68826aff7077` with offsets `[0,889)`. The frozen document hash in both citations is `426c56658f54477b67a2442dbe66ba22f5cece37266f30ad3d71c02bdefcbe67`. Arm F additionally resolved its selected excerpt `E4` to `[301,473)` in the same segment. [Official grading notice](https://old.iiitdm.ac.in/docs/e-notice-board/Circular_Grading%20&%20Evaluation%20Jan-May%202026.pdf)
+
+**Mentor checkpoint and AI-assisted semantic observation.** The mentor accepted the completed diagnostic. The AI-assisted read of the pair observes that both returned all three weights for the requested term, with D paraphrasing and F returning the cited sentence. Independent human verification of correctness, completeness and source support remains pending. The observation supplies no formal label or score.
+
+**Receipt verification.** The terminal ignored file `phase10.2-sanitized-attempts-eb7d4a3ca67692282aa9f06ff7ae674ffcd29da4eb498cc1365ffb82b3ae41c9.jsonl` matched SHA-256 `0eba952f0e706c28f906bc1746891964f1d05077f693bf6971b82ceb78a91d0f`. The private authorization was revalidated against its bound digest and two exact wire hashes. Both the authorization and ledger remain intact. Verification matched all 34 frozen corpus receipts, 50 historical artifact receipts, the historical plan and three stopped-preflight artifacts. Holdout verification used the opaque digest only. No further requests or evaluation runs were made for this handoff.
+
+[Phase 10.3 controlled comparison proposal](phase10.3-controlled-comparison-proposal.md)
 
 ## Pinned pilot and offline verification
 
@@ -163,7 +212,7 @@ The supplied screenshot values are reported evidence of configured ceilings only
 4. **Decide at the pair boundary.** Default to ending after the first matched pair. Continue only if the mentor and developer have expressly granted conditional continuation on this exact plan and the operator records both validated responses, observed usage and header checks, continued quiet-window and reset evidence, and sufficient conservative balance for every unopened reservation. For the ten remaining payloads the untouched starting reservation is 51,945 tokens. Local accounting subtracts a conservative charge for prior calls from the evidenced starting lower bound and checks applicable live provider signals. It may reduce confidence or stop the run. It cannot increase headroom or guarantee a provider balance. Recheck sufficiency and expiry before each next dispatch and between pairs.
 5. **Bound the run and preserve evidence.** Cap the whole plan at 12 attempts and one exclusive ledger. Bind expiry to actual pacing and request/validation overhead. Require enough remaining time before each dispatch and pair transition, with the historical timing floor of 745 seconds for a full uninterrupted schedule as a minimum reference. Stop when an evidence or authorization window expires. Retain observed, failed and unattempted counts and the distinction between validated technical output and independent semantic judgment.
 
-The implemented authorization record and command are below. Actual execution still requires separate evidence-backed authorization. No executable approval record or live attempt ledger was created.
+The implemented authorization record and command are below. At this design checkpoint, no executable approval record or live attempt ledger existed. The completed first-pair run is recorded above.
 
 ## Evaluation attribution and adjudication
 
@@ -252,7 +301,7 @@ $env:PYTHONPATH = (Resolve-Path data/processed/phase3-budget-review/tokenizer).P
 & ./.venv/Scripts/python.exe -m scripts.run_sanitized_pilot execute --operator '<authorized operator>' --bundle $pilotBundle --approval $pilotApproval --runtime-quota $pilotRuntime
 ```
 
-The targeted sanitized and historical runner suite passed **45 tests**. The full offline backend suite passed **334 tests with 12 opt-in skips** and one existing telemetry deprecation warning. A fake clock advanced beyond the first minute observation and the operator replaced it while all three signoff files stayed byte-identical. The evidence-required first-pair and conditional simulations completed two and 12 attempts. The bounded diagnostic completed two while preserving unknown daily-token headroom as null. Simulations also covered replenishing and irregular counters, incompatible limits, insufficient and missing headers, missing evidence, expiry of authorization or runtime evidence between pairs and the existing attempt/transport safeguards. Replaying the historical and sanitized captures reproduced their original digests with eight local guards each. Historical stop receipts matched. No executable authorization, live ledger or hosted generation was created.
+The targeted sanitized and historical runner suite passed **45 tests**. The full offline backend suite passed **334 tests with 12 opt-in skips** and one existing telemetry deprecation warning. A fake clock advanced beyond the first minute observation and the operator replaced it while all three signoff files stayed byte-identical. The evidence-required first-pair and conditional simulations completed two and 12 attempts. The bounded diagnostic completed two while preserving unknown daily-token headroom as null. Simulations also covered replenishing and irregular counters, incompatible limits, insufficient and missing headers, missing evidence, expiry of authorization or runtime evidence between pairs and the existing attempt/transport safeguards. Replaying the historical and sanitized captures reproduced their original digests with eight local guards each. Historical stop receipts matched. These offline engineering checks preceded the separately authorized live pair.
 
 The approved runner checkpoint scope is exactly five paths. The two new paths are `scripts/run_sanitized_pilot.py` and `apps/api/tests/test_sanitized_pilot_runner.py`. The three modified paths are `docs/PROJECT_STATE.md`, `docs/ENGINEERING_JOURNAL.md` and this report. No payloads, credentials, approval records, evidence files or attempt ledgers are in scope.
 
