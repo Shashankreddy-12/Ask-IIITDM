@@ -1,0 +1,108 @@
+name: ask-iiitdm-beta
+
+services:
+  db:
+    image: pgvector/pgvector:pg16@sha256:e6d8e5e37ceb25639628e11ca011b90ff6f2b7beb9c2698b2575f3b0038a4c30
+    environment:
+      POSTGRES_USER: beta_admin
+      POSTGRES_DB: ask_iiitdm_beta
+      POSTGRES_PASSWORD_FILE: /run/secrets/beta_admin_password
+    secrets: [beta_admin_password]
+    volumes:
+      - beta_pgdata:/var/lib/postgresql/data
+    command: [postgres, -c, max_connections=24, -c, shared_buffers=128MB]
+    networks: [private]
+    cpus: 1.5
+    mem_limit: 768m
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, beta_admin, -d, ask_iiitdm_beta]
+      interval: 3s
+      timeout: 2s
+      retries: 12
+
+  api:
+    image: "ask-iiitdm-beta-api:${BETA_RELEASE:-phase11-r1}"
+    build:
+      context: .
+      dockerfile: deploy/beta/api.Dockerfile
+    environment:
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      ASK_IIITDM_PIPELINE_MODE: "${BETA_PIPELINE_MODE:-advanced}"
+      ASK_IIITDM_RERANKER_DEVICE: disabled
+      ASK_IIITDM_TOKENIZER_CACHE_DIR: /srv/ask/assets/tokenizer-cache
+      ASK_IIITDM_CLEANED_PAGES_PATH: /srv/ask/assets/cleaned_pages.jsonl
+      GROQ_FREE_TIER_CONFIRMED: 'true'
+    secrets: [beta_reader_password, groq_api_key]
+    volumes:
+      - type: bind
+        source: "${BETA_MODEL_CACHE:-./data/processed/phase9/model-cache}"
+        target: /srv/ask/data/processed/model-cache
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${BETA_TOKENIZER_CACHE:-./data/processed/phase3-budget-review/tokenizer-cache}"
+        target: /srv/ask/assets/tokenizer-cache
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: "${BETA_CLEANED_PAGES:-./data/processed/cleaned_pages.jsonl}"
+        target: /srv/ask/assets/cleaned_pages.jsonl
+        read_only: true
+        bind:
+          create_host_path: false
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [private, egress]
+    read_only: true
+    tmpfs: ['/tmp:size=128m,mode=1777']
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: 2.0
+    mem_limit: 2g
+    init: true
+    healthcheck:
+      test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 60s
+
+  web:
+    image: "ask-iiitdm-beta-web:${BETA_WEB_RELEASE:-${BETA_RELEASE:-phase11-r1}}"
+    build:
+      context: .
+      dockerfile: deploy/beta/web.Dockerfile
+      args:
+        BETA_RELEASE: "${BETA_WEB_RELEASE:-${BETA_RELEASE:-phase11-r1}}"
+    depends_on:
+      api:
+        condition: service_healthy
+    ports: ['127.0.0.1:8089:8080']
+    networks: [edge, private]
+    read_only: true
+    tmpfs: ['/tmp:size=32m,mode=1777']
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: 0.5
+    mem_limit: 128m
+
+networks:
+  edge: {}
+  egress: {}
+  private:
+    internal: true
+
+volumes:
+  beta_pgdata:
+
+secrets:
+  beta_admin_password:
+    file: ./data/processed/phase11-beta/secrets/admin
+  beta_reader_password:
+    file: ./data/processed/phase11-beta/secrets/reader
+  groq_api_key:
+    file: ./data/processed/phase11-beta/secrets/groq_api_key

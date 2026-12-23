@@ -28,6 +28,10 @@
 !deploy/staging/
 !deploy/staging/app.py
 !deploy/staging/nginx.conf
+!deploy/beta/
+!deploy/beta/__init__.py
+!deploy/beta/app.py
+!deploy/beta/nginx.conf
 **/__pycache__/
 **/*.pyc
 **/.env*
