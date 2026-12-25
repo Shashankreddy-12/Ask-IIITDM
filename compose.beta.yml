@@ -29,6 +29,7 @@ services:
       HF_HUB_OFFLINE: '1'
       TRANSFORMERS_OFFLINE: '1'
       ASK_IIITDM_PIPELINE_MODE: "${BETA_PIPELINE_MODE:-advanced}"
+      ASK_IIITDM_ANSWER_MODE: "${BETA_ANSWER_MODE:-extractive}"
       ASK_IIITDM_RERANKER_DEVICE: disabled
       ASK_IIITDM_TOKENIZER_CACHE_DIR: /srv/ask/assets/tokenizer-cache
       ASK_IIITDM_CLEANED_PAGES_PATH: /srv/ask/assets/cleaned_pages.jsonl

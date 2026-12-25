@@ -9,6 +9,7 @@ from scripts.preprocessing.models import Span
 from ..retrieval.service import Digest, RetrievalRequest
 
 AnswerStatus = Literal["answered", "insufficient_evidence", "conflicting_evidence", "needs_clarification"]
+AnswerDisposition = Literal["answer", "clarify", "out_of_scope", "not_found", "conflict"]
 
 
 class AnswerRequest(RetrievalRequest):
@@ -20,6 +21,7 @@ class ModelAnswer(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
 
     status: AnswerStatus
+    disposition: AnswerDisposition | None = None
     answer: str = Field(description="Answer text with each supporting ID written inline as [S1], [S2], etc. "
                                     "Use an empty string for insufficient evidence or clarification.")
     citation_ids: list[str] = Field(description="Only IDs already written in square brackets in answer, "
@@ -44,6 +46,7 @@ class Citation(BaseModel):
     effective_to: str | None
     warnings: list[str]
     limitation_ids: list[str]
+    quotes: list[str] = Field(default_factory=list)
 
 
 class Qualification(BaseModel):
@@ -66,6 +69,7 @@ class GenerationSettings(BaseModel, frozen=True):
 
 class AnswerResult(BaseModel):
     status: AnswerStatus
+    disposition: AnswerDisposition | None = None
     answer: str
     citations: list[Citation]
     qualifications: list[Qualification]

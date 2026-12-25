@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { AnswerClient } from './api/client'
+import type { MetadataFilters } from './api/contracts'
 import { demoQuestions } from './api/mock'
 import { AnswerPanel } from './components/AnswerPanel'
 import { QuestionInput } from './components/QuestionInput'
@@ -14,6 +15,7 @@ const examples = [
 
 export function App({ client }: { client: AnswerClient }) {
   const [draft, setDraft] = useState('')
+  const [filters, setFilters] = useState<MetadataFilters>({})
   const { state, submit, stopWaiting } = useAnswer(client)
   const mock = client.mode === 'mock'
 
@@ -34,11 +36,11 @@ export function App({ client }: { client: AnswerClient }) {
           <p>Find answers in institute policies, curricula and academic notices. Follow citations back to the documents.</p>
         </section>
         <div className="workspace-grid">
-          <QuestionInput draft={draft} onDraft={setDraft} loading={state.kind === 'loading'} onSubmit={submit} onStop={stopWaiting} />
+          <QuestionInput draft={draft} onDraft={setDraft} filters={filters} onFilters={setFilters} loading={state.kind === 'loading'} onSubmit={submit} onStop={stopWaiting} />
           {state.kind !== 'idle' && <div className="results">
             {state.kind === 'loading' && <StatusMessage />}
             {state.kind === 'error' && <StatusMessage failure={state.failure} />}
-            {state.kind === 'complete' && <AnswerPanel request={state.request} result={state.result} mock={mock} />}
+            {state.kind === 'complete' && <AnswerPanel request={state.request} result={state.result} mock={mock} onClearFilters={() => setFilters({})} />}
           </div>}
           <aside className="workspace-aside">
             <section className="development-note" aria-labelledby="development-title">

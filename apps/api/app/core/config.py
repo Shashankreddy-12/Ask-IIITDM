@@ -38,6 +38,7 @@ class PipelineSettings(BaseSettings):
     )
 
     pipeline_mode: Literal["baseline", "advanced"] = "baseline"
+    answer_mode: Literal["extractive", "grounded"] = "extractive"
     reranker_device: Literal["cpu", "cuda", "disabled"] = "disabled"
     reranker_batch_size: int = Field(default=4, ge=1, le=32)
     context_budget_tokens: int = Field(default=6500, ge=1, le=7000)

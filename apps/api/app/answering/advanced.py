@@ -773,6 +773,16 @@ def build_advanced_answer_service(settings=None, *, generator: Generator | None 
         bm25_k1=cfg.bm25_k1,
         bm25_b=cfg.bm25_b,
     )
+    if cfg.answer_mode == "grounded":
+        from .grounded import GroundedAnswerService
+
+        return GroundedAnswerService(  # type: ignore[return-value]
+            retriever,
+            generator or GroqGenerator(),
+            budget_tokens=cfg.context_budget_tokens,
+            estimator=active_estimator,
+            source_pages=active_pages,
+        )
     return AdvancedAnswerService(
         retriever,
         generator or GroqGenerator(),

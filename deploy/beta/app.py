@@ -73,11 +73,12 @@ def load_groq_settings() -> GroqSettings:
 
 
 class _PipelineHeader:
-    """Attach X-Ask-Pipeline so rollback to baseline is externally observable."""
+    """Attach X-Ask-Pipeline and X-Ask-Answer-Mode for observable rollback."""
 
-    def __init__(self, app, mode: str):
+    def __init__(self, app, mode: str, answer_mode: str = "extractive"):
         self.app = app
         self.mode = mode.encode("ascii")
+        self.answer_mode = answer_mode.encode("ascii")
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
@@ -88,6 +89,7 @@ class _PipelineHeader:
                 headers = list(message.get("headers", []))
                 headers = [(k, v) for k, v in headers if k.lower() != b"x-ask-generation"]
                 headers.append((b"x-ask-pipeline", self.mode))
+                headers.append((b"x-ask-answer-mode", self.answer_mode))
                 message = {**message, "headers": headers}
             await send(message)
 
@@ -126,13 +128,24 @@ def create_app(
             bm25_k1=cfg.bm25_k1,
             bm25_b=cfg.bm25_b,
         )
-        answerer = AdvancedAnswerService(
-            retriever,
-            generator,
-            budget_tokens=cfg.context_budget_tokens,
-            estimator=estimator,
-            source_pages=source_pages,
-        )
+        if cfg.answer_mode == "grounded":
+            from apps.api.app.answering.grounded import GroundedAnswerService
+
+            answerer = GroundedAnswerService(
+                retriever,
+                generator,
+                budget_tokens=cfg.context_budget_tokens,
+                estimator=estimator,
+                source_pages=source_pages,
+            )
+        else:
+            answerer = AdvancedAnswerService(
+                retriever,
+                generator,
+                budget_tokens=cfg.context_budget_tokens,
+                estimator=estimator,
+                source_pages=source_pages,
+            )
     else:
         retriever = RetrievalService(embedder, connection_factory)
         answerer = AnswerService(retriever, generator, budget_tokens=cfg.context_budget_tokens)
@@ -156,9 +169,10 @@ def create_app(
     logger.info(json.dumps({
         "event": "beta_startup",
         "pipeline_mode": cfg.pipeline_mode,
+        "answer_mode": cfg.answer_mode,
         "startup_ms": round((perf_counter() - started) * 1000, 1),
     }, separators=(",", ":")))
-    return _PipelineHeader(Operations(api, slots=slots, deadline=deadline), cfg.pipeline_mode)
+    return _PipelineHeader(Operations(api, slots=slots, deadline=deadline), cfg.pipeline_mode, cfg.answer_mode)
 
 
 if not logger.handlers:

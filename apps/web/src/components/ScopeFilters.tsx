@@ -33,19 +33,57 @@ export function serializeFilters(form: FormData): MetadataFilters {
   return filters
 }
 
-export function ScopeFilters() {
+export function activeFilterEntries(filters: MetadataFilters): Array<[string, string]> {
+  const labels: Record<keyof MetadataFilters, string> = {
+    programme: 'Programme', cohort: 'Admitted batch', academic_term: 'Academic term',
+    curriculum_year: 'Curriculum year', version_label: 'Source version',
+  }
+  return (Object.keys(labels) as Array<keyof MetadataFilters>)
+    .filter((key) => filters[key] !== undefined && String(filters[key]).trim() !== '')
+    .map((key) => [labels[key], String(filters[key])])
+}
+
+export function ScopeFilters({ filters, onChange }: {
+  filters?: MetadataFilters
+  onChange?(next: MetadataFilters): void
+}) {
+  const controlled = filters !== undefined && onChange !== undefined
+  const activeCount = controlled ? activeFilterEntries(filters).length : 0
+
+  function update(name: (typeof fields)[number]['name'], raw: string) {
+    if (!controlled) return
+    const next: MetadataFilters = { ...filters }
+    if (!raw.trim()) delete next[name]
+    else if (name === 'curriculum_year') next[name] = Number(raw)
+    else next[name] = raw.trim()
+    onChange(next)
+  }
+
   return (
     <fieldset className="min-w-0">
-      <legend className="mb-1 text-sm font-semibold">Academic scope <span className="ml-1 font-normal text-muted">Optional</span></legend>
-      <p className="mb-3 text-xs leading-relaxed text-muted" id="scope-help">Filters match recorded labels exactly. Shared and unknown scopes may be excluded.</p>
+      <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
+        <legend className="text-sm font-semibold">Academic scope <span className="ml-1 font-normal text-muted">Optional</span></legend>
+        {controlled && activeCount > 0 && (
+          <button type="button" className="quiet text-xs" onClick={() => onChange({})}>Clear all</button>
+        )}
+      </div>
+      <p className="mb-3 text-xs leading-relaxed text-muted" id="scope-help">Filters match recorded labels exactly. Shared and unknown scopes may be excluded. Cleared on page reload.</p>
       <div className="grid gap-3 sm:grid-cols-2">
         {fields.map(({ name, label, any, options }) => (
           <label key={name} className={name === 'programme' ? 'field sm:col-span-2' : 'field'}>
             <span>{label}</span>
-            <select name={name} defaultValue="" aria-describedby="scope-help">
-              <option value="">{any}</option>
-              {options.map((option) => <option key={option}>{option}</option>)}
-            </select>
+            {controlled ? (
+              <select name={name} value={filters[name] === undefined ? '' : String(filters[name])}
+                onChange={(event) => update(name, event.target.value)} aria-describedby="scope-help">
+                <option value="">{any}</option>
+                {options.map((option) => <option key={option}>{option}</option>)}
+              </select>
+            ) : (
+              <select name={name} defaultValue="" aria-describedby="scope-help">
+                <option value="">{any}</option>
+                {options.map((option) => <option key={option}>{option}</option>)}
+              </select>
+            )}
           </label>
         ))}
       </div>

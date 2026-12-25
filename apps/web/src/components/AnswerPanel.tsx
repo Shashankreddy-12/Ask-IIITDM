@@ -1,9 +1,18 @@
 import { inlineCitation, type AnswerRequest, type AnswerResult } from '../api/contracts'
 import { CitationCard } from './CitationCard'
+import { activeFilterEntries } from './ScopeFilters'
 
 const headings = {
   answered: 'Answer', conflicting_evidence: 'Conflicting evidence',
   insufficient_evidence: 'Insufficient evidence', needs_clarification: 'Clarification needed',
+}
+
+const dispositionHeadings = {
+  answer: 'Answer',
+  clarify: 'Clarification needed',
+  out_of_scope: 'Out of scope',
+  not_found: 'Not found in indexed sources',
+  conflict: 'Conflicting evidence',
 }
 
 function AnswerText({ result }: { result: AnswerResult }) {
@@ -21,14 +30,25 @@ function AnswerText({ result }: { result: AnswerResult }) {
   )
 }
 
-export function AnswerPanel({ request, result, mock }: { request: AnswerRequest; result: AnswerResult; mock: boolean }) {
-  const scope = Object.values(request.filters)
+export function AnswerPanel({ request, result, mock, onClearFilters }: {
+  request: AnswerRequest
+  result: AnswerResult
+  mock: boolean
+  onClearFilters?(): void
+}) {
+  const active = activeFilterEntries(request.filters)
+  const heading = result.disposition ? dispositionHeadings[result.disposition] : headings[result.status]
   return (
     <section className="panel response-panel" aria-labelledby="response-title">
       <div className="response-main">
         <p className="submitted-question">{request.query}</p>
-        {scope.length > 0 && <p className="mt-1 text-xs text-muted">Scope · {scope.join(' · ')}</p>}
-        <h2 id="response-title" className={`response-title ${result.status}`}>{headings[result.status]}</h2>
+        {active.length > 0 && (
+          <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted" aria-label="Active filters">
+            <span>Filters · {active.map(([label, value]) => `${label}: ${value}`).join(' · ')}</span>
+            {onClearFilters && <button type="button" className="quiet text-xs" onClick={onClearFilters}>Clear all</button>}
+          </div>
+        )}
+        <h2 id="response-title" className={`response-title ${result.status}`}>{heading}</h2>
         <AnswerText result={result} />
         {result.qualifications.length > 0 && <aside className="qualifications" aria-label="Answer qualifications">
           <h3 className="text-sm font-semibold">Applicability notes</h3>

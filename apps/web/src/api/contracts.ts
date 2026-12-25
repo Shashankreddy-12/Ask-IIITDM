@@ -13,6 +13,7 @@ export interface AnswerRequest {
 }
 
 export type AnswerStatus = 'answered' | 'insufficient_evidence' | 'conflicting_evidence' | 'needs_clarification'
+export type AnswerDisposition = 'answer' | 'clarify' | 'out_of_scope' | 'not_found' | 'conflict'
 
 interface SourceSpan {
   page: number
@@ -39,6 +40,7 @@ export interface Citation {
   effective_to: string | null
   warnings: string[]
   limitation_ids: string[]
+  quotes?: string[]
 }
 
 interface Qualification {
@@ -48,6 +50,7 @@ interface Qualification {
 
 export interface AnswerResult {
   status: AnswerStatus
+  disposition?: AnswerDisposition | null
   answer: string
   citations: Citation[]
   qualifications: Qualification[]
@@ -106,7 +109,8 @@ function isCitation(value: unknown): value is Citation {
     sources.every((span) => pages.includes(span.page)) && pages.every((p) => sources.some((span) => span.page === p)) &&
     (value.applicable_batches === null || strings(value.applicable_batches)) && nullableInteger(value.curriculum_year) &&
     [value.programme, value.version_label, value.academic_term, value.effective_from, value.effective_to].every(nullableString) &&
-    strings(value.warnings) && strings(value.limitation_ids)
+    strings(value.warnings) && strings(value.limitation_ids) &&
+    (value.quotes === undefined || strings(value.quotes))
 }
 
 function isGenerationSettings(value: unknown) {
@@ -124,6 +128,10 @@ export function isAnswerResult(value: unknown): value is AnswerResult {
   const { status, answer, citations, qualifications: notes } = value
   if (status !== 'answered' && status !== 'conflicting_evidence' &&
       status !== 'insufficient_evidence' && status !== 'needs_clarification') return false
+  if (value.disposition !== undefined && value.disposition !== null &&
+      value.disposition !== 'answer' && value.disposition !== 'clarify' &&
+      value.disposition !== 'out_of_scope' && value.disposition !== 'not_found' &&
+      value.disposition !== 'conflict') return false
   if (!string(answer) || !answer.trim() || !Array.isArray(citations) || !citations.every(isCitation)) return false
 
   const inlineIds = [...new Set(Array.from(answer.matchAll(inlineCitation), (match) => match[1]))]

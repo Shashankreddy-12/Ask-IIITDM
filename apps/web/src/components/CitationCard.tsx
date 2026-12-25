@@ -35,6 +35,11 @@ export function CitationCard({ citation, mock }: { citation: Citation; mock: boo
           <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
         ))}
       </dl>
+      {citation.quotes && citation.quotes.length > 0 && (
+        <div className="mt-3 space-y-2 border-l-2 border-current/20 pl-3 text-xs leading-relaxed text-muted" aria-label="Supporting quotes">
+          {citation.quotes.map((quote, index) => <blockquote key={index}>“{quote}”</blockquote>)}
+        </div>
+      )}
       {citation.warnings.length > 0 && <ul className="source-notes" aria-label="Source warnings">
         {citation.warnings.map((warning, index) => <li key={index}>{warning}</li>)}
       </ul>}

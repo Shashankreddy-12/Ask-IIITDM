@@ -70,7 +70,15 @@ def result_metadata(route, response):
     status = response[0]["status"]
     if status >= 400:
         categories = {404: "route", 405: "method", 422: "validation", 502: "invalid_answer", 503: "retrieval_unavailable"}
-        return {"error": categories.get(status, "server_error")}
+        fields = {"error": categories.get(status, "server_error")}
+        try:
+            payload = json.loads(b"".join(m.get("body", b"") for m in response[1:]))
+            detail = payload.get("detail") if isinstance(payload, dict) else None
+            if isinstance(detail, dict) and isinstance(detail.get("code"), str):
+                fields["error_code"] = detail["code"]
+        except (ValueError, TypeError):
+            pass
+        return fields
     if route not in RAG_ROUTES or status != 200:
         return {}
     payload = json.loads(b"".join(m.get("body", b"") for m in response[1:]))
@@ -147,11 +155,20 @@ class Operations:
             body = await asyncio.wait_for(buffer_body(), BODY_TIMEOUT)
             if body is None:
                 return None
+            if route in RAG_ROUTES and body:
+                try:
+                    parsed = json.loads(body)
+                    filters = parsed.get("filters") if isinstance(parsed, dict) else None
+                    if isinstance(filters, dict):
+                        active_filters.extend(sorted(k for k, v in filters.items() if v is not None and v != ""))
+                except (ValueError, TypeError):
+                    pass
             nonlocal buffered_message
             buffered_message = {"type": "http.request", "body": body}
             return await work()
 
         buffered_message = None
+        active_filters = []
 
         async def read_once():
             nonlocal buffered_message
@@ -185,6 +202,8 @@ class Operations:
             return await error(408, "body_timeout", "Request body timed out.")
         except Exception:
             return await error(500, "server_error", "Staging API request failed.")
+        if active_filters:
+            metadata["active_filters"] = active_filters
         log(response[0]["status"], **metadata)
         for message in response:
             await outgoing(message)
