@@ -144,8 +144,10 @@ describe('error states and mode isolation', () => {
     [503, { detail: 'unavailable' }, 'Service unavailable'],
     [503, { detail: { code: 'provider_unavailable', message: 'internal provider detail' } }, 'Answer generation failed'],
     [502, { detail: { code: 'invalid_model_output', message: 'internal provider detail' } }, 'Answer generation failed'],
-    [504, { detail: { code: 'provider_timeout', message: 'internal provider detail' } }, 'Answer generation failed'],
-    [429, { detail: { code: 'provider_rate_limit', message: 'internal provider detail' } }, 'Answer generation failed'],
+    [504, { detail: { code: 'provider_timeout', message: 'internal provider detail' } }, 'Service timed out'],
+    [429, { detail: { code: 'provider_rate_limit', message: 'internal provider detail' } }, 'Too many requests'],
+    [502, { detail: { code: 'quote_not_in_chunk', message: 'internal provider detail' } }, 'Answer withheld'],
+    [502, { detail: { code: 'provider_request', message: 'internal provider detail' } }, 'Request declined'],
   ])('renders HTTP %d safely without retrying', async (status, body, heading) => {
     const { client, fetcher } = liveWith(() => json(body, status))
     render(<App client={client} />)

@@ -78,6 +78,21 @@ def test_permanent_and_deferred_errors(status, deadline, code):
         assert failure.value.retry_after == int(deadline)
 
 
+@pytest.mark.parametrize("response,code", [
+    (httpx.Response(429, headers={"Retry-After": "1"}, json={"error": {}}), "provider_rate_limit"),
+    ("timeout", "provider_timeout"),
+    (httpx.Response(503, json={"error": {}}), "provider_unavailable"),
+])
+def test_single_attempt_beta_preserves_provider_errors(response, code):
+    provider, requests, waits = provider_with_responses(response)
+    provider.retry_transient = False
+    with pytest.raises(GenerationError) as failure:
+        provider.generate(MESSAGES, RESPONSE_SCHEMA, SETTINGS)
+    assert failure.value.code == code and len(requests) == 1 and not waits
+    if code == "provider_rate_limit":
+        assert failure.value.retry_after == 1
+
+
 def test_retry_is_bounded_and_honors_retry_after():
     first = httpx.Response(429, headers={"Retry-After": "1.1"}, json={"error": {"message": "retry"}})
     provider, requests, waits = provider_with_responses(first, httpx.Response(200, json=_response()))

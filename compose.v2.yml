@@ -1,0 +1,44 @@
+# Run beside the local beta. Only the API joins the existing database network.
+name: ask-iiitdm-v2
+services:
+  sections:
+    extends:
+      file: compose.beta.yml
+      service: api
+    image: ask-iiitdm-beta-api:sections-v2
+    depends_on: !reset {}
+    environment:
+      ASK_IIITDM_PIPELINE_MODE: advanced
+      ASK_IIITDM_ANSWER_MODE: sections
+    networks: !override
+      private:
+        aliases: [api]
+      egress: {}
+      database: {}
+  web:
+    extends:
+      file: compose.beta.yml
+      service: web
+    image: ask-iiitdm-beta-web:sections-v2
+    build:
+      args:
+        BETA_RELEASE: sections-v2
+    depends_on: !override
+      sections:
+        condition: service_healthy
+    ports: !override ['127.0.0.1:8090:8080']
+
+networks:
+  edge: {}
+  egress: {}
+  private:
+    internal: true
+  database:
+    external: true
+    name: ask-iiitdm-beta_private
+
+secrets:
+  beta_reader_password:
+    file: ./data/processed/phase11-beta/secrets/reader
+  groq_api_key:
+    file: ./data/processed/phase11-beta/secrets/groq_api_key

@@ -29,6 +29,7 @@ from apps.api.app.retrieval.advanced import (
     AdvancedRetrievalService,
     course_codes,
     promote_identifier_matches,
+    prioritize_sources,
     select_identifier_additions,
 )
 from apps.api.app.retrieval.service import Evidence, MetadataFilters, RetrievalRequest, RetrievalResult, RetrievalTiming
@@ -141,6 +142,30 @@ class _StubGenerator:
     def generate(self, messages, schema, settings):
         self.messages = messages
         return Completion(json.dumps(self._content), "stop", 5.0)
+
+
+def test_policy_priority_respects_scope_and_preserves_hybrid_rows():
+    def chunk(cid, doc, text):
+        return {"chunk_id": cid, "metadata": {"document_id": doc}, "embedding_text": text}
+
+    old = chunk("old", "btech-ordinance", "Attendance rule")
+    notice = chunk("notice", "attendance-term", "Attendance, Leave and On-Duty Applications")
+    corpus = {"notice": notice, "old": old}
+    ranked = [old | {"lexical_score": 0.5}]
+    assert prioritize_sources("attendance", ranked, ["old"], corpus) == ranked
+    assert prioritize_sources("library hours", ranked, list(corpus), corpus) == ranked
+    results = prioritize_sources("attendance", ranked, list(corpus), corpus)
+    assert results[0]["chunk_id"] == "notice"
+    assert results[1:] == ranked
+    assert prioritize_sources("attendance", results, list(corpus), corpus) == results
+
+
+def test_receipt_lookup_excludes_medical_receipts_and_keeps_fee_evidence():
+    form = {"chunk_id": "a", "metadata": {"document_id": "attendance-term"}, "embedding_text": "Medical receipt"}
+    fee = {"chunk_id": "b", "metadata": {"document_id": "freshers-guide"}, "embedding_text": "Institute Fee:"}
+    corpus = {"a": form, "b": fee}
+    results = prioritize_sources("missing fee payment receipt", [form], list(corpus), corpus)
+    assert [row["chunk_id"] for row in results] == ["b"]
 
 
 def test_discourse_grouping_keeps_premise_and_consequence_together_on_generic_policy():
@@ -408,3 +433,14 @@ def test_live_scope_filters_apply_to_bm25_and_exact_identifiers():
             assert all(item.document.academic_term == flt.academic_term for item in res.results)
         if flt.cohort:
             assert all(flt.cohort in (item.document.applicable_batches or []) for item in res.results)
+
+
+def test_nptel_grade_and_limit_have_separate_slots():
+    def faq(cid, text):
+        return {"chunk_id": cid, "metadata": {"document_id": "faq-2025"}, "embedding_text": text}
+
+    rows = [faq("a", "Honors"), faq("b", "A maximum of only 9 credits can be transferred from NPTEL."),
+            faq("c", "Only credits earned from NPTEL courses will be transferred.")]
+    corpus = {row["chunk_id"]: row for row in rows}
+    result = prioritize_sources("NPTEL credits and CGPA?", rows[:1], list(corpus), corpus)
+    assert [x["chunk_id"] for x in result] == ["c", "b", "a"]

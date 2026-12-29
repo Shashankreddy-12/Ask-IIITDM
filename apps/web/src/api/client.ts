@@ -2,7 +2,7 @@ import { isAnswerResult, isRecord, type AnswerRequest, type AnswerResult } from 
 
 export type ServiceAvailability = 'available' | 'backend' | 'database' | 'unverified'
 export type Failure = 'validation' | 'request_too_large' | 'rate_limited' | 'busy' | 'backend' |
-  'retrieval' | 'generation' | 'network' | 'timeout' | 'server_timeout' | 'malformed'
+  'retrieval' | 'generation' | 'verification' | 'provider_request' | 'network' | 'timeout' | 'server_timeout' | 'malformed'
 
 export class ApiError extends Error {
   constructor(readonly kind: Failure, options?: ErrorOptions) {
@@ -30,7 +30,14 @@ function failureFor(status: number, body: unknown): Failure {
   if (status === 422 || status === 400) return 'validation'
   // The answer route sends a structured code for GenerationError, including its 503s.
   if (isRecord(detail) && typeof detail.code === 'string' && typeof detail.message === 'string' &&
-      [429, 502, 503, 504].includes(status)) return 'generation'
+      [429, 502, 503, 504].includes(status)) {
+    if (status === 429) return 'rate_limited'
+    if (status === 504) return 'server_timeout'
+    if (detail.code === 'provider_request') return 'provider_request'
+    if (['missing_inline_citation', 'quote_not_in_chunk', 'unknown_citation_id',
+         'unsupported_number', 'unsupported_course_code'].includes(detail.code)) return 'verification'
+    return 'generation'
+  }
   if (status === 413) return 'request_too_large'
   if (status === 429) return 'rate_limited'
   if (status === 503 && detail === 'Staging API is busy.') return 'busy'

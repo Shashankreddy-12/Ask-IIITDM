@@ -18,10 +18,10 @@ class AnswerRequest(RetrievalRequest):
 
 
 class ModelAnswer(BaseModel):
+    # Keep grounded dispositions on AnswerResult, outside the frozen baseline schema.
     model_config = ConfigDict(extra="forbid", strict=True)
 
     status: AnswerStatus
-    disposition: AnswerDisposition | None = None
     answer: str = Field(description="Answer text with each supporting ID written inline as [S1], [S2], etc. "
                                     "Use an empty string for insufficient evidence or clarification.")
     citation_ids: list[str] = Field(description="Only IDs already written in square brackets in answer, "

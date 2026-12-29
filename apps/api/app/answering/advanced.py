@@ -24,6 +24,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from scripts.preprocessing.models import CleanedPage
 
 from ..public_metadata import source_metadata
+from ..structured import academic_terms as _terms
 from ..retrieval.service import Evidence, RetrievalRequest, RetrievalResult, matches_filters
 from .context import (
     DEFAULT_BUDGET, FRAMING_RESERVE, MAX_BUDGET, RESPONSE_SCHEMA, Context, ExcludedEvidence, _json, build_messages,
@@ -89,14 +90,10 @@ SOURCE_REPORT = re.compile(
     re.I,
 )
 SOURCE_VERSION = re.compile(r"\b(?:20\d{2}|historical|version\s+[\w.-]+|r\.\d+(?:\.\d+)?)\b", re.I)
-TERM = re.compile(
-    r"\b(jan(?:uary)?|jul(?:y)?|aug(?:ust)?)\s*[-–—/]\s*(may|nov(?:ember)?|dec(?:ember)?)\s+(20\d{2})\b",
-    re.I,
-)
 COHORT = re.compile(r"\b(?:(20\d{2})\s+(?:intake|batch|cohort)|(?:intake|batch|cohort)\s+(?:of\s+)?(20\d{2}))\b", re.I)
 PROGRAMME = re.compile(r"\b(?:b[.\s-]*tech|dual[\s-]+degree)\b", re.I)
 CSE = re.compile(
-    r"\b(?:CSE|Computer Science and Engineering)\b(?:\s*(\(AI\)|with (?:a )?major in "
+    r"\b(?:CSE|Computer Science and Engineering)\b(?:\s*(\(AI\)|-?AI\b|with (?:a )?(?:major|speciali[sz]ation) in "
     r"(?:artificial intelligence|AI)\b))?",
     re.I,
 )
@@ -145,10 +142,6 @@ class Scope:
 def _unique(values):
     distinct = set(values)
     return next(iter(distinct)) if len(distinct) == 1 else None
-
-
-def _terms(text: str):
-    return [(m[1][:3].lower(), m[2][:3].lower(), m[3]) for m in TERM.finditer(text)]
 
 
 def _programmes(text: str):
@@ -464,6 +457,7 @@ def admit_context(
     completion_tokens: int,
     *,
     estimator: Callable[[list[dict[str, str]], str], int],
+    message_builder: Callable = build_messages,
 ) -> Context:
     """Whole-chunk greedy admission using the required explicit tokenizer estimator."""
     if not 1 <= budget_tokens <= MAX_BUDGET or not 1 <= completion_tokens <= 1024:
@@ -473,7 +467,7 @@ def admit_context(
     admitted: dict[str, Evidence] = {}
     excluded: list[ExcludedEvidence] = []
     seen: set[str] = set()
-    messages = build_messages(request, retrieval.limitations, admitted)
+    messages = message_builder(request, retrieval.limitations, admitted)
     estimate = estimator(messages, request.query)
 
     for item in retrieval.results:
@@ -483,7 +477,7 @@ def admit_context(
             continue
         seen.add(identity)
         candidate = admitted | {f"S{len(admitted) + 1}": item}
-        candidate_messages = build_messages(request, retrieval.limitations, candidate)
+        candidate_messages = message_builder(request, retrieval.limitations, candidate)
         candidate_size = estimator(candidate_messages, request.query)
         if candidate_size + completion_tokens > budget_tokens:
             excluded.append(ExcludedEvidence(item.rank, item.chunk_id, "context_budget"))
@@ -770,13 +764,20 @@ def build_advanced_answer_service(settings=None, *, generator: Generator | None 
     retriever = AdvancedRetrievalService(
         retrieval_service().embedder,
         reranker=active_reranker,
+        section_context=cfg.answer_mode == "sections",
         bm25_k1=cfg.bm25_k1,
         bm25_b=cfg.bm25_b,
     )
-    if cfg.answer_mode == "grounded":
+    if cfg.answer_mode in {"grounded", "sections"}:
         from .grounded import GroundedAnswerService
+        from .sections import SectionAnswerService
 
-        return GroundedAnswerService(  # type: ignore[return-value]
+        service_class = SectionAnswerService if cfg.answer_mode == "sections" else GroundedAnswerService
+        if cfg.answer_mode == "sections" and estimator is None:
+            from .grounded import EvidencePlan
+            active_estimator = build_tokenizer_estimator(load_pinned_tokenizer(cfg.tokenizer_cache_dir),
+                                                        schema=EvidencePlan.model_json_schema())
+        return service_class(  # type: ignore[return-value]
             retriever,
             generator or GroqGenerator(),
             budget_tokens=cfg.context_budget_tokens,

@@ -108,7 +108,10 @@ def create_app(
     started = perf_counter()
     cfg = settings or PipelineSettings(_env_file=None)
     embedder = EmbeddingService(cpu_threads=2)
-    generator = generator_override or GroqGenerator(settings_factory=load_groq_settings)
+    # On the shared V2 free tier a student submission gets at most one provider call.
+    generator = generator_override or GroqGenerator(
+        settings_factory=load_groq_settings, retry_transient=cfg.answer_mode != "sections"
+    )
 
     if eager_startup:
         # Fail fast at startup if any required secret or read-only asset is missing or invalid.
@@ -125,17 +128,21 @@ def create_app(
             connection_factory,
             reranker=None,
             promote_exact_identifiers=True,
+            prioritize_policies=cfg.answer_mode == "grounded",
+            section_context=cfg.answer_mode == "sections",
             bm25_k1=cfg.bm25_k1,
             bm25_b=cfg.bm25_b,
         )
-        if cfg.answer_mode == "grounded":
-            from apps.api.app.answering.grounded import GroundedAnswerService
+        if cfg.answer_mode in {"grounded", "sections"}:
+            from apps.api.app.answering.grounded import EvidencePlan, GroundedAnswerService
+            from apps.api.app.answering.sections import SectionAnswerService
 
-            answerer = GroundedAnswerService(
+            service_class = SectionAnswerService if cfg.answer_mode == "sections" else GroundedAnswerService
+            answerer = service_class(
                 retriever,
                 generator,
                 budget_tokens=cfg.context_budget_tokens,
-                estimator=estimator,
+                estimator=build_tokenizer_estimator(encoding, schema=EvidencePlan.model_json_schema()),
                 source_pages=source_pages,
             )
         else:

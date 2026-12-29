@@ -65,10 +65,11 @@ class GroqGenerator:
     model = GROQ_MODEL
 
     def __init__(self, settings_factory: Callable[[], GroqSettings] = GroqSettings, *,
-                 client_factory=None, wait: Callable[[float], None] = sleep):
+                 client_factory=None, wait: Callable[[float], None] = sleep, retry_transient: bool = True):
         self.settings_factory = settings_factory
         self.client_factory = client_factory
         self.wait = wait
+        self.retry_transient = retry_transient
 
     def check_access(self) -> str:
         try:
@@ -117,12 +118,17 @@ class GroqGenerator:
                     provider_code = detail.get("code") if isinstance(detail, dict) else None
                     status = 404 if provider_code in ("model_not_found", "model_decommissioned") else exc.status_code
                     error, transient = self._status_error(status, delay)
+                    if provider_code == "json_validate_failed" and status in (400, 422):
+                        # Never forward failed_generation: it can contain a rejected policy claim.
+                        raise GenerationError(
+                            "provider_schema_rejected", "The provider could not produce a structured answer.", 502,
+                        ) from None
                 except (groq.APIError, ValueError):
                     raise GenerationError("malformed_provider_output", "Groq returned an invalid completion.", 502) from None
                 else:
                     return self._completion(response, start, attempt)
                 wait = 0.25 if delay is None else delay
-                if not transient or attempt == MAX_ATTEMPTS or wait > MAX_RETRY_WAIT:
+                if not self.retry_transient or not transient or attempt == MAX_ATTEMPTS or wait > MAX_RETRY_WAIT:
                     raise error from None
                 self.wait(wait)
         raise AssertionError("Generation must return a completion or raise a provider error.")
