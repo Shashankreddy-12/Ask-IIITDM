@@ -1,5 +1,7 @@
 # Ask-IIITDM V2 · Local portfolio demo
 
+**Local demo update** · V2 now looks up B.Tech semester lists and exact course titles or codes locally. For example, try “List fourth semester subjects for ECE 2020” or “Which semester is 25DS3009 in?” If a clarification asks for the curriculum edition, edit the original question to include it. The release metrics below belong to the earlier frozen image. Use the pinned runner for the three pending evaluation cases.
+
 The [release review](../eval/reports/v2-final.html) covers 27/30 prompts. V2 missed the completeness threshold with 15/20. Use it for a guided demonstration of course tables, scoped dates, page citations and safe refusals. Verify any consequential decision directly with Academic Affairs. Independent student validation and public hosting remain out of scope for this release.
 
 ## Finish the evaluation

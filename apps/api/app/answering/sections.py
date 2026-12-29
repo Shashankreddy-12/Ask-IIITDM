@@ -1,5 +1,6 @@
 """Opt-in section-based answering. The existing grounded pipeline remains available."""
 from hashlib import sha256
+from itertools import groupby
 import json
 import re
 from time import perf_counter
@@ -243,6 +244,30 @@ def validate_sections(plan, query, admitted, trace=None):
     return Decision("answered", "\n\n".join(lines), tuple(quotes)), quotes
 
 
+def curriculum_answer(lookup, items):
+    """Render only if all table fragments survived scoping and context limits."""
+    if lookup.clarification:
+        return Decision("needs_clarification", lookup.clarification), {}
+    ids = {item.chunk_id: sid for sid, item in items.items()}
+    if not set(lookup.chunks) <= ids.keys():
+        return Decision("insufficient_evidence", EMPTY), {}
+    quotes = {ids[key]: [items[ids[key]].embedding_text] for key in lookup.chunks}
+    lines = []
+    for table in lookup.tables:
+        label = f"B.Tech {table.branch.upper()} ({table.year})"
+        refs = " ".join(f"[{ids[key]}]" for key in table.chunks)
+        if lookup.listing:
+            lines.append(f"{label} — Semester {table.number} {refs}\n")
+        for slot, group in groupby(table.courses, key=lambda c: c.slot):
+            names = [f"{c.title} ({c.code})" if c.code else c.title for c in group]
+            name = "Any one of " + " / ".join(names) if len(names) > 1 else names[0]
+            if lookup.listing:
+                lines.append(f"{slot}. {name}")
+            else:
+                lines.append(f"{name} — Semester {table.number}, {label} {refs}")
+    return Decision("answered", "\n".join(lines), tuple(quotes)), quotes
+
+
 class SectionAnswerService(GroundedAnswerService):
     def answer(self, request, *, trace=None):
         start = perf_counter()
@@ -286,6 +311,8 @@ class SectionAnswerService(GroundedAnswerService):
                                 "I can't verify the current rule from the available documents.")
         if route and route.kind == "calendar" and route.term and not items:
             decision = Decision("insufficient_evidence", f"I couldn't find a matching calendar for {route.term}.")
+        if result.curriculum and (decision is None or result.curriculum.clarification):
+            decision, quotes = curriculum_answer(result.curriculum, items)
         if decision is None:
             lookup = credit_conflict(query, items)
             if not lookup and route:

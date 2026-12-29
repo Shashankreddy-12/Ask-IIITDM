@@ -1,5 +1,11 @@
 # Ask-IIITDM project state
 
+## 29 December 2026 · Curriculum lookup on localhost
+
+[V2](http://127.0.0.1:8090) now answers semester lists and exact course placement from the existing structured index. Coverage is limited to the 11 available B.Tech curriculum PDFs across seven programme variants. All 88 numbered semester lists passed offline. When the curriculum edition matters, use **Edit question** to add the requested year. The UI still sends each question independently.
+
+The running demo is newer than the frozen evaluation. The [resume script](../eval/datasets/v2-final/run.ps1) still uses the original `sections-v2-candidate` image and lists only T22–T24 with `-Resume -PlanOnly`. Preserve that tag. The lookup did not change the 27 first responses and has no independent student evaluation.
+
 ## 29 December 2026 · Student interface
 
 The [local V2 interface](http://127.0.0.1:8090) accepts natural-language questions without manual academic filters. Examples fill the editor and wait for submission. Use **Edit question** to add context after a clarification. **New question** starts with a blank editor. Source pages and warnings stay visible, with longer excerpts under **View cited text**. The API and retrieval code are unchanged.

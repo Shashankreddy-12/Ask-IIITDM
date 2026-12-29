@@ -4,12 +4,17 @@ from ..structured import MID_RESULTS, academic_terms, route_for, structured_hits
 from .course_tables import PROGRAMMES
 
 
-def curriculum_scope(query):
-    """Use the catalogue's branch codes, retaining all explicitly compared versions."""
+def branch_text(query):
     text = re.sub(r"\bcomputer science and engineering\b", "CSE", query, flags=re.I)
     text = re.sub(r"\bCSE\s*(?:\(AI\)|with (?:a )?(?:major|speciali[sz]ation) in "
                   r"(?:artificial intelligence|AI)\b)", "CSE-AI", text, flags=re.I)
     text = re.sub(r"\belectronics and communication engineering\b", "ECE", text, flags=re.I)
+    return text
+
+
+def curriculum_scope(query):
+    """Use the catalogue's branch codes, retaining all explicitly compared versions."""
+    text = branch_text(query)
     branches = {p for p, pat in PROGRAMMES.items() if re.search(pat, text, 0 if p == "me" else re.I)}
     branches.update(code.lower() for code in re.findall(r"\b(?:SM|DE)\b", text))
     # A timetable year, admission batch or policy date is not a curriculum edition.

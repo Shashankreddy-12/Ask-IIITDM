@@ -505,14 +505,22 @@ class AdvancedRetrievalService:
                 pool_rows, exact_matches, max_promoted=self.max_identifier_additions,
             )
 
+        curriculum = None
         if self.section_context:
+            from .curriculum import curriculum_lookup
             from .sections import expand_sections
-            pool_rows = expand_sections(request.query, pool_rows, eligible_ids, corpus_rows)
+            if request.strategy == "structured":
+                curriculum = curriculum_lookup(request.query, (corpus_rows[cid] for cid in eligible_ids), request.top_k)
+            if curriculum:
+                pool_rows = [corpus_rows[cid] for cid in curriculum.chunks]
+            else:
+                pool_rows = expand_sections(request.query, pool_rows, eligible_ids, corpus_rows)
         elif self.prioritize_policies and not identifiers:
             pool_rows = prioritize_sources(request.query, pool_rows, eligible_ids, corpus_rows)
         final_rows = pool_rows[:request.top_k]
         results = _evidence(final_rows, snapshot["limitations"])
         return RetrievalResult(
+            curriculum=curriculum,
             snapshot_id=snapshot_id,
             configuration_id=configuration_id,
             limitations=snapshot["limitations"],

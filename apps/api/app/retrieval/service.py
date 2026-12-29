@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from scripts.preprocessing.models import Chunk
 
+from .curriculum import Lookup
 from .database import NoActiveSnapshot, connect, retrieval_connection
 from .embeddings import EmbeddingService, InvalidText, validate_text, validate_vectors
 from .fusion import HybridConfig, fuse, unique_ranks
@@ -99,6 +100,7 @@ class HybridCandidates(BaseModel):
 
 
 class RetrievalResult(BaseModel):
+    curriculum: Lookup | None = Field(default=None, exclude=True)
     snapshot_id: Digest
     configuration_id: Digest
     strategy: Strategy

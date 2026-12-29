@@ -1,5 +1,18 @@
 # Ask-IIITDM engineering journal
 
+## 29 December 2026 · Curriculum lookup
+
+Two student prompts exposed different failure modes. For a CSE semester list all seven retrieved passages were FAQ entries. For course placement the right table reached the model but the reply was still withheld. V2 now checks the existing filtered structured snapshot for complete semester tables before applying the hybrid cutoff. The [parser](../apps/api/app/retrieval/curriculum.py) restores split rows, keeps alternatives in one slot and separates summer headings. The [renderer](../apps/api/app/answering/sections.py) requires every selected chunk to survive scope and context checks. It cites original pages and avoids generation. Richer questions continue through the ordinary pipeline.
+
+Offline observations on the 24-document snapshot
+
+- All 88 scoped list prompts across 11 curricula returned their intended table. The 60 previous development prompts kept identical routes, admitted chunk IDs and local answers. Generation was blocked, so this does not measure regenerated answers.
+- Systematically querying the indexed titles and individual usable codes with explicit branch and edition recovered the expected semester for 648 title occurrences and 547 code occurrences. These are catalogue consistency checks. They do not predict success on arbitrary paraphrases.
+- Checked the extracted titles against the semester sections in the original PDFs. The Design Engineering 2025 semester 4 row for Design of Engineering Components has overprinted digits on PDF p2. Its merged identifier is omitted from answers. The Engineering Physics 2025 code for Classical Mechanics and Relativity is visually in semester 2 although the text layer puts the code at the end of the page.
+- The full API run passed 556 with 13 skips. After refining title matching, 99 focused tests passed, including four new title/scope regressions. The installed FastAPI service returned HTTP 200 with zero model attempts for both reported questions and both year-specific CSE lists. The 2020 CSE semester 5 citation includes the heading on p2 and the rows on p3.
+
+The demo API uses image `sha256:95a1acde947ab01f01c74f237716b423418219fcb6a05f359be00d61df813245`. Rollback is tagged `ask-iiitdm-beta-api:sections-v2-before-curriculum`. The evaluation image remains pinned separately. No Groq calls, model changes, reindexing or result rescoring.
+
 ## 29 December 2026 · Simplified question entry
 
 Removed the five student-facing selectors. They required exact manifest labels, and picking one could exclude relevant shared documents. The web client sends the trimmed question and an empty filters object. API consumers retain the same metadata filtering options. The original query can be edited and resubmitted, with no conversation history sent to the model. The example buttons populate the text area without sending a request. Public Sans and the campus illustration ship with the web app. No external font requests are required.
