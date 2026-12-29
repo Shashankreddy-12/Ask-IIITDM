@@ -23,28 +23,51 @@ function liveWith(reply: () => Response | Promise<Response>) {
 }
 
 describe('single-turn question flow', () => {
-  it('serializes literal filters and sends only the submitted question and scope', async () => {
+  it('submits the question directly without manual scope controls or inherited filters', async () => {
     const { client, fetcher } = liveWith(() => json(fixture()))
     render(<App client={client} />)
-    fireEvent.click(screen.getByText('Filter by academic scope'))
-    fireEvent.change(screen.getByLabelText('Programme'), { target: { value: 'B.Tech' } })
-    fireEvent.change(screen.getByLabelText('Admitted batch'), { target: { value: 'UG/DD 2026' } })
-    fireEvent.change(screen.getByLabelText('Academic term'), { target: { value: 'Jul-Nov 2026' } })
-    fireEvent.change(screen.getByLabelText('Curriculum year'), { target: { value: '2025' } })
-    fireEvent.change(screen.getByLabelText('Source version'), { target: { value: '2024' } })
+    expect(screen.queryByRole('combobox')).toBeNull()
+    expect(screen.queryByText(/academic scope/i)).toBeNull()
     submit('  A scoped question?  ')
     await screen.findByRole('heading', { name: 'Answer' })
     expect(fetcher).toHaveBeenCalledWith('/api/answer', expect.objectContaining({ method: 'POST', credentials: 'omit',
-      body: JSON.stringify({ query: 'A scoped question?', filters: {
-        programme: 'B.Tech', cohort: 'UG/DD 2026', academic_term: 'Jul-Nov 2026', curriculum_year: 2025, version_label: '2024',
-      } }),
+      body: JSON.stringify({ query: 'A scoped question?', filters: {} }),
     }))
+    fireEvent.click(screen.getByRole('button', { name: 'New question' }))
+    expect((screen.getByLabelText('Ask a question') as HTMLTextAreaElement).value).toBe('')
+    expect(document.activeElement).toBe(screen.getByLabelText('Ask a question'))
     submit('Independent question?')
     await screen.findByText('Independent question?')
     const posts = fetcher.mock.calls.filter(([url]) => url === '/api/answer')
     expect(posts).toHaveLength(2)
     expect(JSON.parse(String(posts[1][1]?.body)).query).toBe('Independent question?')
     expect(String(posts[1][1]?.body)).not.toContain('A scoped question?')
+  })
+
+  it('lets students preview and edit an example before sending it', async () => {
+    const { client, fetcher } = liveWith(() => json(fixture()))
+    render(<App client={client} />)
+    await screen.findByText('Service ready')
+    const example = screen.getByRole('button', { name: /How many NPTEL credits/ })
+    fireEvent.click(example)
+    const input = screen.getByLabelText('Ask a question') as HTMLTextAreaElement
+    expect(input.value).toBe(example.textContent)
+    expect(document.activeElement).toBe(input)
+    fireEvent.keyDown(input, { key: 'Enter' })
+    expect(fetcher.mock.calls.some(([url]) => url === '/api/answer')).toBe(false)
+    fireEvent.keyDown(input, { key: 'Enter', ctrlKey: true })
+    await screen.findByRole('heading', { name: 'Answer' })
+    expect(fetcher.mock.calls.filter(([url]) => url === '/api/answer')).toHaveLength(1)
+  })
+
+  it('preserves the original wording for a clarification without automatically resubmitting', async () => {
+    const { client, fetcher } = liveWith(() => json({ ...mockAnswers.abstention, status: 'needs_clarification' }))
+    render(<App client={client} />)
+    submit('When are exams?')
+    await screen.findByRole('heading', { name: 'Clarification needed' })
+    fireEvent.click(screen.getByRole('button', { name: 'Edit question' }))
+    expect((screen.getByLabelText('Ask a question') as HTMLTextAreaElement).value).toBe('When are exams?')
+    expect(fetcher.mock.calls.filter(([url]) => url === '/api/answer')).toHaveLength(1)
   })
 
   it('validates blank input locally', async () => {
@@ -89,6 +112,21 @@ describe('single-turn question flow', () => {
 })
 
 describe('answer rendering and provenance', () => {
+  it('keeps source pages visible and expands the associated passage on demand', async () => {
+    const result = fixture()
+    result.citations[0].quotes = ['A passage on the cited page.']
+    const { client } = liveWith(() => json(result))
+    render(<App client={client} />)
+    submit()
+    const summary = await screen.findByText('View cited text')
+    const details = summary.closest('details')!
+    expect(details.open).toBe(false)
+    expect(details.contains(screen.getByText('Physical PDF pages'))).toBe(false)
+    fireEvent.click(summary)
+    expect(details.open).toBe(true)
+    expect(within(details).getByText(/A passage on the cited page/)).toBeTruthy()
+  })
+
   it('associates every returned ID with its own document and renders warnings and physical pages', async () => {
     const { client } = liveWith(() => json(mockAnswers.conflict))
     render(<App client={client} />)
@@ -134,7 +172,7 @@ describe('answer rendering and provenance', () => {
 
 describe('error states and mode isolation', () => {
   it.each([
-    [422, { detail: [{ msg: 'example', input: 'do not print' }] }, 'Check the question or filters'],
+    [422, { detail: [{ msg: 'example', input: 'do not print' }] }, 'Check the question'],
     [413, { detail: 'Request body is too large.' }, 'Request too large'],
     [429, { detail: 'Staging request limit exceeded.' }, 'Too many requests'],
     [503, { detail: 'Staging API is busy.' }, 'Service busy'],

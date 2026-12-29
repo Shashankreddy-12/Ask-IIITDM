@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { App } from './App'
 import { configureClient } from './api/config'
+import '@fontsource-variable/public-sans'
 import './styles.css'
 
 const root = createRoot(document.getElementById('root')!)

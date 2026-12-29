@@ -26,10 +26,10 @@ export function ServiceStatus({ client }: { client: AnswerClient }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
       <span role="status" className={`service-pill ${status}`}><span className="status-dot" />{labels[status]}</span>
-      <button className="quiet service-refresh" type="button" disabled={status === 'checking'} onClick={() => {
+      {status !== 'available' && <button className="quiet service-refresh" type="button" disabled={status === 'checking'} onClick={() => {
         setStatus('checking')
         setAttempt((previous) => previous + 1)
-      }}>Check again</button>
+      }}>Check again</button>}
     </div>
   )
 }

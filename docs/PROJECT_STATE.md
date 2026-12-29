@@ -1,5 +1,11 @@
 # Ask-IIITDM project state
 
+## 29 December 2026 · Student interface
+
+The [local V2 interface](http://127.0.0.1:8090) accepts natural-language questions without manual academic filters. Examples fill the editor and wait for submission. Use **Edit question** to add context after a clarification. **New question** starts with a blank editor. Source pages and warnings stay visible, with longer excerpts under **View cited text**. The API and retrieval code are unchanged.
+
+The next evaluation step remains T22–T24 only, after the shared quota replenishes. Follow the [resume instructions](sections-v2.md#finish-the-evaluation). No evaluation cases or model calls were used for this UI change. Resume preparation and hosting decisions follow the evaluation.
+
 ## 29 December 2026 · Local portfolio release
 
 [V2 on localhost](http://127.0.0.1:8090) serves source checkpoint `87157dc`. The original grounded beta remains on 8089. Both passed HTTP readiness and homepage checks. Use the [runbook](sections-v2.md) and [interview guide](interview-guide.md). No public deployment or independent student validation.

@@ -16,9 +16,9 @@ export function officialSourceUrl(raw: string): string | undefined {
 export function CitationCard({ citation, mock }: { citation: Citation; mock: boolean }) {
   const url = mock ? undefined : officialSourceUrl(citation.source_url)
   const metadata = [
-    ['Version', citation.version_label ?? 'Unspecified'],
-    ['Programme', citation.programme ?? 'Unspecified'],
-    ['Applicable batches', citation.applicable_batches?.length ? citation.applicable_batches.join(' · ') : 'Unspecified'],
+    ['Version', citation.version_label],
+    ['Programme', citation.programme],
+    ['Applicable batches', citation.applicable_batches?.length ? citation.applicable_batches.join(' · ') : null],
     ['Physical PDF pages', citation.pages.join(', ')],
     ['Curriculum year', citation.curriculum_year], ['Academic term', citation.academic_term],
     ['Effective from', citation.effective_from], ['Effective to', citation.effective_to],
@@ -36,9 +36,10 @@ export function CitationCard({ citation, mock }: { citation: Citation; mock: boo
         ))}
       </dl>
       {citation.quotes && citation.quotes.length > 0 && (
-        <div className="mt-3 space-y-2 border-l-2 border-current/20 pl-3 text-xs leading-relaxed text-muted" aria-label="Supporting quotes">
+        <details className="quotes">
+          <summary>View cited text</summary>
           {citation.quotes.map((quote, index) => <blockquote key={index}>“{quote}”</blockquote>)}
-        </div>
+        </details>
       )}
       {citation.warnings.length > 0 && <ul className="source-notes" aria-label="Source warnings">
         {citation.warnings.map((warning, index) => <li key={index}>{warning}</li>)}

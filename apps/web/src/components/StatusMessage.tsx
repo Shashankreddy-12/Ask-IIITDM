@@ -1,12 +1,12 @@
 import type { Failure } from '../api/client'
 
 const failures: Record<Failure, [string, string]> = {
-  validation: ['Check the question or filters', 'The server rejected the request. Check the selected labels and try a shorter question.'],
+  validation: ['Check the question', 'Try a shorter question and include the programme or term if relevant.'],
   request_too_large: ['Request too large', 'Shorten the question before submitting it again.'],
-  rate_limited: ['Too many requests', 'Wait briefly before submitting another question.'],
+  rate_limited: ['Too many requests', 'The request limit has been reached. Please try again later.'],
   busy: ['Service busy', 'The assistant is handling other requests. Wait briefly before submitting again.'],
   backend: ['Service unavailable', 'The request could not be processed by the assistant service.'],
-  retrieval: ['Retrieval unavailable', 'The server could not access the corpus snapshot, database or local embedding model.'],
+  retrieval: ['Retrieval unavailable', 'The document search is temporarily unavailable. Please try again later.'],
   generation: ['Answer generation failed', 'No verified answer was available. Try a shorter question or try again later.'],
   verification: ['Answer withheld', 'The draft failed a source check. Try asking for one rule at a time and include your batch or term.'],
   provider_request: ['Request declined', 'The model service rejected the request. Try one question at a time.'],

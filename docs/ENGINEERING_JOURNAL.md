@@ -1,5 +1,13 @@
 # Ask-IIITDM engineering journal
 
+## 29 December 2026 · Simplified question entry
+
+Removed the five student-facing selectors. They required exact manifest labels, and picking one could exclude relevant shared documents. The web client sends the trimmed question and an empty filters object. API consumers retain the same metadata filtering options. The original query can be edited and resubmitted, with no conversation history sent to the model. The example buttons populate the text area without sending a request. Public Sans and the campus illustration ship with the web app. No external font requests are required.
+
+This is a frontend change. The previous local web image is tagged `ask-iiitdm-beta-web:sections-v2-before-ui`. The evaluation candidate API, source corpus and 27 recorded first responses remain frozen.
+
+TypeScript checks, 54 frontend tests and the production build passed. Browser checks covered desktop and mobile, mock conflicts, citation navigation, editing and error recovery. The V2 web-only update preserved the API container ID. Both local homepages and readiness endpoints returned HTTP 200. No live answer requests were sent.
+
 ## 29 December 2026 · V2 portfolio release, source 87157dc
 
 Kept GPT-OSS 20B, the index, k=7 and the 6,500-token budget fixed. The selector can reserve a passage for the last part of a question before taking more neighboring passages. Added sentence-level checks for reversed permissions, courses versus credits and credit transfer versus completion. These checks cover particular wording and cannot establish general entailment. The new tests reject inverted approval and incorrect unit examples and retain the valid controls.

@@ -42,5 +42,9 @@ export function useAnswer(client: AnswerClient) {
     setState({ kind: 'idle' })
   }
 
-  return { state, submit, stopWaiting }
+  function reset() {
+    if (!active.current) setState({ kind: 'idle' })
+  }
+
+  return { state, submit, stopWaiting, reset }
 }
