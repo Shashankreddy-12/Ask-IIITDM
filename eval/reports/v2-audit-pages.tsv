@@ -1,0 +1,29 @@
+part	task	action	reference_pages	hybrid_rank	section_rank	admitted_rank_k7	admitted_rank_k14
+Q01.1	Attendance at 81%	clarify	attendance-jan-may-2026 p1 | attendance-jul-nov-2026 p1 | btech-ordinance p23 | dd-ordinance p24 | faq-2025 p1 | faq-2025 p7	4	4	4	4
+Q01.2	Medical documentation	answer	attendance-jan-may-2026 p1 | attendance-jan-may-2026 p2 | attendance-jan-may-2026 p3 | attendance-jul-nov-2026 p1	10	10		10
+Q02.1	Threshold comparison	answer	attendance-jan-may-2026 p1 | attendance-jul-nov-2026 p1	19	19		
+Q03.1	Missed quiz	clarify	btech-ordinance p24 | btech-ordinance p25 | calendar-jan-may-2026 p1 | calendar-jul-nov-2026-new p1 | calendar-jul-nov-2026-other p1 | dd-ordinance p25 | dd-ordinance p26 | faq-2025 p8 | grading-jan-may-2026 p1	1	1	1	1
+Q03.2	Medical leave	answer	attendance-jan-may-2026 p1 | attendance-jan-may-2026 p2 | attendance-jan-may-2026 p3 | attendance-jul-nov-2026 p1	5	5	5	5
+Q04.1	U eligibility and timing	answer	btech-ordinance p25 | dd-ordinance p26 | faq-2025 p7 | faq-2025 p8	1	1	1	1
+Q05.1	Semester and cumulative averages	clarify	btech-ordinance p27 | dd-ordinance p28	1	1	1	1
+Q05.2	B and C points	clarify	btech-ordinance p25 | dd-ordinance p26 | faq-2025 p7 | grading-jan-may-2026 p1 | grading-jul-nov-2025 p1	8	8		8
+Q07.1	Semester six cap	clarify	btech-ordinance p19 | btech-ordinance p21 | dd-ordinance p19 | dd-ordinance p22 | faq-2025 p1 | faq-2025 p2 | faq-2025 p4 | faq-2025 p6	1	1	1	1
+Q07.2	Approval	clarify	btech-ordinance p19 | btech-ordinance p21 | dd-ordinance p19 | dd-ordinance p22 | faq-2025 p4 | faq-2025 p5 | faq-2025 p6 | registration-jul-nov-2025 p1	1	1	1	1
+Q08.1	Smart Manufacturing minimum	clarify	bt-sm-2020 p4 | bt-sm-2025 p4 | btech-ordinance p19 | btech-ordinance p20 | faq-2025 p2	2	2	1	1
+Q08.2	Two credits short	clarify	bt-sm-2025 p4 | btech-ordinance p28 | faq-2025 p1 | faq-2025 p2 | faq-2025 p4	2	2	1	1
+Q09.1	Direction of transfer	clarify	btech-ordinance p20 | dd-ordinance p21 | faq-2025 p12	2	2	2	2
+Q10.1	Moodle escalation	partial	faq-2025 p5 | freshers-handbook-2024 p5 | freshers-handbook-2024 p6 | freshers-handbook-2024 p7 | registration-jul-nov-2025 p1	7	7	7	7
+Q11.1	Cross-department elective	clarify	bt-me-2020 p3 | bt-me-2025 p3 | faq-2025 p3 | faq-2025 p4 | faq-2025 p6 | registration-jul-nov-2025 p1	3	3	3	3
+Q11.2	Prerequisite check	partial	faq-2025 p4 | faq-2025 p5 | faq-2025 p6	2	2	2	2
+Q12.1	Late elective drop	clarify	btech-ordinance p21 | btech-ordinance p22 | calendar-jan-may-2026 p1 | calendar-jul-nov-2026-other p1 | faq-2025 p5 | registration-jul-nov-2025 p1	2	2	2	2
+Q13.1	CGPA and grade	answer	faq-2025 p5	1	1	1	1
+Q13.2	Credit cap	answer	faq-2025 p3 | faq-2025 p4	9	13		13
+Q15.1	Payment receipt contact	partial	freshers-handbook-2024 p8 | freshers-handbook-2024 p21 | registration-jul-nov-2025 p1	2	2	2	2
+Q17.1	Hostel room change	partial	freshers-handbook-2024 p4 | freshers-handbook-2024 p17 | freshers-handbook-2024 p18 | freshers-handbook-2024 p19 | freshers-handbook-2024 p21	1	1	1	1
+Q22.1	Festival dates	clarify	calendar-jan-may-2026 p1	1	1	1	1
+Q22.2	Volunteer attendance	partial	attendance-jan-may-2026 p1 | attendance-jan-may-2026 p4 | attendance-jan-may-2026 p5 | attendance-jan-may-2026 p7 | attendance-jul-nov-2026 p1	5	10		10
+Q24.1	Next registration	clarify	btech-ordinance p21 | calendar-jul-nov-2026-new p1 | calendar-jul-nov-2026-other p1 | registration-jul-nov-2025 p1	3	3	3	3
+Q24.2	Current endsems	clarify	calendar-jan-may-2026 p1 | calendar-jul-nov-2026-new p1 | calendar-jul-nov-2026-other p1	3	3	3	3
+Q25.1	Pongal	clarify	calendar-jan-may-2026 p1	2	2	2	2
+Q29.2	Medical centre location	partial	attendance-jan-may-2026 p2 | freshers-handbook-2024 p4 | freshers-handbook-2024 p6 | freshers-handbook-2024 p21	2	2	2	2
+Q30.1	Late travel	partial	freshers-handbook-2024 p3 | freshers-handbook-2024 p8 | freshers-handbook-2024 p21	1	1	1	1

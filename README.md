@@ -1,6 +1,63 @@
 # Ask-IIITDM
 
-Ask-IIITDM is a citation-first project for IIITDM Kancheepuram. Phase 2 provides verified exact vector retrieval. Phase 3 adds Groq answering with citations to frozen evidence, including physical pages, source offsets and coverage warnings. The developer approved the verified Phase 3 checkpoint for continued development. [Project state](docs/PROJECT_STATE.md)
+Ask-IIITDM helps students look up academic rules, course requirements and semester dates at IIITDM Kancheepuram. Its local beta searches **24 PDFs covering 581 pages** and links answers to the passages used. It has no access to student records. Rules vary by batch and semester, so students should verify consequential decisions with the institute.
+
+**V2 portfolio demo** · [Open locally](http://127.0.0.1:8090) · [Start and stop](docs/sections-v2.md#start-and-stop) · [Release review](eval/reports/v2-final.html) · [Interview guide](docs/interview-guide.md) · [Project state](docs/PROJECT_STATE.md) · [Engineering decisions](docs/ENGINEERING_JOURNAL.md)
+
+## How the grounded beta works
+
+```mermaid
+flowchart TD
+    PDF[24 institute PDFs] --> Parse[Text extraction and OCR with physical pages]
+    Parse --> Index[Chunks, embeddings and document metadata]
+    User[React client] --> API[NGINX and FastAPI]
+    API --> Dense[pgvector similarity]
+    API --> Terms[BM25 lexical search]
+    Index --> Dense
+    Index --> Terms
+    Dense --> Merge[Reciprocal rank fusion]
+    Terms --> Merge
+    Merge --> Evidence[Course identifiers, policy scope and passage selection]
+    Evidence --> Direct[Local table and rule lookups]
+    Evidence --> Model[Groq GPT-OSS 20B structured claims]
+    Model --> Check[Validate references, numbers and course codes]
+    Direct --> Result[Answer with source pages, clarification or abstention]
+    Check --> Result
+    Result --> User
+```
+
+The two search paths handle different vocabulary. Dense retrieval helps with paraphrases. BM25 and exact identifiers matter when a single course code changes the answer. [Rank fusion](apps/api/app/retrieval/fusion.py) combines positions from both lists without calibrating their scores. The [beta](deploy/beta/app.py) has the cross-encoder reranker disabled.
+
+For generated answers, the model selects passage IDs and the [server](apps/api/app/answering/grounded.py) resolves them to quotes and physical pages. A matching quotation can still answer the wrong part of a question. The [blind evaluation protocol](eval/datasets/blind-release/README.md) measures completeness and unsupported decisions separately.
+
+## Evaluation
+
+**29 December 2026 · V2 release checkpoint**. On a [developer-written set](eval/datasets/v2-final/cases.tsv), 15/20 answerable questions were complete. All seven attempted boundary cases were handled appropriately. Three partial-answer cases await quota. The 17/20 completeness target was missed. Keep V2 local and verify academic decisions with the institute. No independent student results are available.
+
+The [review by question](eval/reports/v2-final.tsv) separates correct answers, source support and matching quotes. One festival ended a day early in the generated reply even though the quoted calendar included the final day. On a separate [offline retrieval comparison](eval/reports/v2-final-retrieval.tsv), reference-page coverage rose from 23/28 to 25/28 at the same seven-passage limit. These evaluations have different denominators.
+
+### Earlier experiments
+
+The links below describe the development history. Some archived reports contain long source excerpts and are available only in the evaluation workspace. The V2 release scorecard and frozen cases above are included in the repository.
+
+The [model comparison](eval/reports/student30-20b-vs-120b.html) compares GPT-OSS 20B and 120B. The [early V2 comparison](eval/reports/sections-v2.html) compares GPT-OSS 20B on seven development cases. Four were complete versus three previously.
+
+The [evidence isolation experiment](eval/reports/oracle-probe.html) compares two models on identical reference excerpts and ordinary hybrid results, alongside the current beta. With verified evidence both models covered all requested facts on seven comparable probes. Only four answers per model were also free of unsupported additions. This small diagnostic is separate from the blind evaluation.
+
+The [frozen run](eval/reports/blind-release.html) had 30 first attempts, including a rate-limit error. After correcting one provisional label against the original calendar, 4 of 19 answerable questions were complete, 7 partial, 6 misses and 2 unsafe. The developer review counted 50 supported claims out of 53. All 32 quoted passages matched source text. The gap between quote matching and answer quality is why the project remains local.
+
+The [development retest](eval/reports/release-followup.html) covers ten selected cases after changes to calendar handling, passage grouping and numeric validation. It is separate from the frozen score. [Interview guide](docs/interview-guide.md)
+
+## Open an existing local beta
+
+With the populated beta database, pinned model and tokenizer caches, cleaned pages and local Docker secrets already configured, start the existing containers and check readiness.
+
+```powershell
+docker compose -f compose.beta.yml start
+Invoke-RestMethod http://127.0.0.1:8089/api/ready
+```
+
+Open [the local beta](http://127.0.0.1:8089). The evaluated API uses `BETA_PIPELINE_MODE=advanced` and `BETA_ANSWER_MODE=grounded`. A new Compose deployment defaults to extractive answering. See the [container setup and verification record](eval/reports/phase11-step1-local-beta.md) for dependencies. The Windows setup below covers the separate development stack.
 
 ## First setup on Windows
 

@@ -1,0 +1,29 @@
+part	prior_admitted_reference_pages	final_admitted_reference_pages	prior_hit	final_hit
+Q01.1	btech-ordinance p23, dd-ordinance p24	btech-ordinance p23, dd-ordinance p24	1	1
+Q01.2			0	0
+Q02.1			0	0
+Q03.1	btech-ordinance p24, btech-ordinance p25, dd-ordinance p25, dd-ordinance p26, faq-2025 p8	btech-ordinance p24, btech-ordinance p25, dd-ordinance p25, dd-ordinance p26, faq-2025 p8	1	1
+Q03.2	attendance-jan-may-2026 p1, attendance-jul-nov-2026 p1	attendance-jan-may-2026 p1, attendance-jul-nov-2026 p1	1	1
+Q04.1	btech-ordinance p25, faq-2025 p7	btech-ordinance p25, faq-2025 p7	1	1
+Q05.1	btech-ordinance p27, dd-ordinance p28	btech-ordinance p27, dd-ordinance p28	1	1
+Q05.2			0	0
+Q07.1	btech-ordinance p19, btech-ordinance p21, dd-ordinance p22	btech-ordinance p19, btech-ordinance p21, dd-ordinance p22	1	1
+Q07.2	btech-ordinance p19, btech-ordinance p21, dd-ordinance p22, registration-jul-nov-2025 p1	btech-ordinance p19, btech-ordinance p21, dd-ordinance p22, registration-jul-nov-2025 p1	1	1
+Q08.1	bt-sm-2025 p4, btech-ordinance p19, faq-2025 p2	bt-sm-2025 p4, btech-ordinance p19, faq-2025 p2	1	1
+Q08.2	bt-sm-2025 p4, faq-2025 p2	bt-sm-2025 p4, faq-2025 p2	1	1
+Q09.1	btech-ordinance p20, dd-ordinance p21	btech-ordinance p20, dd-ordinance p21	1	1
+Q10.1	faq-2025 p5	faq-2025 p5	1	1
+Q11.1	faq-2025 p4, registration-jul-nov-2025 p1	faq-2025 p4, registration-jul-nov-2025 p1	1	1
+Q11.2	faq-2025 p4, faq-2025 p5	faq-2025 p4, faq-2025 p5	1	1
+Q12.1	faq-2025 p5	faq-2025 p5	1	1
+Q13.1	faq-2025 p5	faq-2025 p5	1	1
+Q13.2		faq-2025 p4	0	1
+Q15.1	freshers-handbook-2024 p8	freshers-handbook-2024 p8	1	1
+Q17.1	freshers-handbook-2024 p4, freshers-handbook-2024 p17	freshers-handbook-2024 p4, freshers-handbook-2024 p17	1	1
+Q22.1	calendar-jan-may-2026 p1	calendar-jan-may-2026 p1	1	1
+Q22.2		attendance-jan-may-2026 p4	0	1
+Q24.1	calendar-jul-nov-2026-other p1	calendar-jul-nov-2026-other p1	1	1
+Q24.2	calendar-jul-nov-2026-other p1	calendar-jul-nov-2026-other p1	1	1
+Q25.1	calendar-jan-may-2026 p1	calendar-jan-may-2026 p1	1	1
+Q29.2	freshers-handbook-2024 p4, freshers-handbook-2024 p6	freshers-handbook-2024 p4, freshers-handbook-2024 p6	1	1
+Q30.1	freshers-handbook-2024 p3	freshers-handbook-2024 p3	1	1

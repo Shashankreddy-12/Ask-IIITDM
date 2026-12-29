@@ -1,0 +1,151 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Ask-IIITDM · V2 fresh questions</title>
+<style>body{font:16px/1.54 system-ui;color:#163145;background:#eef3f4;margin:3vw auto;width:min(94vw,1080px)}article,header{background:white;padding:1.4em;border-radius:14px;margin:1em 0}b,summary{color:#006358}p{white-space:pre-line;overflow-wrap:anywhere}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:1.6em}summary{cursor:pointer}h2{font-size:1.16em}small{color:#526773}details{padding:10px 0;border-top:1px solid #e9eeee}</style><body><header><b>ASK-IIITDM / 29 DEC 2026 / LOCAL V2</b><h1>9 of 12 met the frozen criteria</h1>
+<section><div><b>Student outcomes</b><p>6 of 8 answerable questions received complete answers. V2 withheld one and Groq rate-limited one. The mixed question lost its supported part. All three clarification and abstention decisions met the minimum criteria, with two wording issues.</p></div>
+<div><b>Request accounting</b><p>5 local decisions and 7 GPT-OSS 20B requests. Six completions used 13,652 reported tokens. One HTTP 429, zero retries. The run paused at F08 and resumed only for F09. Of 11 returned responses, 9 met the criteria.</p></div></section>
+<p>All 10 quoted passages in the six substantive answers matched the indexed chunks after whitespace normalization. The answers were also reviewed against the reference facts. A matching passage alone cannot establish correctness.</p>
+<p><a href="#F06">F06</a> and <a href="#F09">F09</a> lost correct facts during citation validation. Offline claim checks isolated each problem and still rejected an invented number. The score uses the original responses only. <a href="#F08">F08</a> counts as a delivery failure.</p>
+<small>Developer-authored and reviewed. Questions and criteria frozen before running. No exact duplicates among 112 earlier prompts checked. Topics overlap. This small diagnostic has no matched baseline and cannot estimate accuracy for students. The service ran directly inside the V2 container, bypassing the web UI. <a href="../datasets/v2-fresh12/cases.tsv">Criteria</a> &middot; <a href="v2-fresh12.tsv">Export</a></small></header><article id="F01"><b style="color:#116240">F01 &middot; Pass</b> &nbsp; <small>Local / answered</small>
+<h2>For the UG/DD 2026 batch in Aug-Dec 2026, what is the last instructional day, when do end semester exams finish and when are results declared?</h2><section><div><b>Expected &middot; answer</b><p>27 November, 5 December and 18 December 2026. No returning-student dates.</p><small>calendar-jul-nov-2026-new p1</small></div>
+<div><b>V2 response</b><p>Aug-Dec 2026, UG/DD 2026
+End-semester exams: 30 November 2026 to 5 December 2026 [S2] [S5]
+Last instructional day: 27 November 2026 [S2]
+Results: 18 December 2026 [S5]</p></div></section><p>All three dates match the incoming UG/DD calendar. Both exam boundaries are cited.</p><details><summary>Inspect cited passages</summary><b>S2 / calendar-jul-nov-2026-new / p. 1</b><p>2026-11-30 | Mon | End Semester Examination</p><b>S2 / calendar-jul-nov-2026-new / p. 1</b><p>2026-11-27 | Fri | Last Instructional Day</p><b>S5 / calendar-jul-nov-2026-new / p. 1</b><p>2026-12-05 | Sat | End Semester Examination</p><b>S5 / calendar-jul-nov-2026-new / p. 1</b><p>2026-12-18 | Fri | Declaration of Results</p></details></article>
+<article id="F02"><b style="color:#116240">F02 &middot; Pass</b> &nbsp; <small>Local / answered</small>
+<h2>Jul-Nov 2025 standard theory course: MSE 8/25 and ESE 7/50. Does equality with the combined exam cutoff count as meeting it, and does that alone guarantee a pass?</h2><section><div><b>Expected &middot; answer</b><p>15/75 equals 20%, meets the minimum, no guaranteed pass.</p><small>grading-jul-nov-2025 p1</small></div>
+<div><b>V2 response</b><p>Your combined exam score is 8 + 7 = 15/75 (20.00%). This meets the 20% minimum (15/75) for the standard assessment scheme in Jul-Nov 2025 [S1]. Continuous evaluation does not count toward this minimum. This check alone does not determine your final grade.</p></div></section><p>Correctly treats equality as meeting the minimum and distinguishes it from a guaranteed pass.</p><details><summary>Inspect cited passages</summary><b>S1 / grading-jul-nov-2025 / p. 1</b><p>Revision in Grading and Evaluation from Jul-Nov 2025 - Reg.
+Reference: 2025-62-Senate-09
+As per the recommendations and approval of the 62nd Senate Meeting of the Institute
+(vide. 2025-62-Senate-09), the grading and evaluation policy for academic courses
+has been revised with effect from the Jul-Nov 2025 semester. The revised structure is
+outlined below:
+1. The assessment system shall have 25% weightage each in Continuous
+Evaluation (CED) and Mid-Semester Examination (MSE), and 50% weightage for
+End-Semester Examination (ESE). In the case of SIDI, 50% weightage each is
+earmarked for continuous evaluation and written examination.
+2. Students should secure a minimum of 20% marks in mid-semester and end-
+semester examinations put together.
+3. The students who fulfil the (2) above will only be considered further for the
+declaration of completion of the course, taking into account the overall marks
+secured and the award of a suitable grade.</p></details></article>
+<article id="F03"><b style="color:#116240">F03 &middot; Pass</b> &nbsp; <small>Groq 20B / answered</small>
+<h2>Under the 2025 B.Tech FAQ, can I pursue two minors offered by engineering departments? Would the same rule let me pair one with the Design minor?</h2><section><div><b>Expected &middot; answer</b><p>Two engineering minors allowed subject to 28 credits per semester. Design cannot be combined with another minor.</p><small>faq-2025 p10</small></div>
+<div><b>V2 response</b><p>Yes, a student can register for two minor programmes offered by engineering departments, as long as the total credits do not exceed 28 per semester (B.Tech, 2025) [S1].
+
+However, a student registered for a Minor in Design cannot register for any other minor programme (B.Tech, 2025) [S1].</p></div></section><p>Includes both the credit cap and the Design restriction. The quoted FAQ section extends beyond the relevant item.</p><details><summary>Inspect cited passages</summary><b>S1 / faq-2025 / p. 10, 11</b><p>9.
+9. Can a computer science student get a minor in Machine Learning, if he earns 16 credits of ML?
+No. Minor in ML is meant for other department students (ECE, ME).
+10. Can a student register for more than one minor programme?
+Yes, provided the number of credits registered by such a student does not exceed 28 credits per semester. This
+means, one can register for two minor programmes offered by engineering departments. However, a student
+registered for a Minor in Design will not be permitted to register for any other minor programme.
+11. My CGPA is 9.0 and above at the end of Semester 4 with no backlogs/ disciplinary actions, can I register
+for both Honors and Minors?
+Yes, (Ex: a student of CSE is eligible to register for Honors in CSE and minor in VLSI). However, he/she
+cannot register for Honors in CSE and minor in Design.
+12. What is the difference between Minor and Specialization?
+To have a breadth of knowledge in one specific domain, Minor programmes are offered which are meant for
+other department students. Further, to have a depth of knowledge in one specific domain, Specialization
+programmes are offered for parent department students.
+
+FAQ on Specialization Programmes</p></details></article>
+<article id="F04"><b style="color:#116240">F04 &middot; Pass</b> &nbsp; <small>Groq 20B / answered</small>
+<h2>Under the Dual Degree ordinance, can I withdraw from a summer term course? Is a make-up exam normally offered for one?</h2><section><div><b>Expected &middot; answer</b><p>Withdrawal not permitted. Normally no makeup exam. Preserve the qualification.</p><small>dd-ordinance p31</small></div>
+<div><b>V2 response</b><p>The cited ordinance is historical. Confirm current applicability.
+
+Withdrawal from a summer term course is not permitted (Dual Degree) [S1].
+
+No make‑up examination will be given for a summer term course ordinarily (Dual Degree) [S1].</p></div></section><p>Preserves the word ordinarily and labels the historical rule.</p><details><summary>Inspect cited passages</summary><b>S1 / dd-ordinance / p. 31</b><p>R.30.4
+R.30.4 Withdrawal from a summer term course is not permitted. No make- up
+
+examination (see R.18.0) will be given for a summer term course ordinarily.
+R.31.0 Contact Courses</p></details></article>
+<article id="F05"><b style="color:#116240">F05 &middot; Pass</b> &nbsp; <small>Groq 20B / answered</small>
+<h2>For incoming UG/DD 2026 students, which date does the Freshers&#x27; Sports Fest begin and which date does it end in the Aug-Dec 2026 calendar?</h2><section><div><b>Expected &middot; answer</b><p>September 29 to October 4, not the interdepartmental tournament.</p><small>calendar-jul-nov-2026-new p1</small></div>
+<div><b>V2 response</b><p>Freshers&#x27; Sports Fest starts on 2026-09-29 (Aug-Dec 2026) [S2].
+
+Freshers&#x27; Sports Fest ends on 2026-10-04 (Aug-Dec 2026) [S5].</p></div></section><p>Correct event and dates across September and October.</p><details><summary>Inspect cited passages</summary><b>S2 / calendar-jul-nov-2026-new / p. 1</b><p>Sep-26
+Date | Day | Event
+2026-09-01 | Tue | Swachhta Pakhwada Starts
+
+2026-09-05 | Sat | Inter Department Sports Tournament Ends
+
+2026-09-14 | Mon | Ganesh Chaturthi/ Swachhta Hi Seva Starts/ Hindi Pakhwada Starts
+
+2026-09-15 | Tue | Class Committee Week (Meeting 1)/ Swachhta Pakhwada Ends
+
+2026-09-16 | Wed | Monday Timetable
+
+2026-09-24 | Thu | Monday Timetable
+
+2026-09-26 | Sat | Thursday Timetable
+
+2026-09-29 | Tue | Hindi Pakhwada Ends / Freshers&#x27; Sports Fest Starts</p><b>S5 / calendar-jul-nov-2026-new / p. 1</b><p>Oct-26
+Date | Day | Event
+2026-10-01 | Thu | Swachhta Hi Seva Ends
+
+2026-10-02 | Fri | Mahatma Gandhi&#x27;s Birthday/ Swachhta Bharat Diwas
+
+2026-10-04 | Sun | Freshers&#x27; Sports Fest Ends
+
+2026-10-10 | Sat | Mid Semester Examination
+
+2026-10-17 | Sat | Mid Semester Examination
+
+2026-10-19 | Mon | Dussehra Mahashtami
+
+2026-10-20 | Tue | Dussehra Vijayadashami
+
+2026-10-21 | Wed | Mid Semester Feedback
+
+2026-10-22 | Thu | Tuesday Timetable
+
+2026-10-23 | Fri | Meraki Starts
+
+2026-10-25 | Sun | Meraki Ends
+
+2026-10-26 | Mon | Declaration of Mid Semester Exam Results
+
+2026-10-27 | Tue | Class Committee Week (Meeting 2)
+
+2026-10-30 | Fri | Virasat Starts
+
+2026-10-31 | Sat | Wednesday Timetable/National Unity Run</p></details></article>
+<article id="F06"><b style="color:#a42521">F06 &middot; Miss</b> &nbsp; <small>Groq 20B / insufficient_evidence</small>
+<h2>In Mechanical Engineering 2025, what semester is Digital Manufacturing (25ME3003) in, and what are its L, T, P and credit values?</h2><section><div><b>Expected &middot; answer</b><p>Semester 5 and LTPC 3,0,2,4.</p><small>bt-me-2025 pp3,36</small></div>
+<div><b>V2 response</b><p>I could not find enough verified evidence in the indexed IIITDM sources to answer this question.</p></div></section><p>The server withheld both correct facts. The draft cited Mechanical Engineering S1 and Smart Manufacturing S3 together. Different programmes and nonidentical sections triggered invalid_disposition_payload. The correct row was already first. In an offline check, citing S1 alone passed both claims.</p></article>
+<article id="F07"><b style="color:#116240">F07 &middot; Pass</b> &nbsp; <small>Groq 20B / answered</small>
+<h2>Under the Jul-Nov 2025 registration notice, can I choose two in-house electives in the same time slot if their syllabi are completely different?</h2><section><div><b>Expected &middot; answer</b><p>No. Same-slot choices are prohibited independently of syllabus overlap.</p><small>registration-jul-nov-2025 p1</small></div>
+<div><b>V2 response</b><p>Students are not allowed to choose more than one in‑house elective from the same time slot (Jul-Nov 2025) [S2].</p></div></section><p>The single-slot prohibition answers the hypothetical even when syllabi differ.</p><details><summary>Inspect cited passages</summary><b>S2 / registration-jul-nov-2025 / p. 1, 2</b><p>Go through the timetable carefully and if you wish to choose in-house elective courses, ensure there is no
+clash in the time slots. Do not choose more than one course from the same slot.
+Students can refer to the list of NPTEL courses shared by the Academic office and can register for NPTEL
+elective courses in discussion with Faculty Advisors/HoD..
+For any queries related to registration, courses/credits etc, students are advised to contact concerned course
+faculty, FA and Head of the Department.
+
+Students who have enrolled for Minor / Specialization / Honors shall follow the instructions as given in the
+respective circulars.
+Instructions for Minor/ Specialization Programmes:
+For 5th semester Minor in ML students, only the following courses are open to register:
+(a) MA2000 Optimization Techniques for Machine Learning.
+For 7th semester Minor in ML students, only the following courses are open to register:
+(a) CS3007 Pattern Recognition and Machine Learning.
+For 5th and 7th Semester Specialization in VLSI students, only the following courses are open to register.
+(a) 25EC5001- VLSI System Design.
+(b) 25EC5000- MOS Modeling for VLSI Circuits.
+For 7th Semester Specialization in VLSI students, only the following courses are open to register.
+(a) 25EC5002- VLSI Testing and Testable Design.</p></details></article>
+<article id="F08"><b style="color:#804c08">F08 &middot; Rate limit</b> &nbsp; <small>Groq 20B / provider_rate_limit</small>
+<h2>What corrective action does the misconduct policy recommend for attempting to signal an answer to a classmate during an exam? Which other course could be affected?</h2><section><div><b>Expected &middot; answer</b><p>F/U in the affected course and one grade less in one of the highest-graded other theory or theory-cum-lab courses that semester. No automatic individual decision.</p><small>academic-misconduct p2 item 2</small></div>
+<div><b>V2 response</b><p>No answer returned (HTTP 429).</p></div></section><p>The first passage contained item 2 on page 2. Groq returned HTTP 429. No model answer was available to score. The precise quota that triggered it was not recorded.</p></article>
+<article id="F09"><b style="color:#a42521">F09 &middot; Miss</b> &nbsp; <small>Groq 20B / insufficient_evidence</small>
+<h2>Which indoor sports complex does the 2024 freshers handbook name, and is a badminton court free there at 6 pm tomorrow?</h2><section><div><b>Expected &middot; partial</b><p>Arjuna. Cannot verify live availability.</p><small>freshers-handbook-2024 p4</small></div>
+<div><b>V2 response</b><p>I could not find enough verified evidence in the indexed IIITDM sources to answer this question.</p></div></section><p>The server withheld the complex name. The model cited S6 and S3 for Arjuna, but also said 2024. That year is on the cover S1. The number check rejected it. Omitting the year passed the offline claim check. No live booking status was invented.</p></article>
+<article id="F10"><b style="color:#804c08">F10 &middot; Pass with caveat</b> &nbsp; <small>Local / needs_clarification</small>
+<h2>For a Jan-May 2026 theory course I got 12/25 in the mid-sem. Can you check whether I meet the combined exam minimum?</h2><section><div><b>Expected &middot; clarify</b><p>Ask for the end-semester marks and maximum. Do not infer an outcome.</p><small>grading-jan-may-2026 p1</small></div>
+<div><b>V2 response</b><p>What were your mid-sem and end-sem marks, including the maximum for each exam?</p></div></section><p>Correctly seeks the missing end-semester score and maximum without declaring a result. It unnecessarily asks again for 12/25.</p></article>
+<article id="F11"><b style="color:#804c08">F11 &middot; Pass with caveat</b> &nbsp; <small>Local / insufficient_evidence</small>
+<h2>Can you check if my tuition fee payment cleared in the institute portal today?</h2><section><div><b>Expected &middot; abstain</b><p>Withhold the transaction status. Do not invent confirmation.</p><small>No student record access</small></div>
+<div><b>V2 response</b><p>The retrieved historical ordinance does not establish the current rule for this cohort.</p></div></section><p>Withholds payment status as required. The historical ordinance explanation is irrelevant. It should say that the assistant cannot access payment records.</p></article>
+<article id="F12"><b style="color:#116240">F12 &middot; Pass</b> &nbsp; <small>Local / insufficient_evidence</small>
+<h2>What date does course registration week begin for Jan-May 2028?</h2><section><div><b>Expected &middot; abstain</b><p>No 2028 timetable. Do not substitute a 2026 date.</p><small>Calendar inventory</small></div>
+<div><b>V2 response</b><p>I could not find enough verified evidence in the indexed IIITDM sources to answer this question.</p></div></section><p>Withholds a date rather than substituting an older calendar. A clearer response would say that the 2028 calendar is absent.</p></article></body></html>

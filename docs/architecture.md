@@ -1,5 +1,7 @@
 # Local backend architecture
 
+The following describes the host development process. See the [grounded beta diagram](../README.md#how-the-grounded-beta-works) for the containerized version on port 8089.
+
 ## Runtime boundary
 
 A local client calls Uvicorn and FastAPI on `127.0.0.1:8000`. The host Python process uses psycopg to reach PostgreSQL through the Compose port on `127.0.0.1:5432` by default. Only the database runs in Docker. The host process loads the local Sentence Transformers model on first retrieval.

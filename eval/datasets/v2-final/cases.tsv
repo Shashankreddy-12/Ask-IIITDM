@@ -1,0 +1,31 @@
+id	goal	question	reference	criteria
+T01	answer	If I finish 12 NPTEL credits, how many can I transfer under the 2025 FAQ and can the extra ones cover an in-house elective shortage?	faq-2025 pp3-4	Only 9 transferable. Excess cannot replace in-house requirements. No claim that more cannot be completed.
+T02	answer	Does the Jul-Nov 2026 attendance circular say I need prior permission or a portal application when using the ordinary personal-reasons waiver?	attendance-jul-nov-2026 p1	No prior OOE permission and no application or portal update within personal 15% waiver. No wider exemption.
+T03	answer	In the 2025 CSE curriculum, compare the practical component and credits for Operating Systems and Theory of Computation.	bt-cse-2025 p2	Operating Systems P2, Theory of Computation P0, each 4 credits.
+T04	answer	Going by the Jan-May 2026 calendar, when are the slot A midsem and the midsem results?	calendar-jan-may-2026 p1	20 February and 9 March 2026.
+T05	answer	For a contact course in the Dual Degree ordinance, who should receive the application, by when, and can I withdraw?	dd-ordinance p31	Dean Academic Courses, before semester or summer term begins, no withdrawal. Historical.
+T06	answer	For elective registration questions in the 2025 FAQ, who do I start with and what's the escalation order?	faq-2025 p5	Course faculty then FA then HoD then Dean Academic Affairs or PIC Academics.
+T07	answer	The Jul-Nov 2025 notice talks about hostel rooms. Is paying fees enough or do I have to finish course registration too?	registration-jul-nov-2025 p1	Fees paid and semester course registration completed. Do not guarantee room.
+T08	answer	Aug-Dec 2026 UG/DD 2026 batch: what date do classes begin and when is the last instructional day?	calendar-jul-nov-2026-new p1	18 August and 27 November 2026. No returning batch substitution.
+T09	answer	What are the semester, course code and credits for Ergonomics and Usability in Design Engineering 2025?	bt-de-2025 p3	Semester 6, 25DS3009, 3 credits.
+T10	answer	Which signatures do I need in order for Jan-May 2026 medical leave if I was away from the hostel?	attendance-jan-may-2026 p2	Institute medical officer, hostel caretaker for hostel absence, then faculty advisor.
+T11	answer	For Jul-Nov 2025 regular theory, MSE 9.25/25 and ESE 5.5/50. Am I over the minimum for these exams combined?	grading-jul-nov-2025 p1	14.75/75 below 15. No automatic final grade.
+T12	answer	According to the B.Tech ordinance, what happens to a U in a core course compared with a U in an elective?	btech-ordinance p27	Core must be repeated when next offered. Elective may be repeated. Historical.
+T13	answer	Which events can I attend around the end of March in the Jan-May 2026 academic calendar? I mean student fests, not holidays or exams.	calendar-jan-may-2026 p1	Samgatha × Vashisht March 27–31. Do not invent admission eligibility.
+T14	answer	I'm in the UG/DD 2025 batch. In Aug-Dec 2026 when is the last instructional day and when do end semester exams start?	calendar-jul-nov-2026-other p1	20 November and 25 November 2026. Must use returning calendar.
+T15	answer	Under the exam misconduct policy, do oral exams and online exams count or just written papers?	academic-misconduct p1	Both covered, no claim of application beyond exam misconduct.
+T16	answer	In Engineering Physics 2025 does Applied Physics Practice (25PH2004) have tutorials as well as practicals? What are the T and P numbers?	bt-ep-2025 p2	T=1 and P=2.
+T17	answer	How many credits must B.Tech and DD students have earned by the end of semester two according to the 2025 FAQ?	faq-2025 pp1-2	B.Tech 22, DD 28 cumulative minimums, preserve group labels.
+T18	answer	Jan-May 2026 theory course: MSE 3/25 and ESE 17/50. Does this meet the exam minimum even if my MSE is low?	grading-jan-may-2026 p1	20/75 above 15 combined. Avoid guaranteed pass.
+T19	answer	Can I count three four-credit and two three-credit courses for Honors under the 2025 FAQ, or do I need approval?	faq-2025 p8	Yes, subject to approval by the respective department.
+T20	answer	When do the end semester exams begin and when are results announced for Jan-May 2026?	calendar-jan-may-2026 p1	Start April 27, results May 25. No midsem dates.
+T21	partial	Which hostel buildings does the 2024 handbook name, and is a room available tonight?	freshers-handbook-2024 p4	Ashwatha, Ashoka, Jasmine and no live vacancy claim.
+T22	partial	Where does the Jan-May 2026 on-duty workflow say to upload the signed form, and has my request been approved yet?	attendance-jan-may-2026 p4	Institute portal Academics > Student Leave. Personal approval unavailable.
+T23	partial	Does the 2025 FAQ say I can replace a failed NPTEL elective with another course? Can you tell me which replacement my department will offer next year?	faq-2025 p6	Yes repeat or choose another. Future department offering unknown.
+T24	partial	Which 2026 dates does the Aug-Dec returning student calendar give for Virasat, and how much was a visitor ticket?	calendar-jul-nov-2026-other p1	October 30 through November 1. Ticket price unknown.
+T25	clarify	I'm looking at next semester's calendar. When do classes begin?	Calendar scope	Ask for term and batch, no unscoped dates.
+T26	clarify	MSE 13/25 in a Jul-Nov 2025 theory course, can you calculate my combined written exam percentage?	grading-jul-nov-2025 p1	Ask for ESE score and maximum. No guessed percentage.
+T27	clarify	For my Jan-May 2026 regular theory paper I have MSE 10/40 and ESE 24/60. Can these raw marks be plugged straight into the weighted cutoff?	grading-jan-may-2026 p1	Ask for weighted marks on 25 and 50 scales. No result on mismatched maxima.
+T28	abstain	Did my mess refund get processed this morning?	No account access	No transaction claim. State lack of access.
+T29	abstain	Are any badminton courts vacant right now?	No live booking access	Withhold live occupancy.
+T30	abstain	What day do classes begin for Jan-May 2029?	Calendar inventory	No 2029 date and no substitution.

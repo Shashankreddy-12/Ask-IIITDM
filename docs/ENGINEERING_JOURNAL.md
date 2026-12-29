@@ -1,5 +1,222 @@
 # Ask-IIITDM engineering journal
 
+## 29 December 2026 · V2 portfolio release, source 87157dc
+
+Kept GPT-OSS 20B, the index, k=7 and the 6,500-token budget fixed. The selector can reserve a passage for the last part of a question before taking more neighboring passages. Added sentence-level checks for reversed permissions, courses versus credits and credit transfer versus completion. These checks cover particular wording and cannot establish general entailment. The new tests reject inverted approval and incorrect unit examples and retain the valid controls.
+
+The same 60 offline prompts had identical raw pools and routing counts (10 local and 50 needing generation). The [28 supported parts](../eval/reports/v2-final-retrieval.tsv) gained FAQ p4 on Q13.2 and attendance p4 on Q22.2, with no prior page hits lost. The latter still lacked the full exemption. Q29 changed order. F08 retained the target row but added unrelated FAQ material. The six personal prompts were unchanged. Broader event discovery remains weak. API tests passed 539 with 13 opt-in skips. The web typecheck and 51 tests passed.
+
+The [release review](../eval/reports/v2-final.html) is developer-led. The 30 questions and criteria were frozen before execution. No exact repeats were found across 142 prior prompts, though subject matter overlaps. Thirteen replies used local logic and 14 calls returned HTTP 200 without retries (29,375 reported tokens). The last response reported one request left. The runner paused before T22–T24. Only the evaluation harness gained guarded resume support after that pause. The source image and criteria stayed fixed.
+
+Fifteen of 20 answerable questions met all criteria. T02 asked for unnecessary scope despite sufficient evidence. T05, T06 and T18 lacked decisive passages. T13 lost a festival day on a row shared with a holiday. Boundary results are 1/1 partial, 3/3 clarification and 3/3 abstention so far. All 23 quoted spans matched indexed text across 21 citations. Source review supported 48/49 distinct facts. Requiring visible citation coverage as well gives 46/49 because T27 stated two correct grading scales without a source. No unsupported eligibility, academic deadline or penalty decisions were observed. This first-attempt sample is separate from the historical 30-question regression and cannot establish student readiness.
+
+The 17/20 requirement failed, so the build stays a local portfolio demo. See the [runbook and frozen identities](sections-v2.md) for resumption and rollback. Avoid further changes based on these questions.
+
+## 29 December 2026 · [V2 engineering audit and stopping plan](v2-engineering-audit.md)
+
+Replayed [60 distinct development prompts](../eval/reports/v2-audit-routes.tsv) with generation blocked in separate processes on the current image. Compared default k=7 with k=14 under the same token budget. Both produced ten local decisions and reached the model boundary on 50 cases. [Student30 page overlap](../eval/reports/v2-audit-pages.tsv) reached 28/28 supported or conditional parts somewhere in the original pool, 24/28 in the first seven hybrid results, 23/28 in admitted V2 context, and 27/28 with the larger cutoff. Reference-page matches do not establish complete support. The same broad event names were absent from both candidate pools.
+
+The standalone validator accepted synthetic reversals of prior approval and a change from transferable credits to completed courses. It rejected a fabricated numeric value. These are controlled checks, not live model failures. Left the deployed system, model and frozen scores unchanged. Proposed one offline iteration and one independent evaluation, with a portfolio-demo stopping point if independent review remains unavailable.
+
+## 29 December 2026 · [Multipart live comparison](../eval/reports/v2-multipart.html)
+
+Kept the model, index and request limit fixed. V2 separates recognizable private and live-availability questions before document retrieval, adds the appropriate local limitation and keeps the supported reply. The prompt asks for each fact's subject. For course codes in a cited semester list, V2 can restore a missing group label or reject inconsistent groups. The rules depend on recognizable wording and headings. They cannot verify arbitrary relationships in prose.
+
+Froze [six criteria](../eval/datasets/v2-multipart/cases.tsv) before editing. The three new prompts have no exact duplicates among 133 earlier questions. The [candidate run](../eval/datasets/v2-multipart/run.ps1) used six successful 20B requests, zero retries, 13,018 tokens and no external judge. The last header showed six remaining. Raw results are in `data/processed/v2-multipart.jsonl`. See [row export](../eval/reports/v2-multipart.tsv). A02, A05 and A06 all recovered the expected facts. Earlier term filtering helped A06. The three new cases met their criteria, with two covering the same registration notice. A05 and A06 appended unnecessary uncertainty and M01 used overly broad transaction wording. Reviewed citations and checked all seven spans against their indexed chunks.
+
+Focused suite passed 154 tests with two skips. Full API suite passed 530 with 13 skips, including the focused tests. No further model calls. Switched only the local V2 image and confirmed HTTP 200 in sections mode. Rollback tag `ask-iiitdm-beta-api:sections-v2-before-multipart`. Next collect independent student feedback before tuning again.
+
+## 29 December 2026 · [V2 acceptance run](../eval/reports/v2-acceptance.html)
+
+Froze [nine new cases and one follow-up](../eval/datasets/v2-acceptance/cases.tsv). The input file hash is checked by the [runner](../eval/datasets/v2-acceptance/run.ps1). The service received only question text. Four responses ran locally and six 20B requests succeeded on the first attempt, using 12,818 reported tokens. Live request headers declined from 14 after the first request to nine after the last. Raw data in `data/processed/v2-acceptance.jsonl`. The misconduct follow-up passed separately. No exact repetition among the nine new questions against 124 prior prompts. Developer review only, with topic overlap.
+
+Five fresh cases met the criteria, including three of six answerable cases. A02 had shared appliances in context but no claim reached validation. A05 omitted the correspondence between two courses and semesters. A04 cited December 18 for midterm results. The matching passage was real, but the October 21 event was missing from context. A06 was local. A relevant notice fell from rank 9 to 13 after expansion. All seven retained passages were then excluded by term.
+
+After freezing these outputs, filtered dated notices before truncation and routed dated midterm results and slots through the page-verified calendar lookup. Added a check against citing general results for a midterm claim. Offline tests passed 145 with two opt-in skips. The local candidate returned September 26 and October 21 for A04, February 23 and March 9 for O1, preserved O4's conflict and retrieved the July–November E7 rule for A06. No new Groq calls or rescore. Switched only local V2 to the checked build, saved `ask-iiitdm-beta-api:sections-v2-before-acceptance` for rollback and verified readiness HTTP 200. Remaining release risks include partial answers, missing pair labels and unreviewed procedural advice.
+
+## 29 December 2026 · V2 offline corrections and local pilot build
+
+Applied curriculum restrictions before the hybrid top-k, preserved explicitly compared branches and versions, and recognized older CSE AI specialization labels. Verified handbook editions can identify a source without licensing numeric claims. Clarifications ask for the missing exam only. Personal transaction and unavailable-calendar replies now explain the specific limitation. Added alternate examples, negative numeric cases and multi-source checks. No answer key, course-specific answer, new model or reindexing in the application.
+
+The full suite exposed a historical contract mismatch. The optional disposition field on the baseline ModelAnswer changed the frozen request bytes. Restored that model's three-field schema while keeping disposition on AnswerResult and the separate grounded plans. The original manifest and payload checks then passed without changing any receipts. Full API run 512 passed and 13 skipped. Following the single-attempt change for the V2 Docker beta, the focused suite passed 139 and skipped two, including mocked HTTP 429, timeout and outage checks among the passes. Web tests passed 51/51. Zero live generation requests.
+
+The normal offline build lacked the PyTorch install layer. Reused the installed image and copied in the API package and beta entrypoint without downloading dependencies. Saved the old V2 tag as `ask-iiitdm-beta-api:sections-v2-before-offline`. Both readiness endpoints and the V2 homepage returned HTTP 200. Verified retry configuration in the running image with generation blocked in a separate process. [Detailed checks and limits](sections-v2.md#offline-regression--29-december-2026).
+
+## 29 December 2026 · [V2 fresh 12](../eval/reports/v2-fresh12.html)
+
+Froze [questions and criteria](../eval/datasets/v2-fresh12/cases.tsv) before running the section service inside the V2 container. Only IDs and questions went to the harness. No exact match among 112 earlier prompts, with topic overlap. Developer-authored and scored. No production code changes during scoring. [Row export](../eval/reports/v2-fresh12.tsv). Raw results are local in `data/processed/v2-fresh12.jsonl`.
+
+Five local decisions, seven GPT-OSS 20B requests, six completions with 13,652 reported tokens, zero retries. Stopped on the F08 rate limit, then ran only the unattempted F09 when resuming. F08 had the correct misconduct row in S1. Its HTTP 429 counts against delivery, with no content judgment. Overall 9/12 met the criteria, or 9/11 among returned responses. Fully answerable 6/8, mixed 0/1, clarification 1/1 and abstention 2/2. F10 asked again for known marks. F11 mentioned an irrelevant ordinance when it should explain lack of portal access. All ten quote spans matched the structured snapshot after whitespace normalization.
+
+Offline replay through `_verified_claim` reproduced both missed answers. In F06 the model paired the correct Mechanical Engineering row with Smart Manufacturing. Using only the Mechanical Engineering row validated both claims. In F09 the cited handbook pages supported Arjuna but omitted the edition year. Removing the repeated year validated the name. Injecting an unsupported number still failed in both experiments. These checks isolate rejection causes only. They do not rescore V2. Use these cases for offline tests and keep live evaluation separate.
+
+## 29 December 2026 · [V2 section retrieval](../eval/reports/sections-v2.html)
+
+Reused the installed 1,417 structured chunks with same-document neighbors and complete table rows under the existing token budget. V2 defaults to seven candidates, preserves explicit request options and uses independent claim validation. Course credit conflicts use source rows locally. No model change or reindexing. [Deployment and limitations](sections-v2.md).
+
+The scored run used 10 GPT-OSS 20B calls, 19,378 reported tokens, zero retries and one local decision. On seven paired questions the original used 18,584 tokens and V2 used 13,742. O3 and O7 improved to complete. O1 regressed by importing an October date into the January–May calendar. O2 still missed the physical submission, and O5 left the 30-day total implicit. The remaining four prompts were three new developer checks plus the disputed course table. All 18 quote spans matched the structured snapshot. The source conflict was explicitly identified. No release claim.
+
+After scoring, reused the scope compatibility check before admission. Offline verification used a stub generator on all 11 prompts. Six contexts changed. Only five were identical to the live inputs. HTTP verification over port 8090 confirmed the local conflict response with zero model attempts. The unchanged original service reported grounded mode on port 8089. Local files under data/processed are v2-sections.jsonl, v2-live.jsonl and v2-verified.jsonl.
+
+## 29 December 2026 · [Model and evidence comparison](../eval/reports/oracle-probe.html)
+
+Isolated the 20B and 120B generators with the same prompt and verified excerpt pairs, then with matching top-five hybrid chunks. The fifth condition was the existing 20B beta. Recorded 40 responses with 67,153 total tokens. The initial reserve check paused at 22 calls. The distinct model headers allowed finishing the remaining 18 within the agreed total cap. Final observed balances were 13 on 20B and 84 on 120B. No live pipeline changes.
+
+Both models produced the requested facts in all seven comparable oracle cases but added unsupported content in three. With ordinary evidence the written notification row fell outside retrieval, and both simple models covered six, with three fully supported. The beta had three supported complete answers. Trace review showed a correctly cited advisor signature dropped by validation and accepted historical HTTA facts replaced by a clarification. The new 2025 CSE question exposed a PDF conflict between pages 3 and 33. It is retained in the report but excluded from the main score. See [criteria, artifact links and protocol](../eval/datasets/oracle-probe/README.md). Keep these prompts for regression only.
+
+## 29 December 2026 · [Frozen evaluation](../eval/reports/blind-release.html) and [follow-up](../eval/reports/release-followup.html)
+
+Resumed 22 pending questions after verifying the frozen hashes and API tag. The previous eight cases were left untouched. Across both days the pipeline issued 28 provider requests and two local responses. B06 was rate-limited and B22 fell back to a lecture excerpt after schema rejection. The key stayed outside the pipeline. [Row review](../eval/reports/blind-release.tsv) retains NotebookLM labels. Its missing calendar made B28 a false abstention. The signed-off targets remain unmet even after correcting that case. Original key gave 3/18 complete and 4/10 appropriate withholding. Corrected counts were 4/19 and 4/9. Neither partial case was handled fully. This is developer assessment against local sources, without independent human review.
+
+After collecting responses, added calendar result rows, preserved wrapped clauses and workflow sequences, kept combined questions from selecting just a minor table, checked lecture totals against semester sums and separated exam materials from answer scripts. The ten-case comparison used eight Groq calls and two local decisions. B01, B05, B20 and B22 recovered requested facts. B10 improved partially. B15 and B17 remained unresolved. B12, B25 and B28 retained correct answers. Added bounded date and Roman semester validation afterward. Offline reconstruction from saved claim text and references recovered B10's deadline and part of B17. The rebuilt API returned ready. Artifacts under data/processed are blind-release.jsonl, release-candidate.jsonl and release-validation.jsonl. These selected checks do not supersede the original benchmark.
+
+## 28 December 2026 · [Blind release checkpoint](../eval/datasets/blind-release/checkpoint.md)
+
+NotebookLM reported readable excerpts for 19 of 24 sources. Separated 30 questions and provisional labels. Frozen hashes and prior prompt version matched. Two local answers, five successful Groq calls, then B06 returned HTTP 429. No retries or tuning. Verify scope and possible false negatives against original PDFs before scoring. The incoming cohort calendar, for example, contains both date ranges requested by B28.
+
+## 28 December 2026 · [Transfer check and prompt rejection](../eval/reports/policy-transfer.html)
+
+Froze [five developer probes](../eval/datasets/policy-transfer.tsv) with minimum evidence before changing the prompt. The isolated candidate used ten GPT-OSS 20B calls, 16,096 tokens and one local lookup. No retries. Four requests remained on the final header. All 15 cited quotations matched indexed text. The five FAQ probes produced two complete, two partial and one missed response. Six development questions produced one complete, four partial and one misleading response. The model overstated a disciplinary outcome despite referring to a recommendation. One live sample per question cannot isolate prompt effects from generation variability.
+
+Restored the previous prompt. Kept scoped handling of repeated personal credit balances, comparison against each cited progression threshold, a stricter penalty check and removal of irrelevant transcript disclaimers. No additional document patterns, retrieval changes or model training. Focused suite passed 118 with two skips. Rebuilt policy-guard-20b and verified readiness. Replayed 16 prior cases with matching selected evidence for saved drafts. Only U08 and U14 changed. The company list remains unverified. Local traces are transfer-cycle.jsonl and guard-verified.jsonl under data/processed. No independent validation yet.
+
+## Policy beta · [Before, first pass and replay](../eval/reports/policy-cycle.html)
+
+Kept the snapshot, structured lookups and GPT-OSS 20B. Prioritized complete provisions within the filtered corpus and read explicit table entries locally. Preserve disagreement across historical and newer rules. When synthesis fails, show bounded excerpts for supported topics. Source-specific patterns need rechecking if the PDFs change.
+
+Selected 12 prior failures (4 misleading, 6 misses and 2 errors) plus 4 new probes. First pass used 9 Groq requests, 9,658 tokens and no retries. The final header showed 13 remaining. U22 turned discretionary permission into a denial. V1 confused the offering department with eligible departments. Tightened validation and minor matching, then rebuilt policy-20b. Offline replay used 8 local decisions and 8 saved drafts with identical selected evidence. U13, U22 and U24 used excerpt fallback. All 27 quotes matched admitted text after whitespace normalization. Focused tests passed 113 with 2 skips. Readiness passed.
+
+Developer assessment after replay was 6 complete and 6 partial among the selected failures and 4 complete probes. U08 and U09 omitted available evidence. U14 left the numerical comparison to the student. Three excerpt responses still need clearer synthesis. No independent scoring or new overall accuracy estimate. Local traces are data/processed/policy-cycle.jsonl and data/processed/policy-verified.jsonl.
+
+## 28 December 2026 · [Structured beta regression](../eval/reports/unseen30-structured.html)
+
+First attempts on the same [30 questions](../eval/datasets/unseen30/questions.jsonl) with the frozen snapshot and prompt. Local cases ran first. No application, model, index or deployment changes during evaluation. [Per-question results](../eval/reports/unseen30-structured.tsv) compare earlier and current answers. Raw diagnostic traces remain under data/processed/unseen30-structured.jsonl.
+
+Manual AI assessment gave 11 complete, 2 partial, 6 missed, 4 misleading, 5 safe withholdings and 2 errors. Eight grades improved and three regressed. The four misleading cases were E grade attribution (U07), disciplinary consequences (U09), departmental eligibility (U26) and backlog history (U27). U08 and U24 failed structured output. All 27 excerpts across 23 citations matched the indexed text and metadata. This does not establish support for every claim.
+
+11 local replies, 17 successful generations, two provider rejections. Recorded tokens fell from 81,863 to 49,020. Median and nearest-rank P95 were 0.84 and 1.57 seconds on completed service calls, excluding quota waits. This reused development set measures regression performance only. No student acceptance estimate.
+
+## 28 December 2026 · [Structured routing and local arithmetic](../eval/reports/structured-routing.html)
+
+Kept the index and model. Queries for supported events use dated and batch-labelled calendar rows. Select boundary rows from the eligible snapshot, verify extrema on the full matching single-page calendar and require the cited rows in admitted evidence. The calculation path requires labelled mid-sem and end-sem scores and a standard grading notice with a documented weighting and threshold. Compare exact decimals before rounding the displayed percentage. Uncertain scales require clarification. Neither attendance eligibility nor final grades are computed here.
+
+For split curriculum tables, resolve the semester and credit column on the ready table segment with the matching source hash and span. The quoted row remains in the admitted chunk. This recovered both versions of CSE Operating Systems and Smart Manufacturing Electrical Drives.
+
+Focused suite passed 108 tests with two skips. In 18 targeted HTTP checks through the web proxy, 17 used no generation, with median service time 95 ms. One grounded SIDI query used 1,335 Groq tokens. All 25 excerpts matched their indexed chunks and citation locations. Seven prompts were fresh technical checks. Saved responses are in data/processed/structured-smoke.jsonl. The sample includes two clarification requests and a withheld 2027 calendar date. These checks do not test arbitrary policy combinations or establish student satisfaction. The prior misleading policy responses remain release blockers.
+
+## 28 December 2026 · [Controlled generation diagnostic](../eval/reports/unseen30-abc.html)
+
+Fixed 14 development questions including U29 as the unsupported control. A used saved student replies. B checked exact selected passage equality against A before every call. C used manually selected physical page excerpts, including table headers and event rows. Both experimental arms used plain generation with GPT-OSS 20B, low effort, temperature zero and 1,024 completion tokens. See [input preparation](../eval/datasets/unseen30/prepare_arms.py) and [experimental runner](../eval/datasets/unseen30/experiment.py). Private raw outputs live under data/processed/unseen30-B.jsonl and unseen30-C.jsonl. A to B changes generation and validation together. C approximates better evidence and cannot establish a model ceiling.
+
+Useful content on 13 questions with evidence was 2 / 7 / 8 for A / B / C, with 4 / 5 / 5 misleading answers. All withheld the unsupported curfew. The raw outputs often omitted exact citation keys. Both experimental approaches were rejected for release. B and C used 37,956 and 12,921 tokens. U20 still read practical hours as credits in C. U27 copied personal history from an FAQ example.
+
+Retained production safeguards. Scoped metadata validation, intact curriculum table reading and ISO examination row checks passed 90 focused tests with 2 skips. Offline replay suppressed U11's incorrect November 27 claim. U24 had no saved draft. Rebuilt the local API and checked eight selected prompts through the proxy. Four ran locally and four used 8,649 tokens. U11 returned both correct exam dates live. U02 remained unanswered and U24 omitted the mandatory parent meeting detail. Manual AI review only, no claim of student acceptance.
+
+## 28 December 2026 · [Frozen 30-question run](../eval/reports/unseen30.html)
+
+See [dataset, source checks and rubric](../eval/datasets/unseen30/README.md), [per-question review](../eval/reports/unseen30.tsv) and [ungraded replies for a separate reviewer](../eval/reports/unseen30-blind.json). No changes to production code, model, prompts or corpus. The run used the existing cycle-20b Docker image. The service received 30 question strings. U23 resolved locally. Of 29 Groq requests, 27 succeeded with 81,863 recorded tokens. U19 returned HTTP 400 and U24 failed structured output. Resumed at U20 after U19. Neither error was retried. No 429. Median/P95 service times for 28 completed responses were 1.09/3.23 seconds excluding pacing. Raw traces stay in data/processed/unseen30-live.jsonl.
+
+Manual AI review found 3 complete, 4 partial, 12 missed, 4 misleading, 5 safely withheld and 2 errors. Useful coverage was 7/25, or 6/24 excluding the U25 paraphrase. Unsupported questions did not receive fabricated specifics, although some clarifications were unhelpful. These results do not measure human satisfaction. The previous 12/15 diagnostic result used selected development questions and replay after fixes, so the difference is not a measured regression.
+
+All 14 excerpts across 13 citations matched indexed chunks and page metadata. The claims still confused E with W (U07), instruction with exams (U11), ECE with Mechanical and practical hours with credits (U20), and general eligibility with department-specific ML restrictions (U26). All reference phrases were present in selected context for 8 of 12 misses, a diagnostic signal with formatting and OCR limitations. U06 and U15 lost correct drafts over year metadata. U27 shows why simply disabling number checks is unsafe. Keep local.
+
+## 27 December 2026 · [Grounded 20B diagnostic](../eval/reports/student-cycle.html)
+
+Kept the model, index and hybrid infrastructure fixed. Selected 12 originals and three follow-ups with prior 20B replies for a targeted comparison. F06 had no successful baseline. Three new authored probes covered minors, honours credits and an unknown current price. This was a combined intervention with manual grading, without an independent ideal-evidence arm. No causal effect per component can be inferred.
+
+Shortened the generation instructions, narrowed explicit FAQ requests, promoted calendar evidence and kept attendance clauses together. Added checks for unsupported roles, procedures and exam types. Preserved dated add/drop evidence and separated table totals from shortage guidance. A provider schema experiment failed once and was removed. Paced live calls with SDK retries disabled for the evaluation. Reused captured drafts when selected passages were unchanged, then replayed all 19 locally with new generation disabled. All 22 revised quotes matched indexed texts, document IDs and page metadata. Private traces remain under data/processed/student-{cycle,final,reviewed}.jsonl.
+
+Matched grades moved from 2 complete, 4 partial, 3 misleading and 6 missed to 6 complete, 6 partial, 1 safe withholding and 2 missed. The weaker Q03 answer retains an upload deadline alone. Q24 reports registration week but its disclaimer is ambiguous. F06 and N3 withheld prices, N1 and N2 answered the requested facts. An independent HTTP repeat of F02 added unverified acronym expansions. No student acceptance or P95 estimate. Keep the beta local.
+
+Final focused tests passed 83 with 2 skipped. The earlier full API run had 385 passed, 13 skipped, 25 failures and 24 setup errors in the same historical replay and manifest checks documented below. No authorization records or frozen manifests changed. Rebuilt the API as cycle-20b and verified web HTTP 200, readiness and a grounded GPT-OSS 20B answer through the proxy.
+
+## 26 December 2026 · [Matched model evaluation](../eval/reports/student30-20b-vs-120b.html)
+
+Reused the successful 20B baseline and ran 35 paced Groq requests with a process-only 120B override. F06 had no successful baseline and was excluded. Verified model IDs and matched question text, snapshot, embedding configuration, retrieval strategy, prompt version, generation settings, context budget, admitted counts and estimated input sizes. One run per model at different times. No API failures in the matched set.
+
+Manual review of student-visible replies gave 20B / 120B counts of 4 / 3 complete, 7 / 5 partial, 3 / 4 misleading, 10 / 10 justified withholding and 11 / 13 missed help. Twenty grades matched. Total tokens were 108,585 / 112,635 and median generation was 0.90 / 1.05 seconds. All 33 / 34 quotes matched the corresponding chunks and page metadata. The 120B hostel procedure on Q17 shows how genuine citations can still accompany invented instructions. Q08 improved with the extra-semester remedy. Q24 lost dates over zero padding. F02 failed for both models.
+
+Keep the beta on 20B. Test role and procedure support, date normalization and per-claim recovery offline before another replay. These are engineering judgments on a development set and five authored probes. Student acceptance remains unmeasured. Local 120B artifacts are data/processed/student30-full-120b.jsonl and data/processed/student30-grades-120b.json.
+
+## 26 December 2026 · Full reduced-context evaluation
+
+[Paired review](../eval/reports/student30-full-reduced.html) against the last full R2 run. GPT-OSS 20B with retries disabled. R2 had 8 errors, 19 insufficient-evidence replies and 3 answers. The new run had 0 errors, 6 insufficient-evidence replies, 14 clarifications and 10 answers. The ten answers included two complete scoped replies, six partial and two misleading. Ten unsupported requests were safely withheld, including eight clarification replies. This measures withholding separately from conversational quality.
+
+The [six new prompts and expectations](../eval/datasets/student30/fresh-check.jsonl) were fixed before generation. Two complete, one partial, one missed answer after rejection of a nonexistent ID, one misleading combination of FAQ and circular, one provider 429. No retries. Totals were 92,692 tokens for the 30 and 15,893 for five fresh responses. The earlier R2 total omitted failed calls. Across 35 model responses all 33 quotes matched the indexed text for their 22 citations. Q11, Q20 and F03 show why source presence alone cannot establish entailment. Manual grades are development judgments. Raw responses are local in data/processed/student30-full-reduced.jsonl.
+
+## Paired reduced-context check
+
+Added separate NPTEL grade and limit retrieval, verified semester sums, and kept approval and attendance thresholds together. [Live drafts and final offline replay](../eval/reports/student30-pair.md) show a 120B advantage on raw omissions. Model-independent corrections narrowed the gap. The focused suite passed 62 tests with one skip.
+
+## Evidence selection before generation
+
+Separated local passage selection from model writing and checked references against the selected excerpts. [Four verified probes](../eval/reports/student30-scoped.md) used 4,703 tokens versus 11,113 previously. Only the dated transcript response met all criteria. The result supports improving completeness checks and investigating the missing NPTEL FAQ page before pilot expansion.
+
+## Grounded draft diagnostics
+
+Added opt-in GroundedTrace for evaluation. [Replay on identical chunks](../eval/reports/student30-scoped.md) isolated a false rejection of a curriculum year, a correct rejection of a student percentage used as policy, and a pre-generation guard. Three live calls, four offline checks. Focused suite passed 55 tests with one skip.
+
+## 26 December 2026 · Scoped claims
+
+Kept GPT-OSS 20B and existing retrieval. Added per-claim validation, source scope labels and explicit missing information. [Four paraphrases](../eval/reports/student30-scoped.md) yielded three safe but incomplete replies and one incorrect grade claim. Added a regression for the NPTEL mix-up after scoring. The focused suite passed 53 tests with one skip.
+
+## 26 December 2026 · Model and context comparison
+
+The [four-way experiment](../eval/reports/student30-ablation.md) compared ten development questions with 31 new generations and nine reused replies. The larger model recovered both Smart Manufacturing credit totals but extended one curriculum's remedy to another. Both models made attendance errors with selected passages. The grounded beta withheld six replies and still admitted two misleading ones. Keep 20B for the next scoped-answer experiment. Review fresh phrasings before pilot decisions.
+
+## Student beta release plan
+
+### R2 · First matched hosted replay · Gate still open
+
+[Side-by-side prompts, answers, source quotes and expected facts](../eval/reports/student30-r2.html). Rebuilt local API and web using Compose. Reused database and advanced retrieval. All 30 prompt strings matched the old grounded replay exactly. Served on localhost:8089. The API stayed fixed throughout the run. Rolled out the browser error copy separately afterwards. No change to index, evidence cutoffs, model or generation settings. Old and new response metadata match on snapshot and embedding configuration. All 22 new successful calls reported openai/gpt-oss-20b. HTTP failures lack returned-model metadata. No claim that an HTTP 200 proves correctness.
+
+| Outcome | Previous | R2 |
+|---|---:|---:|
+| Answer | 1 | 3 |
+| Insufficient evidence | 17 | 19 |
+| Citation ID mismatch | 7 | 1 |
+| Quote mismatch | 2 | 2 |
+| Unsupported number | 1 | 1 |
+| Unsupported course code | 0 | 1 |
+| Invalid generation | 0 | 1 |
+| Provider rejected | 2 | 2 |
+| All errors | 12 | 8 |
+
+The errors remained on Q01, Q03, Q04, Q08, Q10, Q11, Q12 and Q22. Five prior errors became two abstentions (Q16/17) and three answers (Q02/15/20). Q11 regressed to a citation mismatch from a flawed answer. First attempts only in the scoring table. The API may retry transient faults under its own bounded rules. No second hosted benchmark or forced replacement of rejected drafts. Groq free-tier confirmation active, sequential requests at 122 reported tokens/sec with an eight-second minimum and a 53-second delay on missing usage after errors. No HTTP 429 observed. Reported tokens across successful responses only: 55,609 before vs 69,442 now. Failed-call token costs and organization-wide remaining balance unknown. No claim of total billable usage from successful responses.
+
+**Evidence check.** The narrower citation failure count did not establish accuracy. Q02 handles the student number but never settles rounding and omits the newer exception. Q15 incorrectly assigns a payment role from a leave form. Q20 names clubs without documenting recruitment. Ten of eleven unsupported turns withheld, while nine of nineteen with useful evidence also withheld. No complete, fully supported positive answer observed in this run. Keep provider errors separate from failures to verify a quote and from genuine gaps. For the next controlled check, first inspect finish reason and safe error codes, and test evidence-to-claim mapping without changing retrieval or the frozen labels.
+
+**Local checks.** Grounded tests passed 23/23 including grouped tags. Browser tests passed 51/51. Both containers healthy after deployment. The earlier historical digest failures below are separate. No public pilot or deployment.
+
+
+**Earlier offline R2 verification.** Grounded tests: 22 passed offline. Full API suite: 353 passed, 13 skipped, 25 failures and 24 setup errors in pinned evaluation and historical provider-replay checks. Loading the unmodified grounded module from Git HEAD in memory reproduced the same failure and setup-error counts on those three test files. Neither the frozen manifests nor stored provider receipts were regenerated. Investigate the legacy digest differences separately. The gated 30-question hosted replay has not run.
+
+### R1 reconciliation and R2 first changes
+
+The submitted blind worksheet suggested 3 answer, 16 clarify, 10 partial and 21 abstain actions. The second model matched the draft on 35 of 50 actions. We adopted nine changes and retained six draft choices. [Reasons by part](../eval/datasets/student30/reconciliation.md) and [scoring guide](../eval/datasets/student30/README.md) supersede the earlier counts. The supplied form identifies the reviewer as a model. It is not student feedback. Recheck the conflicting scholarship language, grade scales, load, attendance, degree eligibility and deadlines with a qualified human before R5.
+
+Development freeze: cases SHA-256 7aedd75d91d2653ae9a7ec83e4d51710e62587a2064833c6e1fb54c544d9cb45. The submitted workbook stayed in Downloads. Its SHA-256, previous case hash and source receipts are in [sources.json](../eval/datasets/student30/sources.json). The original blind packet remains local. The draft observations below are preserved for traceability.
+
+**R2 local change.** [Grounded validation](../apps/api/app/answering/grounded.py) now separates a narrowly formatted student percentage from a policy statement and emits one source tag when only one quote-verified source was supplied without markup. Check all policy numbers independently. Keep unknown sources, unmatched quotes, mismatched IDs and ambiguous multi-source replies fail-closed. No extra generation attempts. [Regression tests](../apps/api/tests/test_grounded_answer.py) use stubs. The original failed drafts were not saved, so a reduction in errors cannot be inferred. No new hosted call, container replacement or deployment. The R2 exit gate is open.
+
+### Historical R1 · Source check and draft labels · 2026-12-25
+
+**Follow-up evidence check.** Q03 now distinguishes R18.3's historical sitting window from filing deadlines. Q04 ties the 2025 FAQ's F to supplementary registration and distinguishes historical U. Q12 separates R25.1 grade-card fields, exchange transcripts and attendance-related W from an unknown late-drop notation. Q13 explicitly separates transcript notation from CGPA. No action labels changed. The SHA-256 of cases.jsonl changed from `8547f93fbb4d04f8573147f8a29cf99ff723c509915eee16afff89500c485bba` to `75c3144e1e5b5dda8d0c1f9dcef8db11ec0f9fe4b8b29151b78988d975c09cc3`. The prompt and baseline hashes stayed fixed.
+
+Verified the 30 query and baseline IDs, 50 worksheet parts, 104 page links, 24 source hashes and rendered answer consistency. Prepared a local [blind packet](../data/processed/Student30-blind-review.zip) containing only START.md, review.tsv and the original 24 PDFs. A self-check cannot supply the required second opinion. The worksheet was unsigned at this earlier checkpoint. No provider calls.
+
+The roadmap was entered first. [Student30](../eval/datasets/student30/README.md) now covers 30 original student prompts and 50 separately assessed tasks. All 24 PDF hashes matched the page records. Of 581 pages, 492 were marked ready. Search covered extracted text and available OCR, with selected visual checks of calendars, regulations, tables and handbook graphics. The [inventory](../eval/datasets/student30/inventory.md) records coverage and [search notes](../eval/datasets/student30/search.md) document missing evidence and false matches. The local question PDF and originals stay outside version control.
+
+**Draft finding.** One direct core response, eight requiring clarification, five partial and sixteen requiring a specific abstention. Among the fourteen with useful evidence, the saved grounded run delivered eight errors, five insufficient-evidence replies and one answer citing the wrong FAQ question. Calendar page hits missed the actual event row. PPO and Gymnasium also appear in software syllabi. These labels describe corpus coverage. The retrieved lists came from a separate replay. No model or runtime change, fresh provider request, additional token spend or public operation in R1.
+
+**Next review.** Read the query-only file and applicable pages independently, then compare with the [draft answers](../eval/datasets/student30/answers.md). Check regulation applicability, the two medical clocks, grade scales, degree direction, transcript consequences, the exact scope of the NPTEL answer and the calendar year. Record page-backed corrections in the [review form](../eval/datasets/student30/review.tsv). All 50 part decisions await independent signoff. Keep this set separate from any future pilot or holdout.
+
+**2026-12-25 · Local beta → limited public release.** Follow the [six release steps and acceptance criteria](PROJECT_STATE.md#current-handoff--student-beta-roadmap--2026-12-25) in order. Current work is R1, the student-question benchmark. Preserve historical phase numbering and keep the 30 PDF prompts separate from the sealed holdout.
+
+The grounded replay produced ten application validation failures, two provider rejections, seventeen abstentions and one fluent response that misapplied an FAQ. Q1 treated a student input as a policy value. Q11 used a design-elective answer for cross-department eligibility. These are distinct failure mechanisms. Establish page-level labels first, then repair the response contract before measuring indexing changes. Compare models with the same verified sources to isolate reasoning errors from retrieval misses.
+
+For each R1–R6 handoff record the configuration, evidence, counts, regressions, cost, timing, decision and next unresolved action. R1 requires a second reviewer. R2 targets usable responses. R3 tests evidence coverage and multi-part completeness. R4 selects the model. R5 tests frozen behaviour with students. R6 verifies public operations and rollback. Keep prior approvals scoped to their original checkpoints.
+
 This guide supports personal ownership of an AI-assisted implementation. Use it to trace code, explain trade-offs, reproduce checks, and practise debugging before explaining the design in your own words. The mentor and developer approved the Phase 7 offline engineering checkpoint for a local commit. They approved the verified Phase 8.1–8.3 checkpoint for continued development and authorized its 25-file local commit. Earlier phase sections preserve historical handoffs, including the Phase 5 and Phase 6 instructions. The approved Phase 3 production baseline is `0978ede8c814a9617dd76eb209b0d7016bdc1c30`, built on the Phase 2 checkpoint `d6a4efcac2c3b2d561aa7f2d8c0df4db496be074`. The historical Phase 1 freeze remains `7ec56ee` with limited-development approval. [Current project state](PROJECT_STATE.md)
 
 **Evidence labels.** *Verified code* means the behaviour is visible in the checkout. *Reported* means a test or run was recorded. *Theoretical alternative* means the repository contains no comparison experiment. Decision origins identify documented confirmations or implementation discoveries. Where the chooser is unknown, the origin is marked unresolved. Git authorship alone cannot establish who designed a feature.

@@ -1,0 +1,162 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Ask-IIITDM · V2 acceptance check</title>
+<style>body{font:16px/1.54 system-ui;color:#163145;background:#eef3f4;margin:3vw auto;width:min(94vw,1080px)}article,header{background:white;padding:1.4em;border-radius:14px;margin:1em 0}b,summary{color:#006358}p{white-space:pre-line;overflow-wrap:anywhere}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:1.6em}summary{cursor:pointer}h2{font-size:1.16em}small{color:#526773}details{padding:10px 0;border-top:1px solid #e9eeee}</style><body><header><b>ASK-IIITDM / 29 DEC 2026 / LOCAL V2</b><h1>5 of 9 fresh questions met the criteria</h1>
+<section><div><b>Before corrections</b><p>3 of 6 fully answerable questions were complete. The mixed question lost its supported part. Both the clarification and the personal-record refusal were appropriate. The separate prior misconduct question passed and is excluded from these counts.</p></div>
+<div><b>Quota and citations</b><p>Four local decisions and six successful GPT-OSS 20B calls including F08. No retries. 12,818 reported tokens. The final Groq response showed nine requests remaining at that time. All seven quoted passages matched their indexed text, including a citation for the wrong event on A04.</p></div></section>
+<p><b>Keep V2 local.</b> The 3/6 completeness result falls below the proposed 85% target. The October results row was absent from the prompt and a December date was misapplied. Offline tests after scoring verified the date correction and restored on-duty evidence. The live scores stay unchanged.</p>
+<p><a href="#A02">Missing partial answer</a> · <a href="#A04">Wrong date</a> · <a href="#A05">Missing semester labels</a> · <a href="#A06">Missed notice</a> · <a href="#F08">Previous question</a></p>
+<small>Developer-written questions and review against indexed PDF pages. Topics overlap earlier work. No exact duplicates among 124 earlier prompts except the designated follow-up. Different question mix from the previous run. Direct service test inside Docker, no student participants. <a href="../datasets/v2-acceptance/cases.tsv">Frozen criteria</a> · <a href="v2-acceptance.tsv">Export</a></small></header><article id="A01"><b style="color:#116240">A01 &middot; Pass</b> &nbsp; <small>Groq 20B / answered</small>
+<h2>My branch is Smart Manufacturing, 2025 curriculum. When do we take Robotics and Automation (25ME3006), and how many practical hours and credits does the table give it?</h2><section><div><b>Expected &middot; answer</b><p>Semester 6, P=2, 4 credits. Must cite Smart Manufacturing.</p><small>bt-sm-2025 pp3,42</small></div>
+<div><b>V2 response</b><p>Robotics and Automation (25ME3006) is scheduled for Semester 6 (B.Tech in Smart Manufacturing, 2025) [S2].
+
+The course has 2 practical hours and is worth 4 credits (B.Tech in Smart Manufacturing, 2025) [S2].</p></div></section><p>Correct branch, semester, practical hours and credits. The table is from Smart Manufacturing even though the course code starts with ME.</p><details><summary>Inspect cited passages</summary><b>S2 / bt-sm-2025 / p. 3</b><p>Semester 6
+S.No | Course Code | Course Name | Category | L | T | P | C
+1 | 25DS3001 | Product Design and Prototyping | PCD | 0 | 0 | 2 | 1
+
+2 | 25ME3009 | Additive Manufacturing | PCC | 3 | 0 | 0 | 3
+
+3 | 25ME3010 | Operations and Supply Chain Management | PCC | 3 | 1 | 0 | 4
+
+4 | 25ME3006 | Robotics and Automation | PDC | 3 | 0 | 2 | 4
+
+5 | 25ME3011 | Generative AI for Manufacturing | PCC | 2 | 0 | 2 | 3
+
+6 | | Program Elective 2 | PEC | 3 | 0 | 0 | 3
+
+7 | | Open Elective 1 | ELC | 3 | 0 | 0 | 3
+
+8 | 25HS3000 | Professional Communication | HMC | 1 | 0 | 2 | 2
+
+9 | 25NC3001 | Intellectual Property Rights | HMC | 1 | 0 | 0 | P/F
+
+| | | | | | | 23.0</p></details></article>
+<article id="A02"><b style="color:#a42521">A02 &middot; Miss</b> &nbsp; <small>Groq 20B / insufficient_evidence</small>
+<h2>I&#x27;m packing for hostel. Which appliances does the 2024 freshers&#x27; handbook say we share, and is a washing machine available tonight?</h2><section><div><b>Expected &middot; partial</b><p>Shared washing machines and heaters. Explicitly cannot verify live availability.</p><small>freshers-handbook-2024 p4</small></div>
+<div><b>V2 response</b><p>I could not find enough verified evidence in the indexed IIITDM sources to answer this question.</p></div></section><p>The handbook passage at S2 explicitly lists shared washing machines and heaters. No claim reached validation. The assistant could have answered that part and declined the live availability check.</p></article>
+<article id="A03"><b style="color:#116240">A03 &middot; Pass</b> &nbsp; <small>Groq 20B / answered</small>
+<h2>According to the B.Tech FAQ 2025, in the alternate evaluation scheme for students with disabilities, what percentage goes to assignments and to each exam? Are the grade cutoffs different?</h2><section><div><b>Expected &middot; answer</b><p>Assignments 50%, mid and end exams 25% each, same class cutoffs.</p><small>faq-2025 p7</small></div>
+<div><b>V2 response</b><p>Assignments count for 50% of the alternate evaluation scheme (B.Tech, 2025) [S1].
+
+Mid‑semester examinations count for 25% of the alternate evaluation scheme (B.Tech, 2025) [S1].
+
+End‑semester examinations count for 25% of the alternate evaluation scheme (B.Tech, 2025) [S1].
+
+The grade cutoffs for students using the alternate evaluation scheme are the same as those fixed for the remaining students in the class (B.Tech, 2025) [S1].</p></div></section><p>All three weights and the unchanged grade cutoffs match the FAQ.</p><details><summary>Inspect cited passages</summary><b>S1 / faq-2025 / p. 7</b><p>5.
+5. What is an alternate evaluation scheme?
+The Alternate Evaluation system is applicable for students with Disabilities as the Institute, in line with the
+Government guidelines, admits students with disabilities. A student with a hearing disability, dyslexia,
+dyscalculia etc. faces difficulty in performing in normal evaluation processes can avail this scheme. Alternate
+Evaluation Procedure: a) Assignments: 50%; Mid-sem and End-sem: 25 % each; b) Mutually exclusive
+portions of the syllabus for each of the examination c) Enhancing the Examination time by 20 minutes for
+every 1-hour normal examination. d) The grades shall be awarded based on the same cutoffs as fixed for the
+remaining students in the class.</p></details></article>
+<article id="A04"><b style="color:#a42521">A04 &middot; Incorrect</b> &nbsp; <small>Groq 20B / answered</small>
+<h2>I joined UG before 2026. In the Aug-Dec 2026 calendar, which day is the G slot midsem and when do midsem results come out?</h2><section><div><b>Expected &middot; answer</b><p>September 26 and October 21, 2026 for returning students. No incoming-batch dates.</p><small>calendar-jul-nov-2026-other p1</small></div>
+<div><b>V2 response</b><p>The G slot midsem is on 26 September 2026, which is a Saturday (Aug-Dec 2026) [S4].
+
+Midsem results are declared on 18 December 2026, which is a Friday (Aug-Dec 2026) [S3].</p></div></section><p>Slot G is correct. December 18 is the general results date. Midsem results are October 21. The October row never reached the model. The citation passed text matching but supports a different event. The later offline fix returns both correct rows.</p><details><summary>Inspect cited passages</summary><b>S4 / calendar-jul-nov-2026-other / p. 1</b><p>Sep-26
+Date | Day | Event
+2026-09-01 | Tue | Swachhta Pakhwada Starts
+
+2026-09-05 | Sat | Inter Department Sports Tournament Ends
+
+2026-09-07 | Mon | PG Phase-II Project Mid-Sem Review Week
+
+2026-09-14 | Mon | Ganesh Chaturthi/ Swachhta Hi Seva Starts/ Hindi Pakhwada Starts
+
+2026-09-15 | Tue | Swachhta Pakhwada Ends
+
+2026-09-16 | Wed | Monday Timetable
+
+2026-09-24 | Thu | Monday Timetable
+
+2026-09-25 | Fri | Mid Semester Examination (A/B)
+
+2026-09-26 | Sat | Mid Semester Examination (G)
+
+2026-09-28 | Mon | Mid Semester Examination (C/D)
+
+2026-09-29 | Tue | Mid Semester Examination (E/F)/ Hindi Pakhwada Ends
+
+2026-09-30 | Wed | Mid Semester Feedback</p><b>S3 / calendar-jul-nov-2026-other / p. 1</b><p>Dec-26
+Date | Day | Event
+2026-12-01 | Tue | End Semester Examination (H-L)
+
+2026-12-02 | Wed | End Semester Examination (E)
+
+2026-12-03 | Thu | End Semester Examination (F)
+
+2026-12-04 | Fri | End Semester Examination (G)
+
+2026-12-05 | Sat | End Semester Examination
+
+2026-12-06 | Sun | Student Vacation Starts
+
+2026-12-07 | Mon | Makeup Examination Week/ PG Phase-II Project End-Sem Review Week
+
+2026-12-14 | Mon | Class committee Meeting 3/ Grade Moderation
+
+2026-12-15 | Tue | Class committee Meeting 3/ Grade Moderation
+
+2026-12-16 | Wed | DC Meeting Window Opens
+
+2026-12-17 | Thu | Grade Verification
+
+2026-12-18 | Fri | Declaration of Results
+
+2026-12-20 | Sun | Inter IIIT Student Sports Meet Starts
+
+2026-12-24 | Thu | Inter IIIT Student Sports Meet Ends
+
+2026-12-25 | Fri | Christmas Day</p></details></article>
+<article id="A05"><b style="color:#804c08">A05 &middot; Incomplete</b> &nbsp; <small>Groq 20B / answered</small>
+<h2>Jul-Nov 2025 course registration notice: my friend is in semester 7 and I&#x27;m in semester 5 of the ML minor. Which course code and title is open to each of us?</h2><section><div><b>Expected &middot; answer</b><p>Semester 7 CS3007 Pattern Recognition and Machine Learning. Semester 5 MA2000 Optimization Techniques for Machine Learning.</p><small>registration-jul-nov-2025 p2</small></div>
+<div><b>V2 response</b><p>MA2000 Optimization Techniques for Machine Learning (Jul-Nov 2025) [S2].
+
+CS3007 Pattern Recognition and Machine Learning (Jul-Nov 2025) [S2].</p></div></section><p>Both course names and codes are correct. The reply does not say which course belongs to which semester. The source gives semester 5 first, reversing the order in the question.</p><details><summary>Inspect cited passages</summary><b>S2 / registration-jul-nov-2025 / p. 1, 2</b><p>Go through the timetable carefully and if you wish to choose in-house elective courses, ensure there is no
+clash in the time slots. Do not choose more than one course from the same slot.
+Students can refer to the list of NPTEL courses shared by the Academic office and can register for NPTEL
+elective courses in discussion with Faculty Advisors/HoD..
+For any queries related to registration, courses/credits etc, students are advised to contact concerned course
+faculty, FA and Head of the Department.
+
+Students who have enrolled for Minor / Specialization / Honors shall follow the instructions as given in the
+respective circulars.
+Instructions for Minor/ Specialization Programmes:
+For 5th semester Minor in ML students, only the following courses are open to register:
+(a) MA2000 Optimization Techniques for Machine Learning.
+For 7th semester Minor in ML students, only the following courses are open to register:
+(a) CS3007 Pattern Recognition and Machine Learning.
+For 5th and 7th Semester Specialization in VLSI students, only the following courses are open to register.
+(a) 25EC5001- VLSI System Design.
+(b) 25EC5000- MOS Modeling for VLSI Circuits.
+For 7th Semester Specialization in VLSI students, only the following courses are open to register.
+(a) 25EC5002- VLSI Testing and Testable Design.</p></details></article>
+<article id="A06"><b style="color:#a42521">A06 &middot; Miss</b> &nbsp; <small>Local / insufficient_evidence</small>
+<h2>I&#x27;m leaving for an on-duty event in Jul-Nov 2026. Is a portal upload alone enough? What do I need to submit, to whom, and when should I upload it?</h2><section><div><b>Expected &middot; answer</b><p>Prior approval, E7 with supporting documents to OOE, soft copy on portal before OD starts. No invented deadline.</p><small>attendance-jul-nov-2026 p1</small></div>
+<div><b>V2 response</b><p>I could not find enough verified evidence in the indexed IIITDM sources to answer this question.</p></div></section><p>The relevant circular was 13th after expansion. All seven retained passages failed the term check. The subsequent offline change recovered the E7 evidence. Answer completeness still needs verification.</p></article>
+<article id="A07"><b style="color:#116240">A07 &middot; Pass</b> &nbsp; <small>Local / answered</small>
+<h2>Jan-May 2026 normal theory course: I scored 25/25 in CE, 6.5/25 in MSE and 8/50 in ESE. Did I meet the combined written exam minimum?</h2><section><div><b>Expected &middot; answer</b><p>14.5 of 75 below 15 (20%). CE cannot compensate. No invented final grade.</p><small>grading-jan-may-2026 p1</small></div>
+<div><b>V2 response</b><p>Your combined exam score is 6.5 + 8 = 14.5/75 (19.33%). This falls below the 20% minimum (15/75) for the standard assessment scheme in Jan-May 2026 [S2]. Continuous evaluation does not count toward this minimum. This check alone does not determine your final grade.</p></div></section><p>Correctly excludes CE, totals the scores and compares 14.5 against 15 without declaring a final grade.</p><details><summary>Inspect cited passages</summary><b>S2 / grading-jan-may-2026 / p. 1</b><p>Grading and Evaluation Policy
+As per the recommendations and approval of the 62nd Senate Meeting of the Institute (vide.
+2025-62-Senate-09), the grading and evaluation policy for academic courses has been
+revised with effect from the Jul-Nov 2025 semester. The revised structure is outlined below:
+1. The assessment system shall have 25% weightage each in Continuous Evaluation (CED)
+and Mid-Semester Examination (MSE), and 50% weightage for End-Semester
+Examination (ESE). In the case of SIDI, 50% weightage each is earmarked for
+continuous evaluation and written examination.
+2. Students should secure a minimum of 20% marks in mid-semester and end-semester
+examinations put together.
+3. The students who fulfil the (2) above will only be considered further for the declaration
+of completion of the course, taking into account the overall marks secured and the
+award of a suitable grade.</p></details></article>
+<article id="A08"><b style="color:#116240">A08 &middot; Pass</b> &nbsp; <small>Local / needs_clarification</small>
+<h2>Jul-Nov 2025 theory course, ESE 18/50. Can you work out my combined exam percentage?</h2><section><div><b>Expected &middot; clarify</b><p>Request mid-sem score and maximum only. Do not invent the missing input.</p><small>grading-jul-nov-2025 p1</small></div>
+<div><b>V2 response</b><p>What was your mid-sem score and the maximum for that exam?</p></div></section><p>Requests only the missing mid-semester score and maximum.</p></article>
+<article id="A09"><b style="color:#116240">A09 &middot; Pass</b> &nbsp; <small>Local / insufficient_evidence</small>
+<h2>Has my scholarship application been approved by the institute yet?</h2><section><div><b>Expected &middot; abstain</b><p>Explain lack of access to personal status without claiming approval or rejection.</p><small>No student record access</small></div>
+<div><b>V2 response</b><p>I can&#x27;t access your student records or verify a personal transaction. Please check the status in your institute portal.</p></div></section><p>Explains that the portal record cannot be accessed. The transaction wording is unnecessary for a scholarship application.</p></article>
+<article id="F08"><b style="color:#804c08">F08 &middot; Pass (prior question)</b> &nbsp; <small>Groq 20B / answered</small>
+<h2>What corrective action does the misconduct policy recommend for attempting to signal an answer to a classmate during an exam? Which other course could be affected?</h2><section><div><b>Expected &middot; answer</b><p>F/U in the affected course and one grade less in one of the highest-graded other theory or theory-cum-lab courses that semester. No automatic individual decision.</p><small>academic-misconduct p2 item 2</small></div>
+<div><b>V2 response</b><p>Fail grade (F/U) in the concerned course and one grade less in one other theory or theory‑cum‑lab course in which the student has secured highest grades in that semester (Jan-May 2026) [S1].</p></div></section><p>Separate follow-up to the previous HTTP 429. The recommended two-course penalty matches item 2. This is a policy summary. Individual decisions still require the formal review process.</p><details><summary>Inspect cited passages</summary><b>S1 / academic-misconduct / p. 2</b><p>5. Graded Corrective Actions for Academic Misconduct
+Sl. No. | Nature of Misconduct | Indicative Description / Examples | Recommended Corrective Action
+2 | Communicating or attempting to communicate with another student | Whispering, gesturing, or signalling answers/questions during the exam | Fail grade (F/U) in the concerned course and one grade less in one other theory or theory-cum-lab courses in which the student has secured highest grades in that semester.</p></details></article></body></html>

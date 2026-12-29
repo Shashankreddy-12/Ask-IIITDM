@@ -1,0 +1,3 @@
+services:
+  sections:
+    image: ask-iiitdm-beta-api:sections-v2-candidate

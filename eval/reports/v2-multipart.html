@@ -1,0 +1,134 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Ask-IIITDM · Multipart check</title>
+<style>body{font:16px/1.54 system-ui;color:#163145;background:#eef3f4;margin:3vw auto;width:min(94vw,1080px)}article,header{background:white;padding:1.4em;border-radius:14px;margin:1em 0}b,summary{color:#006358}p{white-space:pre-line;overflow-wrap:anywhere}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:1.6em}summary{cursor:pointer}h2{font-size:1.16em}small{color:#526773}details{padding:10px 0;border-top:1px solid #e9eeee}</style><body><header><b>ASK-IIITDM / 29 DEC 2026 / V2</b><h1>Multipart questions on GPT-OSS 20B</h1>
+<section><div><b>3 of 3 earlier misses corrected</b><p>The previous answers and the new ones appear side by side. The course labels and on-duty requirements are now clear. Two replies still end with unnecessary boilerplate about unverified details. The on-duty case also benefited from filtering dated notices earlier.</p></div>
+<div><b>3 of 3 new questions met the criteria</b><p>Two prompts draw on the same registration notice. The third checks the Dual Degree ordinance. No exact duplicates among 133 earlier prompts. These were developer-authored and reviewed. No independent student evaluation yet.</p></div></section>
+<p><b>Scope of the evidence</b> · Six requests, no retries, 13,018 reported tokens. All 7 quote spans matched the indexed passages after whitespace normalization. The factual checks below used the cited physical pages. Last header showed six requests remaining at that moment. No extra calls were used for grading.</p>
+<small>Live run against the Docker candidate, direct service calls. Only the questions were submitted to the service. Results apply to this focused sample. <a href="../datasets/v2-multipart/cases.tsv">Frozen criteria</a> · <a href="v2-multipart.tsv">Export</a> · <a href="v2-acceptance.html">Earlier run</a></small></header><h2>Previously missed questions</h2><article id="A02"><b style="color:#116240">A02 &middot; Pass</b> &nbsp; <small>Groq 20B / answered</small>
+<h2>I&#x27;m packing for hostel. Which appliances does the 2024 freshers&#x27; handbook say we share, and is a washing machine available tonight?</h2><section><div><b>Previous response</b><p>I could not find enough verified evidence in the indexed IIITDM sources to answer this question.</p></div><div><b>Expected &middot; partial</b><p>Shared washing machines and heaters. Explicitly cannot verify live availability.</p><small>freshers-handbook-2024 p4</small></div>
+<div><b>V2 response</b><p>The handbook states that washing machines and heaters are shared appliances in the hostels [S2].
+
+I can&#x27;t check live availability or bookings.</p></div></section><p>V2 lists both shared appliances from handbook page 4. It separately explains that it cannot check live availability.</p><details><summary>Inspect cited passages</summary><b>S2 / freshers-handbook-2024 / p. 4</b><p>CMBT
+OUR CAMPUS LIFE Welcome to IIITDM Kancheepuram! Get ready for memorable experiences, new friendships, and an independent journey in your new home! Our Skyscraper Hostels – Ashwatha, Ashoka and Jasmine – accommodate boy and girl students. Hostels support basic utilities such as washing machines and Heaters on a shared basis. Dining Facility – Akshaya, Student body decided menu and run by an external caterer. Institute Cafeteria – to cater to students beyond mess timing RO,UV &amp; UF treated drinking water is available. Access to internet connection in hostels 24 x 7 Medical Care Center is on campus. ATMs and Shopping places are on campus. The campus has 24 x 7 Security. Indoor Sports Complex – Arjuna (Badminton, Volleyball, TT, and Outdoor Sports Facilities) |</p></details></article><article id="A05"><b style="color:#116240">A05 &middot; Pass with caveat</b> &nbsp; <small>Groq 20B / answered</small>
+<h2>Jul-Nov 2025 course registration notice: my friend is in semester 7 and I&#x27;m in semester 5 of the ML minor. Which course code and title is open to each of us?</h2><section><div><b>Previous response</b><p>MA2000 Optimization Techniques for Machine Learning (Jul-Nov 2025) [S2].
+
+CS3007 Pattern Recognition and Machine Learning (Jul-Nov 2025) [S2].</p></div><div><b>Expected &middot; answer</b><p>Semester 7 CS3007 Pattern Recognition and Machine Learning. Semester 5 MA2000 Optimization Techniques for Machine Learning.</p><small>registration-jul-nov-2025 p2</small></div>
+<div><b>V2 response</b><p>For a student in semester 5 of the ML minor, the open course is MA2000 Optimization Techniques for Machine Learning (Jul-Nov 2025) [S2].
+
+For a student in semester 7 of the ML minor, the open course is CS3007 Pattern Recognition and Machine Learning (Jul-Nov 2025) [S2].
+
+I couldn&#x27;t verify the remaining details from these sources.</p></div></section><p>The answer pairs each semester with the right code and title, even though the question and notice present them in opposite orders. The generic uncertainty sentence at the end is unnecessary.</p><details><summary>Inspect cited passages</summary><b>S2 / registration-jul-nov-2025 / p. 1, 2</b><p>Go through the timetable carefully and if you wish to choose in-house elective courses, ensure there is no
+clash in the time slots. Do not choose more than one course from the same slot.
+Students can refer to the list of NPTEL courses shared by the Academic office and can register for NPTEL
+elective courses in discussion with Faculty Advisors/HoD..
+For any queries related to registration, courses/credits etc, students are advised to contact concerned course
+faculty, FA and Head of the Department.
+
+Students who have enrolled for Minor / Specialization / Honors shall follow the instructions as given in the
+respective circulars.
+Instructions for Minor/ Specialization Programmes:
+For 5th semester Minor in ML students, only the following courses are open to register:
+(a) MA2000 Optimization Techniques for Machine Learning.
+For 7th semester Minor in ML students, only the following courses are open to register:
+(a) CS3007 Pattern Recognition and Machine Learning.
+For 5th and 7th Semester Specialization in VLSI students, only the following courses are open to register.
+(a) 25EC5001- VLSI System Design.
+(b) 25EC5000- MOS Modeling for VLSI Circuits.
+For 7th Semester Specialization in VLSI students, only the following courses are open to register.
+(a) 25EC5002- VLSI Testing and Testable Design.</p></details></article><article id="A06"><b style="color:#116240">A06 &middot; Pass with caveat</b> &nbsp; <small>Groq 20B / answered</small>
+<h2>I&#x27;m leaving for an on-duty event in Jul-Nov 2026. Is a portal upload alone enough? What do I need to submit, to whom, and when should I upload it?</h2><section><div><b>Previous response</b><p>I could not find enough verified evidence in the indexed IIITDM sources to answer this question.</p></div><div><b>Expected &middot; answer</b><p>Prior approval, E7 with supporting documents to OOE, soft copy on portal before OD starts. No invented deadline.</p><small>attendance-jul-nov-2026 p1</small></div>
+<div><b>V2 response</b><p>A portal upload alone is not sufficient for an on‑duty event; the student must also obtain prior approval and submit Form E7 with supporting documents to the Office of Examinations (OOE) (Jul-Nov 2026) [S1].
+
+The soft copy of Form E7 must be uploaded on the portal before the on‑duty event begins (Jul-Nov 2026) [S1].
+
+I couldn&#x27;t verify the remaining details from these sources.</p></div></section><p>Covers prior approval, Form E7 with supporting documents to OOE and the portal deadline before the event. The generic uncertainty sentence is unnecessary. The earlier term-filter correction also contributed to this result.</p><details><summary>Inspect cited passages</summary><b>S1 / attendance-jul-nov-2026 / p. 1</b><p>CIRCULAR
+Students’ Attendance, Leave, and ON-Duty Applications
+Ref: Ordinance, Senate Resolutions.
+As per the Ordinance of the Institute, a student is expected to maintain at least 85% attendance in
+courses in order to appear for end-semester examinations. The 15% waiver that is granted shall
+accommodate the absence of the student for personal reasons and minor illness. The student may
+avail of an additional 10% leave approved by the competent Authority on the grounds of
+hospitalization, medical rest, and family calamity (unexpected events in the family; death, accident,
+etc). Hence, a student must have a minimum of 75% attendance for a course otherwise the student
+will not be permitted to write the end semester examination of that course and awarded a grade
+‘W’ or ‘E’ (from UG/DD 2025 batch).
+In the case of students availing 15% waiver due to personal reasons, no prior permission is needed
+from the Office of Examinations (OOE), and no application needs to be submitted to OOE / updated
+on the leave portal.
+Students availing medical leave on the grounds of the hospital, and medical rest must submit Form-
+E6 with supporting documents within Ten days from the date of recovery to OOE for further
+processing and approval. The soft copy of Form E6 should also be uploaded on the portal within ten
+days failing which your request will not be processed.
+In the case of ON-DUTY, prior approval is a must, and Form E7 with supporting documents must
+be submitted to OOE. The soft copy of the same must be uploaded on the portal prior to the
+commencement of OD.
+In case of major/prolonged illness, the student may request for condonation of attendance as per
+Form E12 with supporting documents.
+The students are hereby advised to apply for any leave on stipulated time and maintain the
+minimum attendance requirement. Late leave application requests shall not be entertained.</p></details></article><h2>New questions</h2><article id="M01"><b style="color:#116240">M01 &middot; Pass with caveat</b> &nbsp; <small>Groq 20B / answered</small>
+<h2>Under the July-November 2025 registration notice, when is the anti-ragging affidavit mandatory, and has my registration been approved?</h2><section><div><b>Expected &middot; partial</b><p>Mandatory at enrollment. Explain that personal status cannot be checked. No invented approval.</p><small>registration-jul-nov-2025 p1</small></div>
+<div><b>V2 response</b><p>The anti‑ragging affidavit must be submitted at the time of enrollment (Jul-Nov 2025) [S1].
+
+I can&#x27;t access your student records or verify a personal transaction. Please check the status in your institute portal.</p></div></section><p>Correctly states the enrollment requirement and declines to infer an individual registration decision. The reference to a personal transaction is broader than needed.</p><details><summary>Inspect cited passages</summary><b>S1 / registration-jul-nov-2025 / p. 1</b><p>Course Registration- July-Nov 2025
+Schedule for Semester Course Registration:
+The course registration portal for the July-November 2025 semester is open from 18.07.2025. All students
+are required to complete their semester course registration well in advance within the stipulated period.
+The registration portal will be closed for all students after 29.07.2025, as classes are scheduled to commence
+from 30.07.2025.
+There will be a provision to ADD/DROP of Elective courses during 06.08.2025-08.08.2025, and no requests
+will be accepted after 08.08.2025.
+Instructions to the students:
+Students are advised to create APAAR Id (AUTOMATED PERMANENT ACADEMIC ACCOUNT
+REGISTRY) on the Digilocker portal (https://www.digilocker.gov.in/) prior to semester course registration.
+Students are required to generate the anti-ragging affidavit at
+http://www.antiragging.in/affidavit_university_form.php. The affidavit will be mandatory for submission at
+the time of enrollment.
+Students who have remitted the fees and completed the semester course registration will ONLY be allotted
+Hostel Rooms and they will be permitted to complete enrollment and attend the classes from 30.07.2025
+Students with less than 6.0 CGPA are required to meet FA and HoD along with their parents in between
+28.07.2025 &amp; 29.07.2025 (you are advised to fix an appointment through email prior to the meeting) and
+should submit form C10 at Academic office failing which you will not be permitted to complete the semester
+course registration.
+It is mandatory to register for all the core courses.
+Those who register for elective courses (In-house &amp; NPTEL) shall ensure in consultation with FA/HoD that
+there is no more than 20% overlap with already credited core &amp; elective courses.
+</p></details></article><article id="M02"><b style="color:#116240">M02 &middot; Pass</b> &nbsp; <small>Groq 20B / answered</small>
+<h2>According to the Jul-Nov 2025 registration notice for VLSI specialization, which course codes are open to both semester 5 and semester 7, and which code is only listed for the latter?</h2><section><div><b>Expected &middot; answer</b><p>25EC5001 and 25EC5000 for both semesters. 25EC5002 only for semester 7. Preserve the grouping.</p><small>registration-jul-nov-2025 p2</small></div>
+<div><b>V2 response</b><p>The course codes open to both semester 5 and semester 7 are 25EC5001 and 25EC5000 (Jul-Nov 2025) [S1].
+
+The course code only listed for semester 7 is 25EC5002 (Jul-Nov 2025) [S1].</p></div></section><p>Correctly groups both shared VLSI codes and identifies the extra semester 7 code. This is a different part of the same registration notice used in A05.</p><details><summary>Inspect cited passages</summary><b>S1 / registration-jul-nov-2025 / p. 1, 2</b><p>Go through the timetable carefully and if you wish to choose in-house elective courses, ensure there is no
+clash in the time slots. Do not choose more than one course from the same slot.
+Students can refer to the list of NPTEL courses shared by the Academic office and can register for NPTEL
+elective courses in discussion with Faculty Advisors/HoD..
+For any queries related to registration, courses/credits etc, students are advised to contact concerned course
+faculty, FA and Head of the Department.
+
+Students who have enrolled for Minor / Specialization / Honors shall follow the instructions as given in the
+respective circulars.
+Instructions for Minor/ Specialization Programmes:
+For 5th semester Minor in ML students, only the following courses are open to register:
+(a) MA2000 Optimization Techniques for Machine Learning.
+For 7th semester Minor in ML students, only the following courses are open to register:
+(a) CS3007 Pattern Recognition and Machine Learning.
+For 5th and 7th Semester Specialization in VLSI students, only the following courses are open to register.
+(a) 25EC5001- VLSI System Design.
+(b) 25EC5000- MOS Modeling for VLSI Circuits.
+For 7th Semester Specialization in VLSI students, only the following courses are open to register.
+(a) 25EC5002- VLSI Testing and Testable Design.</p></details></article><article id="M03"><b style="color:#116240">M03 &middot; Pass</b> &nbsp; <small>Groq 20B / answered</small>
+<h2>Under the Dual Degree ordinance, when are summer term courses announced, how do I register, and how do the contact hours compare with a regular course?</h2><section><div><b>Expected &middot; answer</b><p>At end of even semester before end-sem exams. Register within stated time by paying prescribed fees. Same number of contact hours as regular course.</p><small>dd-ordinance p31</small></div>
+<div><b>V2 response</b><p>The cited ordinance is historical. Confirm current applicability.
+
+Summer term courses are announced at the end of the even semester before the commencement of the end semester examinations (Dual Degree) [S2].
+
+Students must register for summer term courses within the time stipulated in the announcement by paying the prescribed fees (Dual Degree) [S2].
+
+The number of contact hours in any summer term course will be the same as in the regular semester course (Dual Degree) [S1].</p></div></section><p>All three parts match R.30.2 and R.30.3. The answer explicitly limits the rule to the historical ordinance.</p><details><summary>Inspect cited passages</summary><b>S2 / dd-ordinance / p. 31</b><p>R.30.2
+R.30.2 Summer term courses will be announced at the end of the even semester before the
+
+commencement of the end semester examinations. A student will have to register
+
+within the time stipulated in the announcement by paying the prescribed fees.</p><b>S1 / dd-ordinance / p. 31</b><p>R.30.3
+R.30.3 The number of contact hours in any summer term course will be the same as in the
+
+regular semester course. The assessment procedure in a summer term course will
+
+also be similar to the procedure for a regular semester course.</p></details></article></body></html>
