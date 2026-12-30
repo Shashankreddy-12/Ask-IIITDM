@@ -21,7 +21,7 @@ The `/answer` contract returns span offsets and qualification metadata. It curre
 
 | Location | Review entry point |
 | --- | --- |
-| [App.tsx](../../apps/web/src/App.tsx), [QuestionInput.tsx](../../apps/web/src/components/QuestionInput.tsx), [ScopeFilters.tsx](../../apps/web/src/components/ScopeFilters.tsx) | Layout, question entry, explicit mock examples and literal scope serialization |
+| [App.tsx](../../apps/web/src/App.tsx), [QuestionInput.tsx](../../apps/web/src/components/QuestionInput.tsx), ScopeFilters.tsx (historical file in `87157dc`, removed from the current interface) | Layout, question entry, explicit mock examples and literal scope serialization |
 | [useAnswer.ts](../../apps/web/src/useAnswer.ts) | Submission state, cancellation and protection from stale results |
 | [client.ts](../../apps/web/src/api/client.ts), [contracts.ts](../../apps/web/src/api/contracts.ts) | Fetch, deadline and failure mapping, runtime wire and citation checks |
 | [config.ts](../../apps/web/src/api/config.ts), [mock.ts](../../apps/web/src/api/mock.ts), [vite.config.ts](../../apps/web/vite.config.ts) | Client selection, isolated synthetic fixtures and the development proxy |

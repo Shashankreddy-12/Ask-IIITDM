@@ -1,6 +1,6 @@
 # Local backend architecture
 
-The following describes the host development process. See the [grounded beta diagram](../README.md#how-the-grounded-beta-works) for the containerized version on port 8089.
+The following describes the host development process. See the [V2 diagram](../README.md#architecture) for the containerized demo on port 8090 and the [local setup guide](local-development.md) for the earlier beta on port 8089.
 
 ## Runtime boundary
 
@@ -112,4 +112,4 @@ Hybrid takes the first 20 results per arm by default and sums `1/(60 + rank)` on
 
 ## Later retrieval and answering
 
-Independent review still needs to establish the golden labels and semantic baseline. BM25 is a future controlled comparison with `ts_rank` in lexical-only and hybrid modes. Reranking is a later experiment. [Roadmap and next action](PROJECT_STATE.md#9-immediate-next-action)
+Independent review still needs to establish the golden labels and semantic baseline. BM25 is a future controlled comparison with `ts_rank` in lexical-only and hybrid modes. Reranking is a later experiment. [Roadmap and next action](PROJECT_STATE.md)

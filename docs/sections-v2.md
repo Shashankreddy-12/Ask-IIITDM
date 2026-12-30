@@ -57,7 +57,7 @@ The [first-attempt report](../eval/reports/v2-fresh12.html) remains the live rec
 
 For a supervised pilot, use fresh student wording, collect whether each part was answered and whether the cited page supports it, and record provider errors separately. Avoid entering private identifiers or payment details. Public access remains disabled.
 
-[First-pass answers and offline evidence](../eval/reports/sections-v2.html) · [Row export](../eval/reports/sections-v2.tsv) · [Reference questions](../eval/datasets/oracle-probe/cases.json) · [Three additional probes](../eval/datasets/oracle-probe/transfer.tsv)
+First-pass answers and offline evidence (local `eval/reports/sections-v2.html`) · Row export (local `eval/reports/sections-v2.tsv`) · Reference questions (local `eval/datasets/oracle-probe/cases.json`) · Three additional probes (local `eval/datasets/oracle-probe/transfer.tsv`)
 
 ## Start and stop
 

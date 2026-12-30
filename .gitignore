@@ -26,3 +26,24 @@ node_modules/
 *.backup.gz
 *.dump.sql
 *.sql.gz
+
+# Local working files, generated reports and personal documents
+/tmp/
+/output/
+/Ask-IIITDM-grounded-30.html
+
+# Historical evaluation workspaces with raw answers and source excerpts
+/eval/datasets/blind-release/
+/eval/datasets/oracle-probe/
+/eval/datasets/student30/
+/eval/datasets/unseen30/
+/eval/datasets/policy-transfer.tsv
+/eval/reports/blind-*
+/eval/reports/oracle-probe.*
+/eval/reports/policy-*.html
+/eval/reports/release-followup.html
+/eval/reports/sections-v2.*
+/eval/reports/structured-routing.html
+/eval/reports/student-cycle.html
+/eval/reports/student30-*
+/eval/reports/unseen30*

@@ -6,8 +6,8 @@ The mentor approved Phase 10.1 as a review-readiness engineering checkpoint. The
 
 | Open in order | What to do |
 | --- | --- |
-| [Development label worksheet](../../data/processed/phase10.1-review/label-review.md) | Check the proposed label for each question using the original sources. Save source-backed corrections separately. |
-| [Archived answer worksheet](../../data/processed/phase10.1-review/answer-review.md) | Mark the exact saved answer using the reference label, the evidence the assistant received and the passages it cited. Finish the 30 regular records before reading the two oracle controls. |
+| Development label worksheet (local `data/processed/phase10.1-review/label-review.md`) | Check the proposed label for each question using the original sources. Save source-backed corrections separately. |
+| Archived answer worksheet (local `data/processed/phase10.1-review/answer-review.md`) | Mark the exact saved answer using the reference label, the evidence the assistant received and the passages it cited. Finish the 30 regular records before reading the two oracle controls. |
 
 Open the worksheets in a Markdown viewer or a text editor. Work in separate copies named with your reviewer ID and date. Keep the input SHA-256 lines and case IDs in your copies. Submit the two files separately to the review coordinator. The reviewer ID can be an agreed pseudonym. A blank field is unjudged. Leave a short source note when a rule or date cannot be resolved and state what evidence would settle it.
 
