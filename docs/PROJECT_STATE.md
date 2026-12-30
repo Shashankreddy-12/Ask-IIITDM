@@ -1,12 +1,18 @@
 # Ask-IIITDM project state
 
+## 30 December 2026 · Azure demo live
+
+[Public demo](https://ask-iiitdm.centralindia.cloudapp.azure.com/) · [Readiness](https://ask-iiitdm.centralindia.cloudapp.azure.com/api/ready) · [Evaluation](evaluation.md)
+
+The API runs revision `1ff1c41` on an Ubuntu Azure VM with the `102bc13` frontend and the same PostgreSQL snapshot. HTTPS, per-IP throttling and a persistent generation budget are active. Semester lists and course placement now ask for the curriculum edition when the student supplies only an admission batch. All four public regression checks took the local route. Independent student testing and sustained load testing remain open.
+
 ## 30 December 2026 · Evaluation closed
 
 **[Final review](../eval/reports/v2-final.html) · [All 30 first responses](../eval/reports/v2-final.tsv)**. The frozen build met the criteria on 23/30 prompts. Complete answers reached 15/20 against a target of 17. Boundary cases reached 8/10 against a target of 9. The source review supported 50/51 factual claims. This was a developer-led evaluation, with no independent student review. All IDs are accounted for. Do not retry T23 for credit or tune on this set.
 
 The [local demo](http://127.0.0.1:8090) includes the subsequent curriculum lookup and UI update. Those changes were tested separately. The 30-question score belongs to the frozen image only. [Evaluation record](sections-v2.md#evaluation-record) · [Interview guide](interview-guide.md)
 
-**Next steps** · The [portfolio overview](../README.md) and [results breakdown](evaluation.md) are ready locally. Verify GitHub access before adding a public project link to the résumé. Before wider access, distinguish provider failures from missing evidence, check handling of multi-part procedures with fresh prompts, and review privacy, quotas, monitoring and rollback. Public deployment and independent student testing are still pending.
+**Next steps** · Check multi-part procedures with fresh prompts and collect independent student feedback before recommending the demo for academic decisions.
 
 ## 29 December 2026 · Curriculum lookup on localhost
 

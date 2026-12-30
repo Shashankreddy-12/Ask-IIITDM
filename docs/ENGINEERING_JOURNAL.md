@@ -1,5 +1,13 @@
 # Ask-IIITDM engineering journal
 
+## 30 December 2026 · Admission year and curriculum edition
+
+On the [Azure demo](https://ask-iiitdm.centralindia.cloudapp.azure.com/), adding “batch” to a CSE semester request sent the question to GPT-OSS 20B. It returned insufficient evidence. The PDF identifies the curriculum year but does not establish which admission cohorts it covers.
+
+In `1ff1c41`, [curriculum lookup](../apps/api/app/retrieval/curriculum.py) and [section selection](../apps/api/app/retrieval/sections.py) share a parser for admission years. For a supported course or semester request, an admission year alone now triggers clarification using the editions available after filtering. An explicit curriculum year still selects the matching table. Questions about policies and comparisons stay outside the simple table lookup.
+
+The [offline suite](../apps/api/tests/test_curriculum.py) checked explicit editions and batch wording for all 88 semester tables. The API suite had 573 passes and 13 skips. All 59 frontend tests and TypeScript checks passed. After the API rollout, four HTTPS checks used zero model calls. The CSE request asked which edition applied, the explicit 2025 edition returned eight entries from page 3, and an Engineering Physics request and reverse course lookup both asked for clarification. These checks do not rescore the frozen evaluation.
+
 ## 30 December 2026 · Final three first attempts
 
 The [frozen V2 evaluation](../eval/reports/v2-final.html) is complete. The pinned image ran T22–T24 on GPT-OSS 20B. The original 27 ledger rows remained byte-identical. The runner now reports all cases finished. No retries or runtime changes.

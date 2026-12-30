@@ -6,9 +6,13 @@ A student asks *“Which semester is Computer Networks in?”* A second student 
 
 Ask-IIITDM searches **24 IIITDM Kancheepuram PDFs across 581 pages**. It answers with source pages, asks for a missing detail or explains what the documents cannot establish.
 
-**Local portfolio demo** · [Results](#evaluation) · [Architecture](#architecture) · [Run locally](#run-locally) · [Engineering journal](docs/ENGINEERING_JOURNAL.md)
+**[Try the live demo on Azure](https://ask-iiitdm.centralindia.cloudapp.azure.com/)** · [Results](#evaluation) · [Architecture](#architecture) · [Deployment](#deployment) · [Run locally](#run-locally)
 
-Python · FastAPI · PostgreSQL / pgvector · React · TypeScript · Docker
+Python · FastAPI · PostgreSQL / pgvector · React · TypeScript · Docker Compose · Azure · Nginx
+
+**Try a curriculum lookup.** Ask *“List fifth semester courses for the CSE 2025 batch.”* Then use **Edit question** and replace *“2025 batch”* with *“2025 curriculum”*. The first question needs confirmation. The second returns the full list with a citation to page 3, without calling an LLM.
+
+This is an unofficial portfolio demo. Avoid personal information. Some questions and relevant passages go to Groq for generation.
 
 ## What students see
 
@@ -25,7 +29,7 @@ The assistant has no access to student accounts, individual approvals or live av
 ```mermaid
 flowchart TD
     PDFs["PDFs → text extraction and OCR"] --> Index["PostgreSQL + pgvector<br/>Page spans, tables and academic scope"]
-    Web["React + TypeScript"] --> API["NGINX → FastAPI"]
+    Web["React + TypeScript"] --> API["HTTPS → Nginx → FastAPI"]
     API --> Search["Dense search + BM25<br/>Reciprocal rank fusion and exact course codes"]
     Index --> Search
     Index --> Tables["Complete curriculum tables"]
@@ -43,6 +47,7 @@ flowchart TD
 - **Fuse ranks for mixed queries.** Embeddings help match paraphrases. BM25 and exact identifiers distinguish similar course codes. [Reciprocal rank fusion](apps/api/app/retrieval/fusion.py) combines their positions without requiring comparable raw scores.
 - **Protect the second part of a question.** Seven passages about the first rule can crowd out its exception. [Evidence selection](apps/api/app/retrieval/sections.py) reserves space for complementary passages within the same budget. On 28 development question parts, reference-page hits rose from **23 to 25**.
 - **Read complete tables directly.** A semester list can span multiple chunks. The [curriculum lookup](apps/api/app/retrieval/curriculum.py) checks the filtered index before the top-seven cutoff. The [answer layer](apps/api/app/answering/sections.py) requires all selected rows to fit before returning a list.
+- **Separate admission year from curriculum year.** The [catalogue](data/manifest.json) records a curriculum edition even when the PDF does not identify the admission batches it covers. The lookup offers editions found in the filtered tables and asks the student which applies. This also works when only one edition is indexed.
 - **Resolve citations on the server.** The model refers to evidence IDs. The server resolves the quoted text and physical PDF pages and checks claims against admitted evidence. These checks can catch invented references while still missing a misread date.
 - **Test model size before switching.** On the same 35 development prompts, GPT-OSS 20B gave complete or partial help on 11 and 120B on 8. That [comparison](docs/evaluation.md#compare-model-sizes-under-the-same-pipeline) led to keeping 20B and investigating which evidence reached the model.
 
@@ -59,9 +64,21 @@ The [frozen V2 run](docs/sections-v2.md#frozen-build) met the criteria on **23 o
 
 **One failure explains the gap.** In T13, the model ended a festival on March 30. The cited calendar also listed the festival on March 31 alongside a holiday. The quote matched the source, but the answer dropped a day.
 
-The newer curriculum lookup passed **88 / 88** scoped semester-list checks offline across 11 curriculum editions. That change came after the frozen run. The local demo remains below the release bar for unsupervised student use.
+The [curriculum regression suite](apps/api/tests/test_curriculum.py) separately checks all **88 semester tables** across 11 curriculum editions and seven programme variants. Each table has two checks. An explicit edition returns the indexed table, and a batch-only query asks for clarification. These offline checks cover routing and table selection. They came after the frozen evaluation and do not change its score. The demo remains below the release bar for unsupervised student use.
 
 [Evaluation breakdown and model comparison](docs/evaluation.md) · [Questions and criteria](eval/datasets/v2-final/cases.tsv) · [All first responses](eval/reports/v2-final.tsv)
+
+## Deployment
+
+The [live demo](https://ask-iiitdm.centralindia.cloudapp.azure.com/) runs on a single **1 GiB Ubuntu VM in Azure Central India**. Docker Compose runs the React site, FastAPI and PostgreSQL with pgvector. The VM runs retrieval and local lookups. Groq hosts GPT-OSS 20B.
+
+- **Work within the memory limit.** Build the application images off the VM and restore a precomputed index. Check the restored text, page references and 2,322 vectors against the local snapshot before serving traffic.
+- **Keep the database private.** Nginx terminates HTTPS and forwards traffic to a loopback port. FastAPI reads the index through a restricted PostgreSQL role. The database has no published port.
+- **Protect shared inference capacity.** Nginx throttles submissions per IP. A [persistent rolling budget](apps/api/app/answering/quota.py) reserves requests and tokens before generation. Local lookups still work when the model budget is exhausted.
+
+This setup trades redundancy for cost. The VM uses swap under pressure. Three simultaneous course lookups completed in about 4.1 seconds each in a small test. That test covers light usage only. [Readiness](https://ask-iiitdm.centralindia.cloudapp.azure.com/api/ready) checks the database connection independently of Groq.
+
+[Engineering journal](docs/ENGINEERING_JOURNAL.md) · [Deployment and evaluation history](docs/PROJECT_STATE.md)
 
 ## Run locally
 
