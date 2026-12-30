@@ -18,6 +18,7 @@ from apps.api.app.answering.advanced import (
     load_pinned_tokenizer,
 )
 from apps.api.app.answering.generation import GroqGenerator
+from apps.api.app.answering.quota import GenerationBudget
 from apps.api.app.answering.routes import router as answer_router
 from apps.api.app.answering.service import AnswerService, answer_service
 from apps.api.app.core.config import GroqSettings, PipelineSettings
@@ -138,12 +139,16 @@ def create_app(
             from apps.api.app.answering.sections import SectionAnswerService
 
             service_class = SectionAnswerService if cfg.answer_mode == "sections" else GroundedAnswerService
+            options = {}
+            if cfg.answer_mode == "sections" and generator_override is None:
+                options["generation_budget"] = GenerationBudget("/var/lib/ask-iiitdm/quota.sqlite3")
             answerer = service_class(
                 retriever,
                 generator,
                 budget_tokens=cfg.context_budget_tokens,
                 estimator=build_tokenizer_estimator(encoding, schema=EvidencePlan.model_json_schema()),
                 source_pages=source_pages,
+                **options,
             )
         else:
             answerer = AdvancedAnswerService(
@@ -168,7 +173,8 @@ def create_app(
     api.add_api_route("/health", health, methods=["GET"])
     api.add_api_route("/ready", ready, methods=["GET"])
     api.include_router(answer_router)
-    api.include_router(retrieve_router)
+    if cfg.answer_mode != "sections":
+        api.include_router(retrieve_router)
     api.dependency_overrides[answer_service] = lambda: answerer
     api.dependency_overrides[retrieval_service] = lambda: retriever
     api.dependency_overrides[database_ready] = ready_check

@@ -7,6 +7,8 @@ services:
       service: api
     image: ask-iiitdm-beta-api:sections-v2
     depends_on: !reset {}
+    volumes:
+      - generation_budget:/var/lib/ask-iiitdm
     environment:
       ASK_IIITDM_PIPELINE_MODE: advanced
       ASK_IIITDM_ANSWER_MODE: sections
@@ -27,6 +29,9 @@ services:
       sections:
         condition: service_healthy
     ports: !override ['127.0.0.1:8090:8080']
+
+volumes:
+  generation_budget:
 
 networks:
   edge: {}

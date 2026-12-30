@@ -9,6 +9,19 @@ const json = (data: unknown) => new Response(JSON.stringify(data))
 afterEach(() => vi.useRealTimers())
 
 describe('live transport', () => {
+  it.each([
+    [502, 'provider_schema_rejected', 'generation_format'],
+    [502, 'malformed_provider_output', 'generation_format'],
+    [429, 'generation_day_limit', 'daily_limit'],
+    [429, 'generation_minute_limit', 'minute_limit'],
+    [429, 'provider_rate_limit', 'rate_limited'],
+  ] as const)('distinguishes %s %s from missing evidence', async (status, code, kind) => {
+    const body = JSON.stringify({ detail: { code, message: 'internal detail' } })
+    const fetcher = vi.fn<typeof fetch>(async () => new Response(body, { status }))
+    await expect(createLiveClient({ fetcher }).answer(query, signal())).rejects.toMatchObject({ kind })
+    expect(fetcher).toHaveBeenCalledTimes(1)
+  })
+
   it('accepts the complete wire shape', async () => {
     const fetcher = vi.fn<typeof fetch>(async () => json(mockAnswers.answer))
     await expect(createLiveClient({ fetcher }).answer(query, signal())).resolves.toEqual(mockAnswers.answer)

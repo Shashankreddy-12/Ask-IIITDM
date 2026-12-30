@@ -269,6 +269,10 @@ def curriculum_answer(lookup, items):
 
 
 class SectionAnswerService(GroundedAnswerService):
+    def __init__(self, *args, generation_budget=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.generation_budget = generation_budget
+
     def answer(self, request, *, trace=None):
         start = perf_counter()
         document_query, gaps = _document_question(request.query)
@@ -322,25 +326,24 @@ class SectionAnswerService(GroundedAnswerService):
         if decision is None:
             if trace is not None:
                 trace.stage = "generation"
+            def generate():
+                return self.generator.generate(ctx.messages, EvidencePlan.model_json_schema(), self.settings)
+
+            reserved = ctx.estimated_input_tokens + self.settings.max_completion_tokens
+            completion = self.generation_budget.run(reserved, generate) if self.generation_budget else generate()
+            attempts = completion.attempts
+            if diagnostics is not None:
+                diagnostics.draft = completion.content
+            if trace is not None:
+                trace.stage, trace.finish_reason = "response_validation", completion.finish_reason
+                trace.usage, trace.generation_ms = completion.usage, completion.elapsed_ms
+            if completion.finish_reason != "stop":
+                raise GenerationError("model_output_truncated", "Incomplete response", 502)
             try:
-                attempts = 1
-                completion = self.generator.generate(ctx.messages, EvidencePlan.model_json_schema(), self.settings)
-                attempts = completion.attempts
-                if diagnostics is not None:
-                    diagnostics.draft = completion.content
-                if trace is not None:
-                    trace.stage, trace.finish_reason = "response_validation", completion.finish_reason
-                    trace.usage, trace.generation_ms = completion.usage, completion.elapsed_ms
-                if completion.finish_reason != "stop":
-                    raise GenerationError("model_output_truncated", "Incomplete response", 502)
                 plan = EvidencePlan.model_validate_json(completion.content or "")
-                decision, quotes = validate_sections(plan, query, items, diagnostics)
-            except (ValidationError, GenerationError) as exc:
-                if isinstance(exc, GenerationError) and exc.code != "provider_schema_rejected":
-                    raise
-                if diagnostics is not None:
-                    diagnostics.decision_reason = getattr(exc, "code", "invalid_output")
-                decision = Decision("insufficient_evidence", EMPTY)
+            except ValidationError:
+                raise GenerationError("malformed_provider_output", "Invalid response format.", 502) from None
+            decision, quotes = validate_sections(plan, query, items, diagnostics)
         if decision.status == "answered" and any(
             items[sid].document.document_id in coverage.historical_documents for sid in decision.citations
         ):

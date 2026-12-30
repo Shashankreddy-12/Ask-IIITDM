@@ -2,6 +2,7 @@ import { isAnswerResult, isRecord, type AnswerRequest, type AnswerResult } from 
 
 export type ServiceAvailability = 'available' | 'backend' | 'database' | 'unverified'
 export type Failure = 'validation' | 'request_too_large' | 'rate_limited' | 'busy' | 'backend' |
+  'daily_limit' | 'minute_limit' | 'generation_format' |
   'retrieval' | 'generation' | 'verification' | 'provider_request' | 'network' | 'timeout' | 'server_timeout' | 'malformed'
 
 export class ApiError extends Error {
@@ -31,9 +32,13 @@ function failureFor(status: number, body: unknown): Failure {
   // The answer route sends a structured code for GenerationError, including its 503s.
   if (isRecord(detail) && typeof detail.code === 'string' && typeof detail.message === 'string' &&
       [429, 502, 503, 504].includes(status)) {
+    if (status === 429 && detail.code === 'generation_day_limit') return 'daily_limit'
+    if (status === 429 && detail.code === 'generation_minute_limit') return 'minute_limit'
     if (status === 429) return 'rate_limited'
     if (status === 504) return 'server_timeout'
     if (detail.code === 'provider_request') return 'provider_request'
+    if (['provider_schema_rejected', 'malformed_provider_output', 'model_output_truncated']
+      .includes(detail.code)) return 'generation_format'
     if (['missing_inline_citation', 'quote_not_in_chunk', 'unknown_citation_id',
          'unsupported_number', 'unsupported_course_code'].includes(detail.code)) return 'verification'
     return 'generation'

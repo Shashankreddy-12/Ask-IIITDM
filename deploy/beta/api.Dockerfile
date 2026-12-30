@@ -18,6 +18,7 @@ COPY scripts scripts
 COPY deploy/staging/app.py deploy/staging/app.py
 COPY deploy/beta/__init__.py deploy/beta/__init__.py
 COPY deploy/beta/app.py deploy/beta/app.py
+RUN install -d -o 10001 -g 10001 -m 0700 /var/lib/ask-iiitdm
 
 USER 10001:10001
 CMD ["python", "-m", "uvicorn", "deploy.beta.app:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1", "--timeout-keep-alive", "5", "--no-proxy-headers", "--no-access-log", "--log-level", "warning"]
