@@ -7,6 +7,7 @@ import pytest
 from apps.api.app.answering.contracts import AnswerRequest
 from apps.api.app.answering.sections import curriculum_answer
 from apps.api.app.retrieval.curriculum import curriculum_lookup, semester_tables
+from apps.api.app.retrieval.sections import curriculum_scope
 from apps.api.tests.test_grounded_answer import _doc, _ev
 from apps.api.tests.test_sections import service
 
@@ -88,6 +89,33 @@ def test_missing_rows_or_header_do_not_form_a_semester():
     assert not list(semester_tables([row(1, HEADER + SECOND)]))
 
 
+@pytest.mark.parametrize("cohort", ["2025 batch", "batch of 2024", "2021-cohort", "intake: 2023"])
+def test_admission_year_never_selects_a_curriculum_or_calls_the_model(cohort):
+    rows = [row(1), row(2, doc="bt-ep-2020")]
+    for query in (f"List third semester courses for EP {cohort}",
+                  f"Which sem is Stellar Structure in for Engineering Physics {cohort}?"):
+        assert curriculum_scope(query) == ({"ep"}, set())
+        lookup = curriculum_lookup(query, iter(rows))
+        assert not lookup.chunks
+        assert "2020 or 2025" in lookup.clarification
+        svc = service([], [])
+        svc.retriever.result.curriculum = lookup
+        result = svc.answer(AnswerRequest(query=query))
+        assert result.status == "needs_clarification"
+        assert result.generation_attempts == 0 and not result.citations
+
+
+def test_batch_and_explicit_curriculum_have_different_meanings():
+    rows = [row(1), row(2, doc="bt-ep-2020")]
+    query = "List semester 3 courses for EP 2024 batch under the 2020 curriculum"
+    assert curriculum_scope(query) == ({"ep"}, {"2020"})
+    assert curriculum_lookup(query, rows).tables[0].year == "2020"
+    result = curriculum_lookup("EP sem 3 subjects for batch of 2020", rows[:1])
+    assert "2025" in result.clarification and "2020" not in result.clarification
+    assert curriculum_lookup("Which sem 3 courses can the 2025 batch drop for EP?", rows) is None
+    assert curriculum_lookup("EP sem 3 courses for 2020 batch and 2025 batch", rows) is None
+
+
 def test_all_indexed_semesters_when_local_snapshot_is_available():
     source = Path(__file__).resolve().parents[3] / "data/processed/chunks_structured.jsonl"
     if not source.exists():
@@ -103,5 +131,7 @@ def test_all_indexed_semesters_when_local_snapshot_is_available():
         scope = f"{table.branch.upper()} {table.year}"
         lookup = curriculum_lookup(f"List sem {table.number} subjects for {scope}", rows)
         assert lookup.tables == (table,)
+        clarification = curriculum_lookup(f"List sem {table.number} subjects for {scope} batch", rows)
+        assert table.year in clarification.clarification and not clarification.tables
         assert all("Summer Internship" not in c.title for c in table.courses if table.year == "2025")
         assert {c.slot for c in table.courses} == set(range(1, table.courses[-1].slot + 1))

@@ -3,6 +3,12 @@ import re
 from ..structured import MID_RESULTS, academic_terms, route_for, structured_hits
 from .course_tables import PROGRAMMES
 
+# An admission year does not establish which edition of a syllabus applies.
+ADMISSION_YEAR = re.compile(
+    r"\b(?:20\d\d[\s-]+(?:batch|cohort|intake)|(?:batch|cohort|intake)[\s:-]+(?:of\s+)?20\d\d)\b",
+    re.I,
+)
+
 
 def branch_text(query):
     text = re.sub(r"\bcomputer science and engineering\b", "CSE", query, flags=re.I)
@@ -21,8 +27,8 @@ def curriculum_scope(query):
     years = set()
     if branches or re.search(r"\bcurricul(?:um|a)\b", text, re.I):
         dated = re.sub(r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)\w*\s+20\d\d\b"
-                       r"|\b20\d\d\s+(?:batch|cohort|intake|notice|circular|calendar|faq)\b"
-                       r"|\b(?:batch|cohort|intake) (?:of )?20\d\d\b", "", text, flags=re.I)
+                       r"|\b20\d\d\s+(?:notice|circular|calendar|faq)\b",
+                       " ", ADMISSION_YEAR.sub(" ", text), flags=re.I)
         years = set(re.findall(r"\b20\d\d\b", dated))
     return branches, years
 

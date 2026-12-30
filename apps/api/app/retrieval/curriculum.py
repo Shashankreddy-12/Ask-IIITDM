@@ -4,7 +4,7 @@ import re
 from typing import NamedTuple
 
 from .course_tables import PROGRAMMES
-from .sections import _position, _words, branch_text
+from .sections import ADMISSION_YEAR, _position, _words, branch_text
 
 _CODE = re.compile(r"(?:\d\d)?[A-Z]{2,5}\d{4,6}")
 _NUMBER = r"(?:\d{1,2}(?:st|nd|rd|th)?|first|second|third|fourth|fifth|sixth|seventh|eighth)"
@@ -149,6 +149,9 @@ def curriculum_lookup(query, rows, top_k=7):
     """Route a list by numbered semester, or a reverse lookup by full title/code."""
     if not re.search(r"\bsem(?:ester)?\b", query, re.I) and not _SEM.search(query):
         return None
+    query, admissions = ADMISSION_YEAR.subn(" ", query)
+    if admissions > 1:
+        return None  # Comparing cohorts is not a single table lookup.
     numbers = list(_SEM.finditer(query))
     listing = bool(numbers and re.search(r"\b(?:courses|subjects|classes|papers|syllabus)\b", query, re.I))
     tables = []
@@ -167,6 +170,18 @@ def curriculum_lookup(query, rows, top_k=7):
                 tables.append(Semester(table.branch, table.year, table.number, matches, table.chunks))
     if not tables:
         return None
+    if admissions and not re.search(r"\b20\d\d\b", query):
+        branches = {t.branch for t in tables}
+        if len(branches) > 1:
+            return Lookup((), listing, "Which B.Tech branch and curriculum year should I use? "
+                          "I can't verify the curriculum from the admission batch alone.")
+        editions = sorted({t.year for t in tables})
+        branch = tables[0].branch.upper()
+        prompt = (f"Do you mean the {editions[0]} B.Tech {branch} curriculum?" if len(editions) == 1 else
+                  f"Which B.Tech {branch} curriculum should I use, {' or '.join(editions)}?")
+        return Lookup((), listing, "I can't verify the curriculum from the admission batch alone. "
+                      f"{prompt} "
+                      "Edit your question and replace the batch with the curriculum year.")
     if listing and len({t.branch for t in tables}) > 1:
         return Lookup((), True, f"Which B.Tech branch and curriculum year should I use for Semester {number}?")
     if listing and len(tables) > 1:
