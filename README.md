@@ -32,7 +32,7 @@ For generated answers, the model selects passage IDs and the [server](apps/api/a
 
 ## Evaluation
 
-**29 December 2026 · V2 release checkpoint**. On a [developer-written set](eval/datasets/v2-final/cases.tsv), 15/20 answerable questions were complete. All seven attempted boundary cases were handled appropriately. Three partial-answer cases await quota. The 17/20 completeness target was missed. Keep V2 local and verify academic decisions with the institute. No independent student results are available.
+**30 December 2026 · [Completed V2 review](eval/reports/v2-final.html)**. The frozen build met the criteria on 23/30 [developer-written prompts](eval/datasets/v2-final/cases.tsv). Complete answers reached 15/20 and appropriate boundary responses reached 8/10, below targets of 17 and 9. The newer curriculum lookup was tested separately across 88 semester lists. Keep V2 local and verify academic decisions with the institute. No independent student results are available.
 
 The [review by question](eval/reports/v2-final.tsv) separates correct answers, source support and matching quotes. One festival ended a day early in the generated reply even though the quoted calendar included the final day. On a separate [offline retrieval comparison](eval/reports/v2-final-retrieval.tsv), reference-page coverage rose from 23/28 to 25/28 at the same seven-passage limit. These evaluations have different denominators.
 

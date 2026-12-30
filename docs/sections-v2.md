@@ -1,19 +1,18 @@
 # Ask-IIITDM V2 · Local portfolio demo
 
-**Local demo update** · V2 now looks up B.Tech semester lists and exact course titles or codes locally. For example, try “List fourth semester subjects for ECE 2020” or “Which semester is 25DS3009 in?” If a clarification asks for the curriculum edition, edit the original question to include it. The release metrics below belong to the earlier frozen image. Use the pinned runner for the three pending evaluation cases.
+**Local demo update** · V2 now looks up B.Tech semester lists and exact course titles or codes locally. For example, try “List fourth semester subjects for ECE 2020” or “Which semester is 25DS3009 in?” If a clarification asks for the curriculum edition, edit the original question to include it. The release metrics below belong to the earlier frozen image.
 
-The [release review](../eval/reports/v2-final.html) covers 27/30 prompts. V2 missed the completeness threshold with 15/20. Use it for a guided demonstration of course tables, scoped dates, page citations and safe refusals. Verify any consequential decision directly with Academic Affairs. Independent student validation and public hosting remain out of scope for this release.
+## Evaluation record
 
-## Finish the evaluation
+All 30 first attempts are [scored](../eval/reports/v2-final.tsv). On the frozen build, 15/20 answerable questions were complete and 8/10 boundary responses were appropriate. Both fell below the respective targets of 17 and 9. Use the current build for a guided local demonstration. Confirm consequential academic decisions with Academic Affairs.
 
-The run stopped with one request reported available. Wait until the shared account has at least four requests and adequate tokens for the three remaining prompts. The first command only lists pending IDs. On this machine the second command appends their first attempts to the local data. No scheduler is active.
+Keep the local run log and attempt ledger together. The following read-only check should print `All cases finished`.
 
 ```powershell
 .\eval\datasets\v2-final\run.ps1 -Resume -PlanOnly
-.\eval\datasets\v2-final\run.ps1 -Resume
 ```
 
-Expected pending IDs are T22, T23 and T24. The runner checks the case and candidate hashes, cross-checks the attempt ledger and refuses to repeat prior IDs. Keep `data/processed/v2-final.jsonl` and `data/processed/v2-final-attempts.txt` together. A mismatch requires inspection. Grade the new responses against the [frozen criteria](../eval/datasets/v2-final/cases.tsv) and update the [scorecard](../eval/reports/v2-final.tsv) and HTML after review. These three cases can change the boundary and factual totals only. The previous 20 answerable cases are closed.
+The [criteria](../eval/datasets/v2-final/cases.tsv) and [release review](../eval/reports/v2-final.html) cover the image below. The running app includes subsequent changes. Preserve the original record, including the T23 delivery failure.
 
 ## Frozen build
 

@@ -8,7 +8,7 @@
 - Implemented passage-level citations, source and number checks, and local lookups for structured tables. Compared GPT-OSS 20B and 120B on 35 matched prompts and built a separate 30-question blind evaluation.
 - Increased reference-page coverage from 23/28 to 25/28 on a fixed offline set by reserving room for complementary evidence within a seven-passage context.
 
-**How reliable is it?** On my [developer-led V2 evaluation](../eval/reports/v2-final.html), 15 of 20 answerable questions were complete. All 23 quotes matched the index, yet the model ended a festival a day early because the last calendar row also listed a holiday. I kept the release local because I had set a minimum of 17 complete answers. This shows why I measure evidence retrieval, correctness and completeness separately.
+**How reliable is it?** On my [developer-led V2 evaluation](../eval/reports/v2-final.html), 15 of 20 answerable questions were complete and 8 of 10 boundary cases met their criteria. All 27 quotes matched the index, yet the model ended a festival a day early because the last calendar row also listed a holiday. I kept the release local because I had set a minimum of 17 complete answers. One provider format failure also reached the user as a missing-evidence message. I track delivery failures separately from retrieval errors. The newer curriculum lookup passed 88 scoped semester-list checks offline.
 
 Use the local beta designation until a public host has been verified. Do not claim student adoption, production uptime or a percentage improvement on unseen users.
 

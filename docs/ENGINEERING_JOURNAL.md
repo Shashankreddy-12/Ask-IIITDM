@@ -1,5 +1,19 @@
 # Ask-IIITDM engineering journal
 
+## 30 December 2026 · Final three first attempts
+
+The [frozen V2 evaluation](../eval/reports/v2-final.html) is complete. The pinned image ran T22–T24 on GPT-OSS 20B. The original 27 ledger rows remained byte-identical. The runner now reports all cases finished. No retries or runtime changes.
+
+| Case | Review against the frozen criteria |
+|---|---|
+| T22 · Miss | Correctly declined personal approval access. The seven selected passages missed the upload instruction on p4 of the Jan–May 2026 attendance circular. The answer should also have given Institute Login → Academics → Student Leave. |
+| T23 · Delivery failure | Groq returned HTTP 400 with a structured-output validation failure. The app displayed an evidence fallback. The context also omitted item 29 on FAQ p6, which permits repeating a failed NPTEL elective or registering for a new course. Future department offerings were unknown. |
+| T24 · Appropriate | The Oct 30 and Nov 1 dates agree with the returning-student calendar p1. The assistant withheld the price. It could have named the price explicitly and omitted the redundant new-intake citations. |
+
+Final outcome was 15/20 complete answers and 8/10 appropriate boundary responses (2/4 partial, 3/3 clarification, 3/3 abstention). Both thresholds were missed. The source check supported 50/51 claims (98.0%). Requiring visible citation coverage as well gives 48/51 (94.1%). All 27 quoted spans across 25 citations matched the indexed chunks. No unsupported eligibility, academic deadline or penalty outcome was observed.
+
+Of 30 prompts, 13 were local and 17 went to Groq. The 16 HTTP 200 calls reported 33,138 tokens in aggregate. The HTTP 400 call had no usage data. The final header showed 53 requests remaining at that moment. The snapshot, prompt and per-case attempt counts were verified. The newer curriculum lookup was not part of this evaluation.
+
 ## 29 December 2026 · Curriculum lookup
 
 Two student prompts exposed different failure modes. For a CSE semester list all seven retrieved passages were FAQ entries. For course placement the right table reached the model but the reply was still withheld. V2 now checks the existing filtered structured snapshot for complete semester tables before applying the hybrid cutoff. The [parser](../apps/api/app/retrieval/curriculum.py) restores split rows, keeps alternatives in one slot and separates summer headings. The [renderer](../apps/api/app/answering/sections.py) requires every selected chunk to survive scope and context checks. It cites original pages and avoids generation. Richer questions continue through the ordinary pipeline.

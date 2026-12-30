@@ -1,24 +1,20 @@
 # Ask-IIITDM project state
 
+## 30 December 2026 · Evaluation closed
+
+**[Final review](../eval/reports/v2-final.html) · [All 30 first responses](../eval/reports/v2-final.tsv)**. The frozen build met the criteria on 23/30 prompts. Complete answers reached 15/20 against a target of 17. Boundary cases reached 8/10 against a target of 9. The source review supported 50/51 factual claims. This was a developer-led evaluation, with no independent student review. All IDs are accounted for. Do not retry T23 for credit or tune on this set.
+
+The [local demo](http://127.0.0.1:8090) includes the subsequent curriculum lookup and UI update. Those changes were tested separately. The 30-question score belongs to the frozen image only. [Evaluation record](sections-v2.md#evaluation-record) · [Interview guide](interview-guide.md)
+
+**Next steps** · Prepare the repository and résumé for a guided portfolio demo. Before wider access, distinguish provider failures from missing evidence, check handling of multi-part procedures with fresh prompts, and review privacy, quotas, monitoring and rollback. Public deployment and independent student testing are still pending.
+
 ## 29 December 2026 · Curriculum lookup on localhost
 
 [V2](http://127.0.0.1:8090) now answers semester lists and exact course placement from the existing structured index. Coverage is limited to the 11 available B.Tech curriculum PDFs across seven programme variants. All 88 numbered semester lists passed offline. When the curriculum edition matters, use **Edit question** to add the requested year. The UI still sends each question independently.
 
-The running demo is newer than the frozen evaluation. The [resume script](../eval/datasets/v2-final/run.ps1) still uses the original `sections-v2-candidate` image and lists only T22–T24 with `-Resume -PlanOnly`. Preserve that tag. The lookup did not change the 27 first responses and has no independent student evaluation.
-
 ## 29 December 2026 · Student interface
 
 The [local V2 interface](http://127.0.0.1:8090) accepts natural-language questions without manual academic filters. Examples fill the editor and wait for submission. Use **Edit question** to add context after a clarification. **New question** starts with a blank editor. Source pages and warnings stay visible, with longer excerpts under **View cited text**. The API and retrieval code are unchanged.
-
-The next evaluation step remains T22–T24 only, after the shared quota replenishes. Follow the [resume instructions](sections-v2.md#finish-the-evaluation). No evaluation cases or model calls were used for this UI change. Resume preparation and hosting decisions follow the evaluation.
-
-## 29 December 2026 · Local portfolio release
-
-[V2 on localhost](http://127.0.0.1:8090) serves source checkpoint `87157dc`. The original grounded beta remains on 8089. Both passed HTTP readiness and homepage checks. Use the [runbook](sections-v2.md) and [interview guide](interview-guide.md). No public deployment or independent student validation.
-
-**Decision** · End tuning on this set. Of 20 answerable questions, 15 were complete, four missed and one had a wrong event date. This falls short of the 17 required for student testing regardless of the pending boundary cases. [Review all prompts and responses](../eval/reports/v2-final.html). Seven boundary responses were appropriate so far. T22–T24 await quota. Groq reported one request left after 14 first attempts. There is no scheduled job.
-
-After quota replenishes, the [runbook](sections-v2.md#finish-the-evaluation) limits continuation to those untouched questions. Preserve the existing results, review the three remaining rows and update the boundary and claim counts. No model swap or new tuning round is planned. Earlier next steps below are historical.
 
 ## Earlier development notes
 

@@ -68,7 +68,7 @@ No evidence establishes deliberate answer memorization. The concrete risk is sel
 
 ### One evaluation, once the candidate is frozen
 
-**Outcome recorded 29 December** · [Release review](../eval/reports/v2-final.html) and [source checkpoint](sections-v2.md). The answerable group scored 15/20. The local demo is frozen. The original plan below is preserved.
+**Outcome recorded 30 December** · [Release review](../eval/reports/v2-final.html) and [source checkpoint](sections-v2.md). The frozen build scored 15/20 on answerable questions and 8/10 on boundary cases. The local demo has since gained structured curriculum lookup. The original plan below is preserved.
 
 Use the [existing release objectives](ENGINEERING_JOURNAL.md#student-beta-release-plan) with a proposed 30-question mix. Freeze the references, required facts and unacceptable claims before the run. Keep it separate from every development set and the project's historical holdout. No generation was run or scheduled by this audit.
 
